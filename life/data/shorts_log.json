@@ -818,5 +818,18 @@
   "url": "https://youtube.com/shorts/zXOuYgo7K64",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261129-0721.json",
+  "at": "2026-11-28 22:22",
+  "title": "내 앞에서 남의 비밀을 말하는 사람은 내 비밀도 남에게 말합니다",
+  "voice": "ko-KR-InJoonNeural",
+  "sub_cta": true,
+  "seconds": 41.5,
+  "ai_images": 4,
+  "video_id": "KSgniZvDk9c",
+  "url": "https://youtube.com/shorts/KSgniZvDk9c",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
