@@ -1,0 +1,46 @@
+{
+ "title": "계란이 자꾸 눌어붙을 때, 프라이팬 수명 살리는 법",
+ "hook": "프라이팬 눌어붙음 원인",
+ "voice": "ko-KR-SunHiNeural",
+ "scenes": [
+  {
+   "text": "계란이 자꾸 눌어붙나요?",
+   "bg": "nonstick frying pan with fried egg stuck to the center, close up, centered"
+  },
+  {
+   "text": "첫째, 코팅이 닳았다기보다 타고 남은 기름때 막이 얇게 쌓인 탓입니다",
+   "bg": "nonstick frying pan with fried egg stuck to the center, close up, centered"
+  },
+  {
+   "text": "둘째, 팬이 완전히 식은 뒤 따뜻한 물과 중성세제로 부드럽게 닦아내세요",
+   "bg": "washing dishes with a soft sponge and warm water in a kitchen sink, close up, centered"
+  },
+  {
+   "text": "셋째, 빈 팬을 센 불에 달구면 기름이 타서 막이 생기니 약불부터 쓰세요",
+   "bg": "washing dishes with a soft sponge and warm water in a kitchen sink, close up, centered"
+  },
+  {
+   "text": "오늘 설거지할 때 팬 안쪽을 불빛에 비춰 코팅 상태를 확인해 보세요",
+   "bg": "clean nonstick frying pan shining under kitchen light, close up, centered"
+  },
+  {
+   "text": "여러분 집 프라이팬은 지금 어떤 상태인가요?",
+   "bg": "clean nonstick frying pan shining under kitchen light, close up, centered"
+  }
+ ],
+ "description": "계란을 부치기만 하면 가운데가 눌어붙는다면? 🍳\n코팅이 닳은 게 아니라 기름때 때문일 수 있습니다!\n올바른 세척과 사용법을 확인해 보세요.\n여러분 집 프라이팬은 지금 어떤 상태인가요?",
+ "tags": [
+  "#shorts",
+  "#핑포의작은집 연구소",
+  "#프라이팬세척",
+  "#주방살림",
+  "#살림꿀팁",
+  "#프라이팬오래쓰는법",
+  "#코팅팬",
+  "#주방정리"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/11/nonstick-frying-pan-care-cleaning.html",
+ "comment": "설거지할 때마다 눌어붙는 팬 보면 속상하셨죠? 🌧️\n오늘 밤엔 불빛에 팬 안쪽을 한 번 비춰 봐 주세요.\n작은 습관 하나로 주방 도구 수명이 훨씬 길어진답니다 💛",
+ "coupang_keywords": [],
+ "writer": "gemini"
+}
