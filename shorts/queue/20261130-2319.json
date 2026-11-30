@@ -1,0 +1,46 @@
+{
+ "title": "대형 가전 버릴 때 스티커 사면 돈 버려요",
+ "hook": "대형 가전 버릴 때",
+ "voice": "ko-KR-SunHiNeural",
+ "scenes": [
+  {
+   "text": "대형 가전 버릴 때 주민센터부터 가시나요?",
+   "bg": "washing machine standing in a utility room, close up, centered"
+  },
+  {
+   "text": "첫째, 냉장고나 세탁기는 무상방문수거로 수수료 없이 내보낼 수 있습니다",
+   "bg": "washing machine standing in a utility room, close up, centered"
+  },
+  {
+   "text": "둘째, 선풍기 같은 소형 가전은 다섯 개 이상을 묶어야 방문 수거가 가능해요",
+   "bg": "small old electric fan on a floor, close up, centered"
+  },
+  {
+   "text": "셋째, 다섯 개가 안 되면 소형 폐가전 수거함이나 주민센터를 이용하세요",
+   "bg": "small old electric fan on a floor, close up, centered"
+  },
+  {
+   "text": "오늘 집 안에 쌓인 버릴 가전 개수를 한 번 세어 보세요",
+   "bg": "clean apartment interior with stack of appliances collected for disposal, close up, centered"
+  },
+  {
+   "text": "여러분 집엔 지금 어떤 가전이 자리만 차지하고 있나요?",
+   "bg": "clean apartment interior with stack of appliances collected for disposal, close up, centered"
+  }
+ ],
+ "description": "연말 정리를 앞두고 고장 난 가전 버릴 계획이신가요? 🧺\n스티커부터 사지 말고 무상방문수거를 먼저 확인해 보세요!\n버리는 법을 꼼꼼하게 정리했습니다.\n여러분 집엔 지금 어떤 가전이 자리만 차지하고 있나요?",
+ "tags": [
+  "#shorts",
+  "#핑포의작은집 연구소",
+  "#대형폐기물",
+  "#폐가전무상수거",
+  "#살림꿀팁",
+  "#연말정리",
+  "#가전버리기",
+  "#분리배출"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/11/appliance-furniture-disposal-mistakes.html",
+ "comment": "구석에 처박힌 가전들 보면 한숨부터 나오셨죠? 🌧️\n오늘 밤엔 베란다를 한 바퀴 돌며 버릴 것부터 모아 보세요.\n예약 한 통이면 연말 정리가 훨씬 가벼워진답니다 💛",
+ "coupang_keywords": [],
+ "writer": "gemini"
+}
