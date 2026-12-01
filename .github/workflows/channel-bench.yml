@@ -1,0 +1,67 @@
+name: channel-bench
+
+on:
+  # 직접 실행: 유튜브 채널 하나 벤치마킹 (공개 정보만 읽음) → analysis/benchmark/channels/<handle>/
+  workflow_dispatch:
+    inputs:
+      handle:
+        description: "채널 핸들 (@ 포함 또는 빼고)"
+        required: true
+      top:
+        description: "화면을 저장할 상위 쇼츠 수"
+        default: "8"
+      subs:
+        description: "자막을 받을 상위 쇼츠 수 (yt-dlp)"
+        default: "5"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -U requests yt-dlp
+      - name: 채널 모으기
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          HANDLE: ${{ inputs.handle }}
+          TOP: ${{ inputs.top }}
+        run: python -u life/channel_bench.py
+      - name: 상위 쇼츠 자막·영상 화면
+        env:
+          HANDLE: ${{ inputs.handle }}
+          N: ${{ inputs.subs }}
+        run: |
+          D="analysis/benchmark/channels/$(echo "${HANDLE#@}" | sed 's/[^A-Za-z0-9_-]/_/g')"
+          mkdir -p "$D/subs" "$D/frames"
+          for id in $(python -c "import json,sys;v=json.load(open('$D/channel.json'))['videos'];s=sorted([x for x in v if x['seconds']<=180],key=lambda x:-x['views']);print(' '.join(x['id'] for x in s[:int('$N' or 5)]))"); do
+            yt-dlp --skip-download --write-auto-subs --write-subs --sub-langs "ko.*,ko" --sub-format vtt \
+              -o "$D/subs/$id.%(ext)s" "https://www.youtube.com/shorts/$id" 2>&1 | tail -2 || true
+            # 영상 화면 6장 (받을 수 있을 때만)
+            if yt-dlp -q -f "worst[height>=360]/worst" -o "/tmp/$id.%(ext)s" "https://www.youtube.com/shorts/$id" 2>/dev/null; then
+              f=$(ls /tmp/$id.* | head -1)
+              len=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+              for k in 0 1 2 3 4 5; do
+                t=$(python -c "print(max(0.5, ${len:-30}*$k/6+0.5))")
+                ffmpeg -loglevel error -y -ss $t -i "$f" -frames:v 1 -vf scale=360:-2 "$D/frames/$id-v$k.jpg"
+              done
+              echo "$id 영상 화면 저장"
+            fi
+          done
+          ls "$D/subs" "$D/frames" | head -60
+      - name: 저장
+        run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add analysis/benchmark/channels
+          git diff --cached --quiet && exit 0
+          git commit -m "채널 벤치마킹 자료: ${{ inputs.handle }}"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
