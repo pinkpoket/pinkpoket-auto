@@ -1,0 +1,57 @@
+name: list-preview
+
+on:
+  # 한 장 목록 쇼츠 미리보기: 보관함(listbank)의 대본을 업로드 없이 카드로 만들어 analysis/list_preview/<ch>/ 에 저장
+  # 그림이 괜찮으면 대본에 "illust_file" 로 그 그림을 지정해 실제 업로드 때 그대로 쓴다.
+  workflow_dispatch:
+    inputs:
+      ch:
+        description: "life 또는 salim"
+        default: "life"
+      only:
+        description: "이 이름이 들어간 대본만 (비우면 전부)"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHANNEL: ${{ inputs.ch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 도구 설치
+        timeout-minutes: 15
+        run: |
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o DPkg::Lock::Timeout=120"
+          export DEBIAN_FRONTEND=noninteractive
+          for i in 1 2 3; do timeout 240 sudo -E apt-get $APT update -q && timeout 400 sudo -E apt-get $APT install -y -q ffmpeg fonts-noto-cjk fonts-noto-cjk-extra > /tmp/apt.log 2>&1 && break; sleep 10; done
+          pip install -q requests pillow edge-tts==7.3.1
+      - name: 미리보기 만들기
+        env:
+          DRY_RUN: "1"
+          SHORTS_QUEUE: _listq
+          PREVIEW_DIR: analysis/list_preview/${{ inputs.ch }}
+          CF_ACCOUNT_ID: ${{ inputs.ch == 'life' && (vars.LIFE_CF_ACCOUNT_ID || vars.NEWS_CF_ACCOUNT_ID) || vars.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ inputs.ch == 'life' && (secrets.LIFE_CF_API_TOKEN || secrets.NEWS_CF_API_TOKEN) || secrets.CF_API_TOKEN }}
+        run: |
+          mkdir -p _listq
+          B=$([ "${{ inputs.ch }}" = life ] && echo life/shorts/listbank || echo shorts/listbank)
+          for f in $B/*.json; do case "$f" in *"${{ inputs.only }}"*) cp "$f" _listq/ ;; esac; done
+          ls _listq
+          python -u shorts/make_short.py
+          rm -f analysis/list_preview/${{ inputs.ch }}/*-[0-7].jpg
+      - name: 저장
+        run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add -A analysis/list_preview
+          git diff --cached --quiet && exit 0
+          git commit -m "목록 쇼츠 미리보기 (${{ inputs.ch }})"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q && break; sleep 5; done

@@ -774,6 +774,47 @@ def blog_images(url):
     return []
 
 
+def build_list_video(script, out_path):
+    """한 장 목록 쇼츠 (2026-12-01 핑포 결정, 명언작가 @TV-ge2bs 벤치마킹) — shorts/list_card.py."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import list_card
+    os.makedirs(WORK, exist_ok=True)
+    name = script.get("_name", "list")
+    ill = None
+    if script.get("illust_file") and os.path.exists(os.path.join(REPO, script["illust_file"])):
+        ill = os.path.join(REPO, script["illust_file"])  # 미리보기에서 골라 둔 그림
+    elif script.get("illust"):
+        ill = os.path.join(WORK, f"{name}-illust.jpg")
+        style = ch.P.get("list_illust_style") or ("warm colored pencil and watercolor illustration on plain cream paper, "
+                                                 "soft muted colors, simple clean background, no text, no letters")
+        ok = False
+        for k in range(3):  # 가끔 실패하거나 글자가 섞여 나와서 몇 번 시도
+            if cloudflare_image(script["illust"], ill, style=style):
+                ok = True
+                break
+        if not ok:
+            ill = None
+    png = os.path.join(WORK, f"{name}-card.png")
+    red = tuple(ch.P.get("list_red", (214, 32, 62)))
+    list_card.render(script, png, red=red, illust=ill, brand=ch.P.get("list_brand") or ch.P["name"], logo=LOGO,
+                     seed=len(script.get("title", "")))
+    bgm = sorted(glob.glob(os.path.join(REPO, "brand", "bgm", "*.mp3")))
+    song = random.Random(script.get("title", "")).choice(bgm) if bgm else None
+    list_card.video(png, out_path, seconds=float(ch.P.get("list_seconds", 6)), bgm=song)
+    if os.environ.get("PREVIEW_DIR"):  # 미리보기: 원본 크기 카드도 남김
+        pdir = os.path.join(REPO, os.environ["PREVIEW_DIR"])
+        os.makedirs(pdir, exist_ok=True)
+        shutil.copy(png, os.path.join(pdir, f"{name}-card.png"))
+        if ill:
+            shutil.copy(ill, os.path.join(pdir, f"{name}-illust.jpg"))
+    if not script.get("_desc_done"):
+        tags = " ".join("#" + x.replace(" ", "") for x in script.get("tags", [])[:6])
+        script["description"] = (list_card.description(script) + "\n\n" + (script.get("description") or "").strip()
+                                 + ("\n" + tags if tags and "#" not in (script.get("description") or "") else "")).strip()
+        script["_desc_done"] = True
+    return duration(out_path)
+
+
 def build_video(script, out_path):
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
@@ -1162,7 +1203,7 @@ def main():
             script["_name"] = name
             # 구독 부탁 (2026-11-19 아침만 시험 → 2026-11-26 핑포 결정: 모든 쇼츠): 마지막 장면 한 줄을 더한다
             if ch.P.get("sub_cta") and not script.get("video_file") \
-                    and script.get("format") != "sayeon":
+                    and script.get("format") not in ("sayeon", "list"):
                 last = script["scenes"][-1]
                 script["scenes"] = script["scenes"] + [{"text": ch.P["sub_cta"], "bg": last.get("bg", "")}]
                 entry["sub_cta"] = True
@@ -1174,6 +1215,9 @@ def main():
                 shutil.copy(approved, video)
                 secs = duration(video)
                 print(f"[영상] 허락받은 미리보기 영상 그대로 사용: {script['video_file']}")
+            elif script.get("format") == "list":
+                entry["format"] = "list"
+                secs = build_list_video(script, video)
             else:
                 secs = build_video(script, video)
             entry.update(seconds=round(secs, 1), ai_images=AI_COUNT[0])

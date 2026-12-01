@@ -1,0 +1,54 @@
+name: list-release
+
+on:
+  # 한 장 목록 쇼츠 하루 1편 (2026-12-01 핑포 결정): life-timer 가 시간에 맞춰 부른다
+  #   ch=life  → 인생ON 12:21 / ch=salim → 살림 09:21
+  workflow_dispatch:
+    inputs:
+      ch:
+        description: "life 또는 salim"
+        default: "life"
+      auto:
+        description: "1 이면 시간 창 규칙을 지킴 (life-timer 가 부를 때)"
+        default: "0"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: list-release-${{ github.event.inputs.ch }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: 꺼내기
+        id: r
+        env:
+          CH: ${{ github.event.inputs.ch }}
+          AUTO: ${{ github.event.inputs.auto }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -u ai/list_release.py
+      - name: 올리고 제작 시작
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add -A life/shorts shorts/listbank shorts/queue
+          git diff --cached --quiet && exit 0
+          git commit -q -m "목록 쇼츠 꺼냄 (${{ github.event.inputs.ch }})"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
+          sleep 10
+          [ -n "${{ steps.r.outputs.next }}" ] && gh workflow run "${{ steps.r.outputs.next }}" --ref main
+          true

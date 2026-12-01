@@ -823,6 +823,66 @@ def life_shorts(models):
     dispatch("shorts-life.yml")
 
 
+# ================================================================ 한 장 목록 쇼츠 (2026-12-01, 보관함이 빌 때만)
+def check_list(d):
+    errs = []
+    it = d.get("items") or []
+    if not (8 <= len(it) <= 15):
+        errs.append(f"items 는 8~15개 (지금 {len(it)})")
+    for x in it:
+        if not (isinstance(x, list) and len(x) == 2):
+            errs.append("items 는 [굵은 말, 짧은 설명] 쌍의 목록")
+            break
+        if len(x[0]) > 15 or len(x[1]) > 15:
+            errs.append(f"너무 긴 항목: {x} (각 15자 이내)")
+    lt = d.get("list_title") or []
+    if len(lt) != 2 or any(len(re.sub(r"[\[\]]", "", s)) > 16 for s in lt):
+        errs.append("list_title 은 2줄, 줄마다 16자 이내")
+    for k in ("title", "illust", "description", "tags", "comment"):
+        if not d.get(k):
+            errs.append(f"{k} 없음")
+    return errs
+
+
+def list_short(ch, models):
+    if ch == "life":
+        guide = (ROOT / "life/SHORTS_GUIDE.md").read_text(encoding="utf-8")
+        log = load(ROOT / "life/data/shorts_log.json", []) or []
+        who = "유튜브 채널 「인생ON : 마음의 불을 켜다」(50~70대)"
+        topic = "자식·돈·사람 관계 주제만 (건강·명언·위인 금지)"
+    else:
+        guide = (ROOT / "SHORTS_GUIDE.md").read_text(encoding="utf-8")
+        log = load(ROOT / "data/shorts_log.json", []) or []
+        who = "유튜브 쇼츠 채널 「핑포의 작은집 연구소」(30~50대 살림)"
+        topic = "작은 집 살림·청소·정리·세탁·절약 (계절에 맞게, 건강·의학 주장 금지, 위험한 세제 섞기 금지)"
+    titles = titles_from([e.get("title") for e in log], n=40)
+    ex = latest_example(("life/shorts/done/*.json" if ch == "life" else "shorts/done/*.json"))
+    exl = next((load(f, {}) for f in sorted(glob.glob(str(ROOT / ("life/shorts/done/*.json" if ch == "life" else "shorts/done/*.json"))), reverse=True)
+                if (load(f, {}) or {}).get("format") == "list"), None) or ex
+    prompt = header(who + "의 '한 장 목록 쇼츠' 작가") + f"""한 장짜리 목록 쇼츠(6초 정지 화면)를 하나 쓴다. 주제: {topic}.
+- 제목 공식: 손해·경고 + 숫자 (예: "모르면 돈만 날리는 ○○ 10가지", "절대 하면 안 되는 ○○ 12가지").
+- list_title: 화면 큰 제목 2줄. 강조할 낱말은 [ ] 로 감싼다.
+- items: 8~15개, 각 ["굵은 말(15자 이내)", "짧은 설명(15자 이내)"]. 누구나 맞다고 할 사실·상식만, 숫자·가격·효능 주장 없이.
+- illust: 오른쪽 아래 그림 영어 묘사 (사람·물건 한 장면, 글자 없이).
+- closing: 한 줄 마무리(설명란). description: 해시태그 6개. tags: 해시태그 낱말 목록. comment: 2줄 댓글.
+- JSON 키: format("list"), title, list_title, items, illust, closing, description, tags, comment.
+
+최근 제목 (겹치지 않게):
+{chr(10).join('- ' + t for t in titles)}
+
+[형식 예시]
+{json.dumps(exl, ensure_ascii=False)[:2500]}
+
+[채널 규칙]
+{guide[:6000]}
+"""
+    d = write_loop(models, prompt, check_list)
+    d["format"] = "list"
+    d["coupang_keywords"] = []
+    d["writer"] = "gemini"
+    return d
+
+
 JOBS = {
     "salim-blog": ("flash", salim_blog),
     "news-blog": ("flash", news_blog),

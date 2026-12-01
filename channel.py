@@ -55,6 +55,10 @@ PROFILES = {
         "shorts_outro_bg": "cozy pink bedroom corner with soft lamp light",
         "comment_fallback": "오늘은 '{hook}' 이야기였어요 🏠\n작은 집도 조금만 손보면 훨씬 포근해지더라고요 💛",
         "yt_category": "26",
+        # 한 장 목록 쇼츠 (2026-12-01 핑포 결정, 명언작가 벤치마킹 — 하루 1편 시험, shorts/list_card.py)
+        "list_brand": "핑포의 작은집 연구소", "list_red": (205, 45, 115),
+        "list_illust_style": ("cute warm hand-drawn illustration, colored pencil and soft watercolor on plain cream paper, "
+                              "pastel pink and warm beige tones, simple, isolated objects, no text, no letters, no labels"),
         "voice_gain": 1.8, "bgm_volume": 0.07,
         # 목소리 속도: 기본 +35% → +45% (2026-11-03 핑포 요청 '더 빠르게')
         "tts_rate": "+45%",
@@ -122,7 +126,10 @@ PROFILES = {
         "voice": "ko-KR-SunHiNeural", "long_voice": "ko-KR-InJoonNeural", "tts_pitch": "-6Hz", "tts_rate": "+0%",
         # 쇼츠 남성 목소리(인준)가 느려서 빠르게 (2026-11-05 핑크포켓님 요청). 대본의 "rate" 가 있으면 그게 먼저.
         "voice_rates": {"ko-KR-InJoonNeural": "+15%"},
-        "image_steps": 4, "max_images": 4, "tag": "인생온", "bg_cache": 80, "image_source": "stock", "link_long": True,
+        "image_steps": 4, "max_images": 4, "list_brand": "인생ON", "list_red": (214, 32, 62),
+        "list_illust_style": ("warm illustration, colored pencil and soft watercolor on plain cream paper, gentle realistic "
+                              "Korean faces, muted warm colors, simple background, no text, no letters, no labels"),
+        "tag": "인생온", "bg_cache": 80, "image_source": "stock", "link_long": True,
         # 2026-11-10 벤치마킹 반영(핑포 결정): 그림을 장면마다 새로(4장 → 장면 수만큼, 무료 사진이라 한도 걱정 없음),
         # 첫 장면은 위 노란 상자·자막 대신 화면 가운데 큰 제목 카드
         # ⏸ 2026-11-12 되돌림: 제목 카드·장면마다 사진 적용 뒤 조회수가 1,000~1,400 → 170~970 으로 떨어짐 (핑포 "완전 망했다")
