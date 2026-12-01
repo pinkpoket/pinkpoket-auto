@@ -1,0 +1,46 @@
+{
+ "title": "식칼이 토마토에 미끄러질 때, 버리지 마세요",
+ "hook": "무딘 칼 살리는 법",
+ "voice": "ko-KR-SunHiNeural",
+ "scenes": [
+  {
+   "text": "토마토 썰 때 칼이 미끄러지시나요?",
+   "bg": "kitchen knife resting on a cutting board, close up, centered"
+  },
+  {
+   "text": "첫째, 날 끝이 휘었는지 종이나 토마토로 확인하세요",
+   "bg": "kitchen knife resting on a cutting board, close up, centered"
+  },
+  {
+   "text": "둘째, 숫돌이나 칼갈이를 쓸 때는 각도를 일정하게 유지해야 안전해요",
+   "bg": "whetstone for sharpening kitchen knives soaked in water, close up, centered"
+  },
+  {
+   "text": "셋째, 거친 면으로 날을 세운 뒤 고운 면으로 매끈하게 다듬어 주세요",
+   "bg": "whetstone for sharpening kitchen knives soaked in water, close up, centered"
+  },
+  {
+   "text": "넷째, 쓴 뒤에는 바로 씻고 물기를 닦아 녹슬지 않게 보관하세요",
+   "bg": "clean stainless steel kitchen knife dried with a cloth, close up, centered"
+  },
+  {
+   "text": "오늘 가장 자주 쓰는 식칼로 종이 시험부터 해 보세요",
+   "bg": "clean stainless steel kitchen knife dried with a cloth, close up, centered"
+  }
+ ],
+ "description": "토마토 껍질에서 칼이 미끄러진다면 무뎌진 신호예요! 🔪\n숫돌과 칼갈이로 식칼을 되살리는 순서와 보관법을 정리했습니다.\n여러분 집 칼은 어디에 두고 계신가요?",
+ "tags": [
+  "#shorts",
+  "#핑포의작은집연구소",
+  "#식칼갈기",
+  "#숫돌사용법",
+  "#살림꿀팁",
+  "#주방정리",
+  "#식칼보관",
+  "#요리도구관리"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/11/kitchen-knife-sharpening-whetstone.html",
+ "comment": "칼날이 밀려 요리할 때마다 답답하셨죠? 🌧️\n오늘 밤엔 칼이 쓱 잘 드는지 종이 한 장으로 시험해 보세요.\n작은 손질 하나로 요리 시간이 훨씬 가벼워진답니다 💛",
+ "coupang_keywords": [],
+ "writer": "gemini"
+}
