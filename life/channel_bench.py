@@ -50,6 +50,12 @@ def main():
         page = r.get("nextPageToken")
         if not page:
             break
+    # 업로드 목록 순서가 어긋날 때가 있어 최신 영상은 검색으로도 한 번 더 모은다
+    r = requests.get(api + "search", headers=h, timeout=30, params={
+        "part": "id", "channelId": c["id"], "order": "date", "type": "video", "maxResults": 50}).json()
+    newest = [it["id"]["videoId"] for it in r.get("items", [])]
+    print("검색 최신:", len(newest), r.get("error", {}).get("message", ""))
+    ids = list(dict.fromkeys(newest + ids))
     vids = []
     for i in range(0, len(ids), 50):
         r = requests.get(api + "videos", headers=h, timeout=30, params={
@@ -72,7 +78,7 @@ def main():
                     open(os.path.join(OUT, "frames", f"{v['id']}-{n}.jpg"), "wb").write(b.content)
             except requests.RequestException:
                 pass
-    json.dump({"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "channel": info, "videos": vids},
+    json.dump({"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "channel": info, "videos": vids},
               open(os.path.join(OUT, "channel.json"), "w"), ensure_ascii=False, indent=1)
     print(f"영상 {len(vids)}편 (쇼츠 {len(shorts)}), 상위 {TOP}편 화면 저장")
 
