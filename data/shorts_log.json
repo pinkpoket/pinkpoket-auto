@@ -743,5 +743,18 @@
   "url": "https://youtube.com/shorts/clrVfEBTyj8",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261202-0921.json",
+  "at": "2026-12-02 00:23",
+  "title": "청소용품에 돈 쓰지 마세요 집에 있는 걸로 하는 청소 10가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 0,
+  "video_id": "BE1r_WqzwPo",
+  "url": "https://youtube.com/shorts/BE1r_WqzwPo",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
