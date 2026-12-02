@@ -53,6 +53,6 @@
 ## 🗒 한 장 목록 쇼츠 — 2026-12-01 핑포 결정 (하루 1편 시험, 한국 09:21)
 - 벤치마킹: 「명언작가」(@TV-ge2bs) — 6초 정지 화면 한 장에 "N가지" 목록 (살림 꿀팁 목록이 50만~100만 회).
 - 보관함: `shorts/listbank/YYYYMMDD-a.json`. life-timer 가 09:21 에 list-release.yml(ch=salim)로 하나씩 꺼냄. 비면 Gemini 가 대신 씀. 기존 살림 쇼츠(12:37·20:37)는 그대로.
-- 형식: {"format":"list", "title", "list_title":[2줄, 강조 [ ]], "items":[[굵은 말 ≤15자, 설명 ≤15자] × 8~12개], "illust":"오른쪽 아래 물건 그림 영어 묘사(상표·글자 없이)", "closing", "description":"해시태그 6개", "tags", "comment"}
+- 형식: {"format":"list", "title", "list_title":[2줄, 강조 [ ]], "items":[[굵은 말 ≤11자, 설명 ≤10자] × 8~10개 — 2026-12-02 핑포 "글자가 너무 작다" → 짧게 써서 글씨를 키움], "illust":"오른쪽 아래 물건 그림 영어 묘사(상표·글자 없이)", "closing", "description":"해시태그 6개", "tags", "comment"}
 - 사실만: 위험한 세제 섞기 금지(락스+산성), 건강·효능 주장 금지, 숫자는 널리 알려진 것만.
 - 그림은 list-preview.yml(ch=salim)로 미리 보고 좋은 그림을 `shorts/listimg/` 에 두고 "illust_file" 로 고정.

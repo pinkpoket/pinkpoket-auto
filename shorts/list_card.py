@@ -61,10 +61,24 @@ def _parts(text):
     return out
 
 
+TRACK = -0.04  # 글자 사이를 살짝 좁혀 같은 폭에 더 크게 (벤치마킹 채널처럼 꽉 찬 글씨)
+
+
+def tlen(d, text, f):
+    return d.textlength(text, font=f) + TRACK * f.size * max(len(text) - 1, 0)
+
+
+def ttext(d, xy, text, f, fill):
+    x, y = xy
+    for ch_ in text:
+        d.text((x, y), ch_, font=f, fill=fill)
+        x += d.textlength(ch_, font=f) + TRACK * f.size
+    return x
+
+
 def _draw_rich(d, x, y, parts, f, base, hi):
     for t, red in parts:
-        d.text((x, y), t, font=f, fill=hi if red else base)
-        x += d.textlength(t, font=f)
+        x = ttext(d, (x, y), t, f, hi if red else base)
     return x
 
 
@@ -72,7 +86,7 @@ def _fit(d, parts, weight, max_w, start, lo=40):
     size = start
     while size > lo:
         f = _font(weight, size)
-        if sum(d.textlength(t, font=f) for t, _ in parts) <= max_w:
+        if sum(tlen(d, t, f) for t, _ in parts) <= max_w:
             return f
         size -= 4
     return _font(weight, lo)
@@ -89,8 +103,8 @@ def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, b
     img = paper(seed)
     d = ImageDraw.Draw(img)
     # 맨 위 작은 채널 표시
-    y = 70
-    if brand:
+    y = 46
+    if brand and os.environ.get("LIST_BRAND_LINE"):
         bf = _font("Bold", 34)
         bw = d.textlength(brand, font=bf)
         ls = 44 if logo and os.path.exists(logo) else 0
@@ -106,11 +120,11 @@ def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, b
     for k, line in enumerate(lines[:2]):
         parts = _parts(line)
         base, hi = (red, dark) if k == 0 else (dark, red)
-        f = _fit(d, parts, "Black", W - 100, 118 if k == 0 else 104)
-        tw = sum(d.textlength(t, font=f) for t, _ in parts)
+        f = _fit(d, parts, "Black", W - 60, 160 if k == 0 else 150)
+        tw = sum(tlen(d, t, f) for t, _ in parts)
         _draw_rich(d, (W - tw) / 2, y, parts, f, base, hi)
-        y += int(f.size * 1.22)
-    y += 30
+        y += int(f.size * 1.12)
+    y += 24
     # 그림 자리 (오른쪽 아래)
     items = [it if isinstance(it, (list, tuple)) else [it, ""] for it in script["items"]][:16]
     n = len(items)
@@ -119,31 +133,31 @@ def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, b
     bottom = H - 70
     # 목록: 모든 줄을 같은 크기로 — 칸 높이와 (그림 옆 줄은 그림 왼쪽까지의) 폭에 모두 맞는 가장 큰 크기.
     # 설명을 옆에 붙이는 한 줄 방식과 아래에 쓰는 두 줄 방식 중 글씨가 더 커지는 쪽을 고른다.
-    x0 = 56
+    x0 = 40
     has_b = any(b for _, b in items)
 
     def layout(size, two):
-        fk, fv = _font("Black", size), _font("Bold", int(size * 0.8))
-        need = size * (2.0 if two else 1.0) + size * 0.32
+        fk, fv = _font("Black", size), _font("Bold", int(size * 0.9))
+        need = size * (2.0 if two else 1.0) + size * 0.28
         lh = min((bottom - y) / n, need + size * 0.9)
         if lh < need:
             return None
-        nw = d.textlength("10", font=fk) + 20
+        nw = d.textlength("10", font=fk) + 16
         for i, (a, b) in enumerate(items):
             yy = y + i * lh
-            max_w = (ix - 24 - x0) if (iw and yy + need > iy + 20) else (W - 50 - x0)
-            w1 = nw + d.textlength(a, font=fk)
+            max_w = (ix - 10 - x0) if (iw and yy + need > iy + 40) else (W - 36 - x0)
+            w1 = nw + tlen(d, a, fk)
             if two:
-                w = max(w1, nw + d.textlength(b, font=fv))
+                w = max(w1, nw + tlen(d, b, fv))
             else:
-                w = w1 + (14 + d.textlength("— " + b, font=fv) if b else 0)
+                w = w1 + (14 + tlen(d, "— " + b, fv) if b else 0)
             if w > max_w:
                 return None
         return fk, fv, lh, nw, two
 
     best = None
     for two in ([False, True] if has_b else [False]):
-        size = 70
+        size = 84
         while size > 26 and not layout(size, two):
             size -= 2
         if best is None or size > best[0]:
@@ -154,12 +168,11 @@ def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, b
         yy = y + i * lh
         d.text((x0, yy), f"{i + 1}", font=fk, fill=dark)
         tx = x0 + nw
-        d.text((tx, yy), a, font=fk, fill=dark)
+        ex = ttext(d, (tx, yy), a, fk, dark)
         if b and two:
-            d.text((tx, yy + size * 1.12), b, font=fv, fill=red)
+            ttext(d, (tx, yy + size * 1.1), b, fv, red)
         elif b:
-            sx = tx + d.textlength(a, font=fk) + 14
-            d.text((sx, yy + size * 0.16), "— " + b, font=fv, fill=red)
+            ttext(d, (ex + 14, yy + size * 0.1), "— " + b, fv, red)
     if iw:
         il = Image.open(illust).convert("RGB")
         r = max(iw / il.width, ih / il.height)

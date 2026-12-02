@@ -827,14 +827,14 @@ def life_shorts(models):
 def check_list(d):
     errs = []
     it = d.get("items") or []
-    if not (8 <= len(it) <= 15):
-        errs.append(f"items 는 8~15개 (지금 {len(it)})")
+    if not (8 <= len(it) <= 10):
+        errs.append(f"items 는 8~10개 (지금 {len(it)})")
     for x in it:
         if not (isinstance(x, list) and len(x) == 2):
             errs.append("items 는 [굵은 말, 짧은 설명] 쌍의 목록")
             break
-        if len(x[0]) > 15 or len(x[1]) > 15:
-            errs.append(f"너무 긴 항목: {x} (각 15자 이내)")
+        if len(x[0]) > 11 or len(x[1]) > 10:
+            errs.append(f"너무 긴 항목: {x} (굵은 말 11자·설명 10자 이내 — 글씨를 크게 하려고)")
     lt = d.get("list_title") or []
     if len(lt) != 2 or any(len(re.sub(r"[\[\]]", "", s)) > 16 for s in lt):
         errs.append("list_title 은 2줄, 줄마다 16자 이내")
@@ -862,7 +862,7 @@ def list_short(ch, models):
     prompt = header(who + "의 '한 장 목록 쇼츠' 작가") + f"""한 장짜리 목록 쇼츠(6초 정지 화면)를 하나 쓴다. 주제: {topic}.
 - 제목 공식: 손해·경고 + 숫자 (예: "모르면 돈만 날리는 ○○ 10가지", "절대 하면 안 되는 ○○ 12가지").
 - list_title: 화면 큰 제목 2줄. 강조할 낱말은 [ ] 로 감싼다.
-- items: 8~15개, 각 ["굵은 말(15자 이내)", "짧은 설명(15자 이내)"]. 누구나 맞다고 할 사실·상식만, 숫자·가격·효능 주장 없이.
+- items: 8~10개, 각 ["굵은 말(11자 이내)", "짧은 설명(10자 이내)"] — 짧을수록 화면 글씨가 커진다. 누구나 맞다고 할 사실·상식만, 숫자·가격·효능 주장 없이.
 - illust: 오른쪽 아래 그림 영어 묘사 (사람·물건 한 장면, 글자 없이).
 - closing: 한 줄 마무리(설명란). description: 해시태그 6개. tags: 해시태그 낱말 목록. comment: 2줄 댓글.
 - JSON 키: format("list"), title, list_title, items, illust, closing, description, tags, comment.
