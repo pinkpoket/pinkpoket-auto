@@ -1,0 +1,50 @@
+{
+ "format": "shorts",
+ "title": "못 없이 스탠드 놓는 자리, 집 상황별 배치법",
+ "hook": "스탠드 명당",
+ "scenes": [
+  {
+   "text": "스탠드 사 두고 구석에만 두셨나요?",
+   "bg": "close up of a floor lamp standing in a dark room corner, centered"
+  },
+  {
+   "text": "첫째, 원룸은 책상 아래와 침대 옆에 빛을 나눠 두세요.",
+   "bg": "close up of a desk lamp and a bedside warm light, centered"
+  },
+  {
+   "text": "잠들기 전엔 천장 등 끄고 침대 등만 켜면 공간이 분리돼요.",
+   "bg": "close up of a warm bedside mood light glowing in the dark, centered"
+  },
+  {
+   "text": "둘째, 북향 방은 창 반대편 안쪽 구석에 위로 쏘는 스탠드를 두세요.",
+   "bg": "close up of an uplighter floor lamp facing a bright wall, centered"
+  },
+  {
+   "text": "벽면을 밝혀야 방 전체가 넓고 환해 보여요.",
+   "bg": "close up of light reflecting on a bright wall from a floor lamp, centered"
+  },
+  {
+   "text": "오늘 밤 집에 있는 스탠드를 어두운 구석으로 옮겨 보세요.",
+   "bg": "close up of turning on a warm standing lamp in a corner, centered"
+  }
+ ],
+ "outro": "",
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/lamp-placement-no-drill-small-room.html",
+ "description": "#스탠드위치 #간접조명 #원룸인테리어 #북향방인테리어 #살림꿀팁 #핑포의작은집연구소",
+ "tags": [
+  "스탠드위치",
+  "간접조명",
+  "원룸인테리어",
+  "북향방인테리어",
+  "살림꿀팁",
+  "못없이인테리어",
+  "전셋집인테리어",
+  "핑포의작은집연구소",
+  "shorts"
+ ],
+ "comment": "애물단지가 된 스탠드, 어디 둘지 고민이셨죠? 💡\n오늘 밤 자리만 살짝 바꿔 보세요. 방 분위기가 완전히 달라져요 💛",
+ "coupang_keywords": [],
+ "illust_file": "shorts/listimg/20261203-a.jpg",
+ "voice": "ko-KR-SunHiNeural",
+ "writer": "gemini"
+}
