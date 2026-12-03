@@ -1,0 +1,48 @@
+{
+ "format": "shorts",
+ "title": "형광등 깜빡일 때 LED 바꿀까? 전셋집 확인 필수",
+ "hook": "형광등 LED 교체",
+ "scenes": [
+  {
+   "text": "천장 형광등 깜빡이면 이참에 LED 바꿀까 고민되시죠?",
+   "bg": "close up of a flickering ceiling fluorescent light in a living room, centered"
+  },
+  {
+   "text": "먼저 커버를 열어 램프 모양부터 확인해 보세요.",
+   "bg": "close up of opening a ceiling light cover, centered"
+  },
+  {
+   "text": "길쭉한 직관형인지 둥근 환형인지 살펴봐야 해요.",
+   "bg": "close up of tube and circular fluorescent lamps, centered"
+  },
+  {
+   "text": "가장 손쉬운 건 기존 램프만 바꾸는 호환형이에요.",
+   "bg": "close up of LED replacement lamp and old ballast information, centered"
+  },
+  {
+   "text": "전셋집이라면 집주인과 먼저 이야기하고 뗀 등도 잘 보관하세요.",
+   "bg": "close up of a cardboard box storing old light fixtures, centered"
+  },
+  {
+   "text": "오늘 커버를 열어 램프 모양과 안정기 표시를 사진으로 찍어 두세요.",
+   "bg": "close up of a smartphone taking a photo of a ceiling light ballast label, centered"
+  }
+ ],
+ "outro": "",
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/fluorescent-to-led-replacement-rental.html",
+ "description": "#형광등LED교체 #LED등기구 #전셋집인테리어 #셀프인테리어 #살림꿀팁 #핑포의작은집연구소",
+ "tags": [
+  "형광등LED교체",
+  "LED등기구",
+  "전셋집인테리어",
+  "셀프인테리어",
+  "살림꿀팁",
+  "핑포의작은집연구소",
+  "shorts"
+ ],
+ "comment": "깜빡이는 천장 등, 매번 미루셨나요? 💡\n오늘 밤 커버를 열어 사진 한 장만 찍어 두세요. 훨씬 쉬워져요 💛",
+ "coupang_keywords": [],
+ "illust_file": "shorts/listimg/20261203-a.jpg",
+ "voice": "ko-KR-SunHiNeural",
+ "writer": "gemini"
+}
