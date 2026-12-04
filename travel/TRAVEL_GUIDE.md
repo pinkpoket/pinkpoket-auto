@@ -1,6 +1,6 @@
 # ✈️ 핑포 여행 블로그 — 네이버 원고 규칙
 
-- 블로그 이름: **핑포 트립** (별명 핑포, 2026-12-05 핑포 결정). 프로필·커버·상단 그림: `brand/travel/`
+- 블로그 이름: **핑포 트립** (별명 핑포, 2026-12-05 핑포 결정). 로고(핑포가 만든 노을 구름 원형 로고, PINGPO TRIP)·프로필·커버·상단 그림: `brand/travel/`
 - 블로그: https://blog.naver.com/1117jhw (2026-12-05 핑포 결정: 오래 써 온 개인 블로그를 여행 블로그로 살림). 이웃추가 주소: https://m.blog.naver.com/BuddyAddForm.naver?blogId=1117jhw
 - 살림 블로그(`NAVER_GUIDE.md`)와 같은 방식: Claude 예약 작업이 **하루 1번 2편**(2026-12-05 핑포 결정) 원고를 써서 Claude 페이지(아티팩트)로 올리고, 핑포가 직접 복사·붙여넣기·발행한다. 네이버 자동 발행 금지.
 - 사진은 살림 원고와 같은 `naver/jobs/` → `naver.yml` 을 쓴다. 작업 ID 는 `YYYYMMDD-tK` (t = travel, K = 그날 다음 번호). 기록은 `travel/log.txt`.
