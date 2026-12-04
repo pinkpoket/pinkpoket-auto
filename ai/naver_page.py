@@ -49,14 +49,14 @@ def big_heads(html, px=HEAD_PX):
 
 
 # 페이지 색 (본문 복사 영역 바깥만 — 네이버에 붙는 본문 모양은 같음)
-# travel = 여행 블로그(1117jhw) 원고: 살림 원고(분홍)와 헷갈리지 않게 파란색 (2026-12-05 핑포 결정)
+# travel = 여행 블로그(pingpo-trip) 원고: 살림 원고(분홍)와 헷갈리지 않게 파란색 (2026-12-05 핑포 결정)
 THEMES = {
     "pink": dict(prefix="네이버 원고", bg="#fff7fa", main="#d9488b", hover="#c23a7a", line="#f3c1d6",
                  dark="#4a1f35", dash="#e7a9c4", notice=""),
     "travel": dict(prefix="여행 원고", bg="#f2f8fd", main="#2b7bb9", hover="#1f6299", line="#bcd8ef",
                    dark="#1f3a4a", dash="#9cc3e4",
-                   notice='<div class="box notice"><b>✈️ 여행 블로그(1117jhw)에 올릴 원고예요</b> — 살림 블로그와 헷갈리지 않게 확인해 주세요'
-                          '<div style="margin-top:8px">🔗 이웃추가 주소: <span id="buddy">https://m.blog.naver.com/BuddyAddForm.naver?blogId=1117jhw</span></div>'
+                   notice='<div class="box notice"><b>✈️ 여행 블로그(pingpo-trip)에 올릴 원고예요</b> — 살림 블로그와 헷갈리지 않게 확인해 주세요'
+                          '<div style="margin-top:8px">🔗 이웃추가 주소: <span id="buddy">https://m.blog.naver.com/BuddyAddForm.naver?blogId=pingpo-trip</span></div>'
                           '<button class="btn" onclick="cpText(\'buddy\')">이웃추가 주소 복사</button><div class="ok" id="msg2"></div></div>'),
 }
 
