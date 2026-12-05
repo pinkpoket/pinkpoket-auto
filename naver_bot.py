@@ -39,6 +39,7 @@ def style_of(jid, i):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    quota_out = False  # 하루 무료 한도(4006)가 끝나면 남은 사진은 AI 시도 없이 넘김 → naver_stock.py 가 무료 사진으로 채움
     for job in sorted(glob.glob(os.path.join(ROOT, "naver", "jobs", "*.json"))):
         if job.endswith(".result.json") or os.path.exists(job[:-5] + ".result.json"):
             continue
@@ -47,7 +48,7 @@ def main():
         files = []
         for i, it in enumerate((obj.get("images") or [])[:3], 1):
             path = os.path.join(OUT, f"{jid}-{i}.jpg")
-            for attempt in range(3):
+            for attempt in range(0 if quota_out else 3):
                 try:
                     make_images.fetch(str(it.get("prompt", "")), path, i + attempt,
                                       style=style_of(jid, i), steps=STEPS)
@@ -55,6 +56,9 @@ def main():
                     break
                 except Exception as e:  # noqa: BLE001
                     print(f"[네이버 사진] {jid} #{i} 실패: {e}")
+                    if "4006" in str(e) or "daily free allocation" in str(e):
+                        quota_out = True  # 2026-12-05: 한도 초과에 15초씩 재시도하다 20분 제한에 걸려 결과가 안 올라왔음
+                        break
                     if attempt < 2:
                         time.sleep(15)  # 잠깐 몰린 요청(429 등)은 조금 기다리면 풀리는 경우가 많음
         products = []
