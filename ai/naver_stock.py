@@ -50,7 +50,9 @@ def main():
     else:  # Claude 원고 (naver.yml): 오늘 만든 작업 중 사진 0장인 것
         import datetime as dt
         today = (dt.datetime.utcnow() + dt.timedelta(hours=9)).strftime("%Y%m%d")
-        paths = sorted(glob.glob(str(ROOT / f"naver/jobs/{today}-*.result.json")))
+        # 오늘 + 미리 쓰기(발행 예정 날짜가 미래인 작업)도 채운다 (2026-12-05 미리 쓰기에서 12-07·08 작업이 0장으로 남았음)
+        paths = sorted(p for p in glob.glob(str(ROOT / "naver/jobs/*.result.json"))
+                       if os.path.basename(p)[:8].isdigit() and os.path.basename(p)[:8] >= today)
     for res_path in paths:
         res = json.loads(Path(res_path).read_text(encoding="utf-8"))
         if res.get("images"):
