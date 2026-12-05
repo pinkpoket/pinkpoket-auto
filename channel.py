@@ -123,7 +123,8 @@ PROFILES = {
         "yt_category": "22",
         "voice_gain": 1.8, "bgm_volume": 0.07,
         # 시니어 시청자용: 쇼츠 목소리 D(여성 선희, 낮게, 기본 속도), 긴 영상은 남성 인준(낮게, 기본 속도), 그림은 4장만 만들어 장면끼리 나눠 씀(2026-11-12 되돌림), 화면 이름은 "인생온"
-        "voice": "ko-KR-SunHiNeural", "long_voice": "ko-KR-InJoonNeural", "tts_pitch": "-6Hz", "tts_rate": "+0%",
+        # 2026-12-05 핑포 결정: 쇼츠는 남자 목소리(인준)로만 — 여성 비교 편도 그만 (11-15 비교: 남성 1,099회 vs 여성 895회)
+        "voice": "ko-KR-InJoonNeural", "long_voice": "ko-KR-InJoonNeural", "tts_pitch": "-6Hz", "tts_rate": "+0%",
         # 쇼츠 남성 목소리(인준)가 느려서 빠르게 (2026-11-05 핑크포켓님 요청). 대본의 "rate" 가 있으면 그게 먼저.
         "voice_rates": {"ko-KR-InJoonNeural": "+15%"},
         "image_steps": 4, "max_images": 4, "list_brand": "인생ON", "list_red": (214, 32, 62),
