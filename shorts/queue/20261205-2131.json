@@ -1,0 +1,45 @@
+{
+ "format": "scene",
+ "title": "전기장판·온풍기·라디에이터, 전기요금 아끼는 기준",
+ "hook": "난방비 아끼는 법",
+ "scenes": [
+  {
+   "text": "보일러 켜도 발 시리세요?",
+   "bg": "close up of a cold indoor floor in winter, warm lighting, centered"
+  },
+  {
+   "text": "첫째, 전기장판은 몸만 닿아 데워 전력량 부담이 가장 적어요.",
+   "bg": "close up of an electric blanket control panel on the floor, cozy room, centered"
+  },
+  {
+   "text": "둘째, 온풍기는 켜자마자 따뜻하지만 길게 켜면 요금이 크게 불어나요.",
+   "bg": "close up of a modern small fan heater on the desk, warm interior, centered"
+  },
+  {
+   "text": "셋째, 라디에이터는 방을 천천히 데우고 꺼도 온기가 오래 남아요.",
+   "bg": "close up of an oil radiator standing near a white wall, cozy room, centered"
+  },
+  {
+   "text": "기기 뒷면 소비전력과 켜는 시간을 곱해 한 달 사용량을 확인해 보세요.",
+   "bg": "close up of an electrical appliance label with power specs, clean background, centered"
+  }
+ ],
+ "illust": "cozy winter indoor scene with heating appliances, warm tone, clean background, centered",
+ "closing": "그럼 오늘 밤, 난방기기 뒷면 숫자부터 확인해 보세요.",
+ "description": "#전기장판 #온풍기 #라디에이터 #전기요금 #난방비절약 #겨울난방 #살림꿀팁 #핑포의작은집연구소",
+ "tags": [
+  "전기장판",
+  "온풍기",
+  "라디에이터",
+  "전기요금",
+  "난방비절약",
+  "겨울난방",
+  "살림꿀팁",
+  "핑포의작은집연구소"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/electric-mat-fan-heater-radiator-cost.html",
+ "comment": "집에 있는 난방기기, 몇 와트짜리 쓰고 계신가요? 🔌\n댓글로 알려 주시면 같이 계산해 드릴게요 💛",
+ "coupang_keywords": [],
+ "voice": "ko-KR-SunHiNeural",
+ "writer": "gemini"
+}
