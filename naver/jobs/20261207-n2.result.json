@@ -1,4 +1,8 @@
 {
- "images": [],
+ "images": [
+  "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@63a67ad8eba673f582ef946f2fe6686176552492/images/naver/20261207-n2-1.jpg",
+  "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@63a67ad8eba673f582ef946f2fe6686176552492/images/naver/20261207-n2-2.jpg",
+  "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@63a67ad8eba673f582ef946f2fe6686176552492/images/naver/20261207-n2-3.jpg"
+ ],
  "products": []
 }
