@@ -97,11 +97,27 @@ TTS_RATE = os.environ.get("TTS_RATE") or ch.P.get("tts_rate", "+35%")
 TTS_PITCH = ch.P.get("tts_pitch", "+0Hz")
 
 
+def speakable(text):
+    """귀로 들을 때 잘못 읽히는 기호를 말로 바꾼다 (화면 자막은 원래 글 그대로).
+    2026-12-05 핑포 요청: 시니어분들이 귀로 들었을 때 가장 알아듣기 쉽게."""
+    s = text
+    s = re.sub(r"(\d)\s*~\s*(\d)", r"\1에서 \2", s)          # 40~60 → 40에서 60
+    s = re.sub(r"(\d)\s*%", r"\1퍼센트", s)
+    s = s.replace("%", "퍼센트")
+    s = re.sub(r"(\S)\s*\+\s*(\S)", r"\1와 \2", s)          # 베이킹소다+물 → 베이킹소다와 물
+    s = re.sub(r"\s*(→|->|=>)\s*", ", ", s)
+    s = re.sub(r"[·ㆍ/]", ", ", s)
+    s = re.sub(r"[\(\)\[\]「」『』《》<>\"“”‘’'#*_]", " ", s)
+    s = re.sub(r"\s*…+\s*|\.\.\.+", ", ", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
+
+
 async def _tts(text, voice, path):
     """음성을 저장하고, 단어마다 (시작초, 끝초, 글자) 를 돌려준다."""
     import edge_tts
     words = []
-    com = edge_tts.Communicate(text, voice, rate=TTS_RATE, pitch=TTS_PITCH)
+    com = edge_tts.Communicate(speakable(text), voice, rate=TTS_RATE, pitch=TTS_PITCH)
     with open(path, "wb") as f:
         async for chunk in com.stream():
             if chunk["type"] == "audio":
@@ -774,6 +790,24 @@ def blog_images(url):
     return []
 
 
+VOICE_MASTER = ("highpass=f=80,"                                   # 웅웅거리는 낮은 소리 빼기
+                "equalizer=f=250:t=q:w=1.0:g=-2,"                 # 먹먹함 줄이기
+                "equalizer=f=3000:t=q:w=1.2:g=3,"                 # 자음(ㅅ·ㅊ·ㅎ)이 또렷하게 — 나이 들면 높은 소리부터 덜 들림
+                "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200:makeup=1,"  # 작은 말끝도 고르게
+                "loudnorm=I=-14:TP=-1.5:LRA=8")                    # 영상마다 같은 크기 (유튜브 기준)
+
+
+def master_audio(path):
+    """시니어 듣기용 소리 다듬기 (2026-12-05 핑포 요청). 채널 설정 senior_audio 일 때만."""
+    if not ch.P.get("senior_audio"):
+        return
+    tmp = path + ".m.mp4"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af", VOICE_MASTER, "-ar", "48000",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp])
+    os.replace(tmp, path)
+    print("[소리] 시니어 듣기용으로 다듬음 (또렷하게·고른 크기)")
+
+
 def build_list_video(script, out_path):
     """한 장 목록 쇼츠 (2026-12-01 핑포 결정, 명언작가 @TV-ge2bs 벤치마킹) — shorts/list_card.py."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -963,6 +997,12 @@ def build_video(script, out_path):
         TTS_RATE = sc.get("rate") or ((ch.P.get("voice_rates") or {}).get(v) if sc.get("voice") else None) or base_rate
         TTS_PITCH = sc.get("pitch") or base_pitch
         words = tts(sc["text"], v, audio)
+        pause = float(ch.P.get("scene_pause", 0) or 0)
+        if pause:  # 문장 사이 숨 고르는 틈 (시니어 듣기용, 2026-12-05)
+            padded = os.path.join(WORK, f"a{i}p.mp3")
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", audio, "-af", f"apad=pad_dur={pause}",
+                 "-c:a", "libmp3lame", "-b:a", "192k", padded])
+            audio = padded
         voiced.append((audio, words, duration(audio) + 0.05))
     total = sum(v[2] for v in voiced)
     SCENE_VIDEO.clear()
@@ -994,6 +1034,7 @@ def build_video(script, out_path):
              "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
              "-movflags", "+faststart", out_path])
         print(f"[음악] {os.path.basename(song)}")
+    master_audio(out_path)
     return duration(out_path)
 
 

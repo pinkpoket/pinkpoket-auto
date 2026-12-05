@@ -127,6 +127,9 @@ PROFILES = {
         "voice": "ko-KR-InJoonNeural", "long_voice": "ko-KR-InJoonNeural", "tts_pitch": "-6Hz", "tts_rate": "+0%",
         # 쇼츠 남성 목소리(인준)가 느려서 빠르게 (2026-11-05 핑크포켓님 요청). 대본의 "rate" 가 있으면 그게 먼저.
         "voice_rates": {"ko-KR-InJoonNeural": "+15%"},
+        # 2026-12-05 핑포 요청 "시니어분들이 귀로 들었을 때 가장 최적화되게":
+        # 쇼츠 장면 사이 0.3초 숨 고르기 + 소리 다듬기(또렷한 자음·고른 크기, -14 LUFS). 속도는 핑포가 원한 +15% 그대로.
+        "scene_pause": 0.3, "senior_audio": True,
         "image_steps": 4, "max_images": 4, "list_brand": "인생ON", "list_red": (214, 32, 62),
         "list_illust_style": ("warm illustration, colored pencil and soft watercolor on plain cream paper, gentle realistic "
                               "Korean faces, muted warm colors, simple plain background, no text, no letters, no labels, no calligraphy, no signs, no signature, no writing anywhere"),

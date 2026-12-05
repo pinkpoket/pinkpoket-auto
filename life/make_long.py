@@ -345,6 +345,7 @@ def build(script, out_path):
                 f"[0:a]volume={VOICE_GAIN},alimiter=limit=0.95:level=disabled[a]",
                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
                 "-movflags", "+faststart", out_path])
+    ms.master_audio(out_path)  # 시니어 듣기용 소리 다듬기 (2026-12-05)
     thumb = os.path.join(WORK, "thumb.jpg")
     import thumbs  # 왼쪽 글씨형(A) 썸네일
     thumbs.make(raw[0], thumb, script.get("thumbnail_text") or script["title"][:16],
