@@ -59,7 +59,8 @@ def main():
         jid = os.path.basename(res_path)[:-12]
         used, files = set(), []
         for i, it in enumerate(job.get("images", [])[:3], 1):
-            for h in search(query(it.get("prompt", ""))):
+            words = str(it.get("stock", "")).lower().split() or query(it.get("prompt", ""))
+            for h in search(words):
                 if h["id"] in used:
                     continue
                 used.add(h["id"])

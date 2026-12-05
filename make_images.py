@@ -28,13 +28,14 @@ def style_for(seed):
     return styles[seed % len(styles)]
 
 
-def fetch_cloudflare(prompt, path, seed):
+def fetch_cloudflare(prompt, path, seed, style=None, steps=6):
     account = os.environ.get("CF_ACCOUNT_ID", "").strip()
     token = os.environ.get("CF_API_TOKEN", "").strip()
     if not account or not token:
         raise RuntimeError("Cloudflare 설정 없음")
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-    body = json.dumps({"prompt": f"{prompt}, {style_for(seed)}, {STYLE}"[:1500], "steps": 6}).encode()
+    tail = f"{style_for(seed)}, {STYLE}" if style is None else style
+    body = json.dumps({"prompt": f"{prompt}, {tail}"[:1500], "steps": steps}).encode()
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": bb.USER_AGENT})
     try:
@@ -52,9 +53,10 @@ def fetch_cloudflare(prompt, path, seed):
         f.write(data)
 
 
-def fetch(prompt, path, seed):
+def fetch(prompt, path, seed, style=None, steps=6):
     # pollinations 는 유료화(402)되어 Cloudflare 만 쓴다.
-    return fetch_cloudflare(prompt, path, seed)
+    # style=None 이면 채널 기본 스타일(살림 집 안 사진), 아니면 그 문구만 붙인다 (여행 원고 등).
+    return fetch_cloudflare(prompt, path, seed, style, steps)
 
 
 def fetch_pollinations(prompt, path, seed):

@@ -10,6 +10,7 @@ import glob
 import json
 import os
 import subprocess
+import time
 
 import coupang_api
 import make_images
@@ -17,6 +18,23 @@ import make_images
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "images", "naver")
 REPO = "pinkpoket/pinkpoket-auto"
+
+
+# 여행 블로그(핑포 트립) 원고 사진: 살림용 집 안 스타일 대신 여행 사진 스타일 (2026-12-05 핑포 요청: 고퀄리티)
+TRAVEL_STYLES = [
+    "professional travel photography, golden hour, rich natural colors, wide angle, sharp focus, high detail",
+    "editorial travel magazine photo, soft morning light, shallow depth of field, cinematic composition",
+    "scenic landscape photo, clear winter daylight, crisp air, deep blue sky, ultra detailed, 35mm lens",
+    "cozy travel mood photo, warm evening light, soft bokeh, calm atmosphere, high resolution",
+]
+TRAVEL_TAIL = "photorealistic, no people, no faces, no text, no letters, no signs, no logos, no watermark"
+STEPS = 8  # flux-1-schnell 최대 단계 = 가장 선명 (네이버 원고는 사진이 핵심이라 최고 화질)
+
+
+def style_of(jid, i):
+    if "-t" in jid:
+        return f"{TRAVEL_STYLES[(i + len(jid)) % len(TRAVEL_STYLES)]}, {TRAVEL_TAIL}"
+    return None  # 살림 원고: 채널 기본 스타일
 
 
 def main():
@@ -29,13 +47,16 @@ def main():
         files = []
         for i, it in enumerate((obj.get("images") or [])[:3], 1):
             path = os.path.join(OUT, f"{jid}-{i}.jpg")
-            for attempt in range(2):
+            for attempt in range(3):
                 try:
-                    make_images.fetch(str(it.get("prompt", "")), path, i + attempt)
+                    make_images.fetch(str(it.get("prompt", "")), path, i + attempt,
+                                      style=style_of(jid, i), steps=STEPS)
                     files.append(path)
                     break
                 except Exception as e:  # noqa: BLE001
                     print(f"[네이버 사진] {jid} #{i} 실패: {e}")
+                    if attempt < 2:
+                        time.sleep(15)  # 잠깐 몰린 요청(429 등)은 조금 기다리면 풀리는 경우가 많음
         products = []
         try:
             products = coupang_api.pick(obj.get("coupang_keywords") or [], count=2,
