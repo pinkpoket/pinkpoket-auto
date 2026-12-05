@@ -23,6 +23,24 @@ SIG_TAG_RE = re.compile(r'<img [^>]*src="https://cdn\.jsdelivr\.net/gh/pinkpoket
 SIG_SM_PATH = "brand/naver/naver-signature-sm.png"
 SIG_SM_URL = "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@0cd444cc782e26f20699b254559df4c6524bfad4/brand/naver/naver-signature-sm.png"
 SIG_W = 460
+# 여행 블로그(핑포 트립) 이웃추가 배너 (2026-12-05 핑포 요청: 살림처럼 맨 아래 친추 배너 + 링크)
+TRIP_SIG_PATH = "brand/travel/trip-signature-sm.png"
+TRIP_SIG_URL = "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@60ea3a0451e95c341ec25359d1dc096511874665/brand/travel/trip-signature-sm.png"
+TRIP_BUDDY = "https://m.blog.naver.com/BuddyAddForm.naver?blogId=pingpo-trip"
+TAGS_P_RE = re.compile(r'<p[^>]*>(?:(?!</p>).)*#[^<\s]+(?:(?!</p>).)*</p>\s*$', re.S)
+
+
+def add_trip_banner(body):
+    """여행 원고: 태그 줄 바로 앞에 이웃추가 배너(링크 포함)를 넣는다. 원고에 이미 있으면 그대로 둔다."""
+    if "trip-signature" in body:
+        return body
+    tag = (f'<p style="text-align:center"><a href="{TRIP_BUDDY}" target="_blank">'
+           f'<img src="{png_uri(ROOT / TRIP_SIG_PATH)}" data-orig="{TRIP_SIG_URL}" width="{SIG_W}" '
+           f'style="width:{SIG_W}px;max-width:100%" alt="핑포 트립 이웃 추가"></a></p><p>&nbsp;</p>')
+    m = TAGS_P_RE.search(body.rstrip())
+    if m:
+        return body[:m.start()] + tag + body[m.start():]
+    return body + tag
 
 
 def data_uri(path, max_side=1024, quality=85):
@@ -57,13 +75,16 @@ THEMES = {
                    dark="#1f3a4a", dash="#9cc3e4",
                    notice='<div class="box notice"><b>✈️ 여행 블로그(pingpo-trip)에 올릴 원고예요</b> — 살림 블로그와 헷갈리지 않게 확인해 주세요'
                           '<div style="margin-top:8px">🔗 이웃추가 주소: <span id="buddy">https://m.blog.naver.com/BuddyAddForm.naver?blogId=pingpo-trip</span></div>'
-                          '<button class="btn" onclick="cpText(\'buddy\')">이웃추가 주소 복사</button><div class="ok" id="msg2"></div></div>'),
+                          '<button class="btn" onclick="cpText(\'buddy\')">이웃추가 주소 복사</button><div class="ok" id="msg2"></div>'
+                          '<div class="note">맨 아래 이웃추가 배너에 이 주소 링크가 걸려 있어요. 붙여 넣은 뒤 링크가 빠졌으면 배너 사진을 누르고 → 🔗 링크 버튼 → 이 주소를 넣어 주세요.</div></div>'),
 }
 
 
 def build(body, title, cat, photos, orig_urls=None, theme="pink"):
     th = THEMES[theme]
     body = big_heads(body)
+    if theme == "travel":
+        body = add_trip_banner(body)
     m = SIG_TAG_RE.search(body)
     if m:
         sig_tag = (f'<img src="{png_uri(ROOT / SIG_SM_PATH)}" data-orig="{SIG_SM_URL}" '
