@@ -876,5 +876,25 @@
   "title": "전기장판·온풍기·라디에이터, 전기요금 아끼는 기준",
   "voice": "ko-KR-SunHiNeural",
   "error": "그림을 하나도 못 만들었어요 (Cloudflare 무료 한도 초과일 수 있음). 분홍 배경 영상은 올리지 않고 대본은 대기열에 남겨 둘게요"
+ },
+ {
+  "file": "20261205-2131.json",
+  "at": "2026-12-06 00:23",
+  "title": "전기장판·온풍기·라디에이터, 전기요금 아끼는 기준",
+  "voice": "ko-KR-SunHiNeural",
+  "error": "그림을 하나도 못 만들었어요 (Cloudflare 무료 한도 초과일 수 있음). 분홍 배경 영상은 올리지 않고 대본은 대기열에 남겨 둘게요"
+ },
+ {
+  "file": "20261206-0922.json",
+  "at": "2026-12-06 00:23",
+  "title": "욕실 냄새 없애는 방법 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 0,
+  "video_id": "QvTihuK75oc",
+  "url": "https://youtube.com/shorts/QvTihuK75oc",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
