@@ -63,6 +63,8 @@ def series_nav(sr, no):
         mark = CIRCLE[n-1] if n <= len(CIRCLE) else f"{n}."
         if n == no:
             rows.append(f'<p><span style="color:#c25b7f"><b>{mark} {html.escape(ep.get("title") or ep["topic"])} ← 지금 보는 글</b></span></p>')
+        elif ep.get("title") and ep.get("url"):  # 발행한 네이버 글 주소가 있으면 링크를 바로 건다
+            rows.append(f'<p>{mark} <a href="{html.escape(ep["url"])}" target="_blank">{html.escape(ep["title"])}</a></p>')
         elif ep.get("title"):
             rows.append(f'<p>{mark} {html.escape(ep["title"])}</p>')
         else:
@@ -91,12 +93,12 @@ def add_series(body, sr, no):
 
 def series_helper(sr, no):
     """본문 복사 영역 밖: 발행할 때 지난 편에 링크 거는 안내."""
-    prev = [e for e in sr["episodes"] if e["no"] != no and e.get("title")]
+    prev = [e for e in sr["episodes"] if e["no"] != no and e.get("title") and not e.get("url")]
     li = "".join(f'<li>{CIRCLE[e["no"]-1]} {html.escape(e["title"])}</li>' for e in prev)
     return (f'<div class="box notice"><b>📚 {html.escape(sr["name"])} 시리즈 {no}편</b> (전체 {len(sr["episodes"])}편)'
             + (f'<div style="margin-top:6px">발행할 때 본문 맨 아래 시리즈 목차에서 아래 지난 편 제목을 드래그 → 🔗 링크 버튼으로 그 글 주소를 걸어 주세요. '
                f'(지난 편 글에도 이번 글 링크를 걸어 두면 독자가 계속 이어 봐요)<ul>{li}</ul></div>' if li else
-               '<div style="margin-top:6px">시리즈 첫 편이에요. 다음 편이 올라오면 이 글 목차에 링크를 걸어 주세요.</div>')
+               '<div style="margin-top:6px">지난 편 링크는 목차에 이미 걸려 있어요 (또는 첫 편이에요).</div>')
             + f'<div class="note">태그 {html.escape(sr.get("tag",""))} 는 시리즈 모든 편에 똑같이 들어가요.</div></div>')
 
 
