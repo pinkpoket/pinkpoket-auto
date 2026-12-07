@@ -1,0 +1,44 @@
+{
+ "name": "괌 여행 준비",
+ "tag": "#괌여행시리즈",
+ "area": "해외",
+ "status": "진행 중",
+ "episodes": [
+  {
+   "no": 1,
+   "topic": "여행 준비 체크리스트",
+   "title": "괌 여행 준비 체크리스트, 입국 서류부터 렌터카까지 7가지",
+   "date": "2026-12-07"
+  },
+  {
+   "no": 2,
+   "topic": "항공편·입국심사 준비",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 3,
+   "topic": "숙소 지역 고르는 법",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 4,
+   "topic": "렌터카·현지 교통",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 5,
+   "topic": "투어 종류·먹거리 정리",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 6,
+   "topic": "일정별 코스 짜기",
+   "title": null,
+   "date": null
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "name": "제주 겨울 여행",
+ "tag": "#제주겨울여행시리즈",
+ "area": "국내",
+ "status": "진행 중",
+ "episodes": [
+  {
+   "no": 1,
+   "topic": "동쪽·서쪽 나눠 코스 짜기",
+   "title": "제주 겨울 여행 코스 짜는 법, 동쪽·서쪽 나눠 2박 3일",
+   "date": "2026-12-05"
+  },
+  {
+   "no": 2,
+   "topic": "항공권·제주공항 이동",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 3,
+   "topic": "숙소 지역 고르는 법",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 4,
+   "topic": "렌터카·버스 여행",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 5,
+   "topic": "겨울 체험·먹거리 정리",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 6,
+   "topic": "아이와·부모님과 코스",
+   "title": null,
+   "date": null
+  }
+ ]
+}

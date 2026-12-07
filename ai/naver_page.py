@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """네이버 원고를 노트북용 Claude 페이지(아티팩트) HTML 로 만든다.
 
-사용: python ai/naver_page.py [--theme=travel] 본문.html "제목" "카테고리" 사진1.jpg 사진2.jpg 사진3.jpg 출력.html
+사용: python ai/naver_page.py [--theme=travel] [--series=travel/series/guam.json:2] 본문.html "제목" "카테고리" 사진1.jpg 사진2.jpg 사진3.jpg 출력.html
 - 본문 HTML 은 /tmp 같은 저장소 밖에 둔다 (본문은 저장소에 올리지 않음 — 네이버 유사문서 방지).
 - 아티팩트는 바깥 사진을 못 불러오므로 사진·서명 그림을 페이지 안에 넣는다.
   '본문 복사' 할 때는 서명 그림 주소를 원래 jsDelivr 주소로 바꿔서 복사한다.
@@ -43,6 +43,63 @@ def add_trip_banner(body):
     return body + tag
 
 
+CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩"
+
+
+def load_series(spec):
+    """'travel/series/guam.json:2' → (시리즈 dict, 지금 편 번호)"""
+    import json
+    f, no = spec.rsplit(":", 1)
+    path = Path(f) if Path(f).is_absolute() else ROOT / f
+    return json.loads(path.read_text(encoding="utf-8")), int(no)
+
+
+def series_nav(sr, no):
+    """여행 시리즈 목차 상자 (본문 안, 이웃추가 배너 앞). 네이버에 붙도록 inline 스타일만 쓴다.
+    2026-12-07 핑포 요청: 한 편만 보고 끝나지 않게 시리즈로 이어 보기."""
+    rows = []
+    for ep in sr["episodes"]:
+        n = ep["no"]
+        mark = CIRCLE[n-1] if n <= len(CIRCLE) else f"{n}."
+        if n == no:
+            rows.append(f'<p><span style="color:#c25b7f"><b>{mark} {html.escape(ep.get("title") or ep["topic"])} ← 지금 보는 글</b></span></p>')
+        elif ep.get("title"):
+            rows.append(f'<p>{mark} {html.escape(ep["title"])}</p>')
+        else:
+            rows.append(f'<p><span style="color:#999999">{mark} {html.escape(ep["topic"])} (곧 올라와요)</span></p>')
+    tag = html.escape(sr.get("tag", ""))
+    nxt = next((e for e in sr["episodes"] if e["no"] == no + 1), None)
+    tail = (f'<p>다음 편은 <b>{html.escape(nxt["topic"])}</b> 이야기예요 ✈️</p>' if nxt else
+            '<p>이 시리즈의 마지막 편이에요. 지난 편도 함께 봐 주세요 ✈️</p>')
+    return ('<p>&nbsp;</p><h3><span style="font-size:15px;color:#c25b7f;letter-spacing:2px"><b>SERIES</b></span><br>'
+            f'<span style="font-size:24px;color:#42282a"><b>📚 {html.escape(sr["name"])} 시리즈</b></span></h3><p>&nbsp;</p>'
+            + "".join(rows) + '<p>&nbsp;</p>' + tail
+            + (f'<p>블로그에서 <b>{tag}</b> 태그를 누르면 시리즈를 모아 볼 수 있어요.</p>' if tag else "")
+            + '<p>&nbsp;</p>')
+
+
+def add_series(body, sr, no):
+    """시리즈 목차를 태그 줄(배너가 있으면 배너) 바로 앞에 넣는다."""
+    if "📚" in body:
+        return body
+    box = series_nav(sr, no)
+    m = TAGS_P_RE.search(body.rstrip())
+    if m:
+        return body[:m.start()] + box + body[m.start():]
+    return body + box
+
+
+def series_helper(sr, no):
+    """본문 복사 영역 밖: 발행할 때 지난 편에 링크 거는 안내."""
+    prev = [e for e in sr["episodes"] if e["no"] != no and e.get("title")]
+    li = "".join(f'<li>{CIRCLE[e["no"]-1]} {html.escape(e["title"])}</li>' for e in prev)
+    return (f'<div class="box notice"><b>📚 {html.escape(sr["name"])} 시리즈 {no}편</b> (전체 {len(sr["episodes"])}편)'
+            + (f'<div style="margin-top:6px">발행할 때 본문 맨 아래 시리즈 목차에서 아래 지난 편 제목을 드래그 → 🔗 링크 버튼으로 그 글 주소를 걸어 주세요. '
+               f'(지난 편 글에도 이번 글 링크를 걸어 두면 독자가 계속 이어 봐요)<ul>{li}</ul></div>' if li else
+               '<div style="margin-top:6px">시리즈 첫 편이에요. 다음 편이 올라오면 이 글 목차에 링크를 걸어 주세요.</div>')
+            + f'<div class="note">태그 {html.escape(sr.get("tag",""))} 는 시리즈 모든 편에 똑같이 들어가요.</div></div>')
+
+
 def data_uri(path, max_side=1024, quality=85):
     im = Image.open(path).convert("RGB")
     im.thumbnail((max_side, max_side))
@@ -80,8 +137,14 @@ THEMES = {
 }
 
 
-def build(body, title, cat, photos, orig_urls=None, theme="pink"):
+def build(body, title, cat, photos, orig_urls=None, theme="pink", series=None):
+    """series: 'travel/series/guam.json:2' 처럼 시리즈 파일:편 번호 (여행 시리즈 글만)."""
     th = THEMES[theme]
+    helper = ""
+    if series:
+        sr, no = load_series(series) if isinstance(series, str) else series
+        body = add_series(body, sr, no)
+        helper = series_helper(sr, no)
     body = big_heads(body)
     if theme == "travel":
         body = add_trip_banner(body)
@@ -128,6 +191,7 @@ body{{font-family:-apple-system,'Noto Sans KR','Malgun Gothic',sans-serif;margin
 </style></head><body><div class="wrap">
 <div class="cat">📁 카테고리: {c}</div>
 {th["notice"]}
+{helper}
 <div class="box"><b>제목</b><div id="title" style="font-size:20px;font-weight:700;margin-top:6px">{t}</div>
 <button class="btn" onclick="cp('title')">제목 복사</button></div>
 <div class="box"><button class="btn" onclick="cp('body')">본문 복사</button><div class="ok" id="msg"></div>
@@ -170,8 +234,13 @@ async function cp(id){{
 if __name__ == "__main__":
     args = sys.argv[1:]
     theme = "pink"
-    if args and args[0].startswith("--theme="):
-        theme = args.pop(0).split("=", 1)[1]
+    series = None
+    while args and args[0].startswith("--"):
+        k, v = args.pop(0)[2:].split("=", 1)
+        if k == "theme":
+            theme = v
+        elif k == "series":
+            series = v
     body_f, title, cat, *rest = args
     *photos, out = rest
     urls = []
@@ -181,5 +250,5 @@ if __name__ == "__main__":
         if rj.exists():
             import json
             urls = json.loads(rj.read_text(encoding="utf-8")).get("images", [])
-    Path(out).write_text(build(Path(body_f).read_text(encoding="utf-8"), title, cat, photos, urls, theme), encoding="utf-8")
+    Path(out).write_text(build(Path(body_f).read_text(encoding="utf-8"), title, cat, photos, urls, theme, series), encoding="utf-8")
     print("만듦:", out)
