@@ -1,0 +1,44 @@
+{
+ "title": "변기 막혔을 때 뜨거운 물 부으면 안 되는 이유",
+ "hook": "변기 막혔을 때",
+ "scenes": [
+  {
+   "text": "변기가 막혔을 때 급한 마음에 뜨거운 물부터 붓고 계시나요?",
+   "bg": "close up of a modern toilet bowl interior, centered"
+  },
+  {
+   "text": "첫째, 끓는 물은 차가운 도기에 갑자기 닿으면 금이 갈 수 있어요.",
+   "bg": "close up of toilet bowl rim, centered"
+  },
+  {
+   "text": "둘째, 약품이나 세정제를 이미 부었다면 튀어 오를 위험이 커요.",
+   "bg": "close up of bathroom drain with bubbles, centered"
+  },
+  {
+   "text": "막혔을 때는 먼저 급수 밸브를 잠그고 원인에 맞는 도구를 골라야 안전해요.",
+   "bg": "close up of toilet water supply valve on the wall, centered"
+  },
+  {
+   "text": "화장지 덩어리라면 압축기로, 안 될 때는 관통기를 차근차근 꺼내 보세요.",
+   "bg": "close up of a rubber plunger for toilet, centered"
+  }
+ ],
+ "illust": "clean white toilet in a neat bathroom, warm lighting, centered",
+ "closing": "올바른 도구로 안전하게 해결해 보세요.",
+ "description": "#변기막힘 #변기뚫는법 #생활꿀팁 #살림꿀팁 #화장실청소 #핑포의작은집 연구소 #shorts",
+ "tags": [
+  "변기막힘",
+  "변기뚫는법",
+  "생활꿀팁",
+  "살림꿀팁",
+  "화장실청소",
+  "핑포의작은집연구소",
+  "shorts"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/toilet-clog-plunger-auger-drain-cleaner.html",
+ "comment": "변기 뒤 급수 밸브 위치, 지금 바로 떠오르시나요? 🚽\n막혔을 때 당황하지 않도록 미리 확인해 두세요 💛",
+ "coupang_keywords": [],
+ "illust_file": "shorts/listimg/20261208-a.jpg",
+ "voice": "ko-KR-SunHiNeural",
+ "writer": "gemini"
+}
