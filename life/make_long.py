@@ -163,7 +163,26 @@ def thumbnail(bg, out, text):
 
 # ---------------------------------------------------------------- 영상
 
-def moving_segment(photo, overlay, audio, out, move, start, total, fade_in=False, pad=PAD):
+XFADE = 0.6  # 장면 바뀔 때 앞 장면이 겹쳐 사라지는 시간 (2026-12-08 핑포: 검정 화면 없이 자연스럽게)
+
+
+def last_frame(seg, out):
+    """앞 장면 영상의 마지막 화면을 그림으로 (다음 장면과 겹쳐 바꾸려고)."""
+    try:
+        ms.run(["ffmpeg", "-y", "-sseof", "-0.5", "-i", seg, "-update", "1", "-q:v", "2", out])
+        return out if os.path.exists(out) and os.path.getsize(out) > 0 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _blend(src, prev):
+    """[src] 장면 앞부분을 prev 그림(입력 이름)에서 겹쳐 바꾸는 필터 조각. prev 가 없으면 검정에서 밝아짐."""
+    if not prev:
+        return f"[{src}]fade=t=in:st=0:d=0.5[v]"
+    return (f"[{src}]settb=1/{FPS},fps={FPS}[nv];[{prev}]scale={W}:{H},format=yuv420p,fps={FPS},settb=1/{FPS}[pv];"
+            f"[pv][nv]xfade=transition=fade:duration={XFADE}:offset=0[v]")
+
+def moving_segment(photo, overlay, audio, out, move, start, total, fade_in=False, pad=PAD, prev=None):
     """사진을 천천히 확대·이동시키며 그 위에 자막 그림을 얹는다.
     같은 사진이 여러 문장에 걸치면 start/total(초)로 움직임을 이어 간다."""
     dur = ms.duration(audio) + pad
@@ -179,30 +198,38 @@ def moving_segment(photo, overlay, audio, out, move, start, total, fade_in=False
         "pan_down": (z, cx, f"(ih-ih/zoom)*{p}"),
         "pan_up": (z, cx, f"(ih-ih/zoom)*(1-{p})"),
     }[move]
-    fade = ",fade=t=in:st=0:d=0.5" if fade_in else ""
-    fc = (f"[0:v]scale=2880:1620,zoompan=z='{expr[0]}':x='{expr[1]}':y='{expr[2]}':d={n}:s={W}x{H}:fps={FPS}[bg];"
-          f"[bg][1:v]overlay=0:0,format=yuv420p{fade}[v];[2:a]apad=pad_dur={pad},aresample=44100[a]")
-    ms.run(["ffmpeg", "-y", "-i", photo, "-i", overlay, "-i", audio, "-filter_complex", fc,
+    head = f"[0:v]scale=2880:1620,zoompan=z='{expr[0]}':x='{expr[1]}':y='{expr[2]}':d={n}:s={W}x{H}:fps={FPS}[bg];"
+    if fade_in:
+        fc = head + "[bg][1:v]overlay=0:0,format=yuv420p[o];" + _blend("o", "3:v" if prev else None)
+    else:
+        fc = head + "[bg][1:v]overlay=0:0,format=yuv420p[v]"
+    fc += f";[2:a]apad=pad_dur={pad},aresample=44100[a]"
+    extra = ["-loop", "1", "-framerate", str(FPS), "-t", f"{XFADE + 0.2:.2f}", "-i", prev] if (fade_in and prev) else []
+    ms.run(["ffmpeg", "-y", "-i", photo, "-i", overlay, "-i", audio] + extra + ["-filter_complex", fc,
             "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast",
             "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", out])
     return dur
 
 
-def segment(png, audio, out, fade_in=False, pad=PAD):
+def segment(png, audio, out, fade_in=False, pad=PAD, prev=None):
     dur = ms.duration(audio) + pad
-    vf = "format=yuv420p" + (",fade=t=in:st=0:d=0.5" if fade_in else "")
-    ms.run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-i", audio,
-            "-filter_complex", f"[1:a]apad=pad_dur={pad},aresample=44100[a]",
-            "-map", "0:v", "-map", "[a]", "-vf", vf, "-t", f"{dur:.2f}",
+    fc = "[0:v]format=yuv420p" + ("[o];" + _blend("o", "2:v" if prev else None) if fade_in else "[v]")
+    fc += f";[1:a]apad=pad_dur={pad},aresample=44100[a]"
+    extra = ["-loop", "1", "-framerate", str(FPS), "-t", f"{XFADE + 0.2:.2f}", "-i", prev] if (fade_in and prev) else []
+    ms.run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-i", audio] + extra + [
+            "-filter_complex", fc,
+            "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}",
             "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", out])
     return dur
 
 
-def silent_segment(png, out, secs):
+def silent_segment(png, out, secs, prev=None):
+    extra = ["-loop", "1", "-framerate", str(FPS), "-t", f"{XFADE + 0.2:.2f}", "-i", prev] if prev else []
+    fc = "[0:v]format=yuv420p[o];" + _blend("o", "2:v" if prev else None)
     ms.run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png,
-            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", f"{secs:.2f}",
-            "-vf", "format=yuv420p,fade=t=in:st=0:d=0.4", "-c:v", "libx264", "-preset", "veryfast",
+            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"] + extra + ["-t", f"{secs:.2f}",
+            "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
             "-tune", "stillimage", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", out])
     return secs
 
@@ -311,14 +338,17 @@ def build(script, out_path):
             png = os.path.join(WORK, f"f{i}.jpg")
             marks.append((t, it["card"]))
             title_card(bg, png, it["card"])
-            t += segment(png, audios[i], seg, fade_in=True, pad=1.2)
+            t += segment(png, audios[i], seg, fade_in=True, pad=1.2,
+                         prev=last_frame(segs[-1], os.path.join(WORK, f"x{i}.jpg")) if segs else None)
         else:
             png = os.path.join(WORK, f"f{i}.png")
             frame(bg, png, it["text"], it["chapter"])
             ph = it["photo"]
             start = photo_start.get(ph, 0.0)
+            fin = it.get("new_photo", False)
             t += moving_segment(bg, png, audios[i], seg, MOVES[ph % len(MOVES)], start, photo_total[ph],
-                                fade_in=it.get("new_photo", False))
+                                fade_in=fin,
+                                prev=last_frame(segs[-1], os.path.join(WORK, f"x{i}.jpg")) if (fin and segs) else None)
             photo_start[ph] = start + lens[i]
         segs.append(seg)
     voice_end = t
@@ -326,7 +356,7 @@ def build(script, out_path):
         png = os.path.join(WORK, "end.jpg")
         title_card(raw[-1], png, "오늘도 함께해 주셔서 고맙습니다", "구독과 좋아요로 인생온을 응원해 주세요")
         seg = os.path.join(WORK, "s_end.mp4")
-        t += silent_segment(png, seg, END_SECS)
+        t += silent_segment(png, seg, END_SECS, prev=last_frame(segs[-1], os.path.join(WORK, "x_end.jpg")) if segs else None)
         segs.append(seg)
     lst = os.path.join(WORK, "list.txt")
     with open(lst, "w") as f:
