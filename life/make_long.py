@@ -39,6 +39,8 @@ QUEUE = os.environ.get("LONG_QUEUE") or os.path.join(HERE, "long", "queue")
 DONE = os.path.join(HERE, "long", "done")
 WORK = os.path.join(HERE, "long", "_work")
 OUT = os.path.join(HERE, "long", "_out")
+# 7시 편 사진을 10시 편이 다시 쓰도록 남겨 두는 곳 (long-life.yml 이 GitHub 캐시로 보관·복원, 2026-12-08)
+PHOTOS = os.path.join(HERE, "long", "_photos")
 LOG = os.path.join(HERE, "data", "long_log.json")
 VOICE = ch.P.get("long_voice") or ch.P.get("voice") or "ko-KR-SunHiNeural"  # 긴 영상: 남성 인준
 C = ch.P["colors"]
@@ -273,6 +275,37 @@ def bgm_filter(voice_end):
             "alimiter=limit=0.95:level=disabled[a]")
 
 
+def get_photos(script, photos, raw, name):
+    """10시 편(대본에 photos_from 이 있음)은 7시 편 사진을 그대로 다시 쓴다 (2026-12-08 핑포 결정).
+    순서는 반쯤 밀어서 시작 화면·썸네일이 7시 편과 겹치지 않게. 그 밖에는 새로 받아 PHOTOS/<name>/ 에 남긴다."""
+    pf = os.path.splitext(script.get("photos_from") or "")[0]
+    pool = sorted(glob.glob(os.path.join(PHOTOS, pf, "p*.jpg"))) if pf else []
+    if pool:
+        off = len(pool) // 2
+        for i, r in enumerate(raw):
+            shutil.copy(pool[(i + off) % len(pool)], r)
+        print(f"[사진] {pf} 편 사진 {len(pool)}장을 다시 씀 (새로 받지 않음)")
+        return
+    if pf:
+        print(f"[사진] {pf} 편 사진을 못 찾아 새로 받음")
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        ok = list(ex.map(lambda a: fetch_photo(*a), zip(photos, raw)))
+    good = [r for r, o in zip(raw, ok) if o]
+    if not good:
+        raise RuntimeError("사진을 하나도 못 받았어요")
+    for r, o in zip(raw, ok):
+        if not o:
+            shutil.copy(random.choice(good), r)
+    for r in raw:
+        fit(r, r)
+    if not pf:
+        keep = os.path.join(PHOTOS, name)
+        shutil.rmtree(keep, ignore_errors=True)
+        os.makedirs(keep, exist_ok=True)
+        for i, r in enumerate(raw):
+            shutil.copy(r, os.path.join(keep, f"p{i:03d}.jpg"))
+
+
 def build(script, out_path):
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
@@ -291,16 +324,7 @@ def build(script, out_path):
     add_block(outro_with_sub(script), "", script.get("outro_bg", "sunset calm lake"))
     # 2) 사진 받기 (같은 대표 낱말로 여러 장이면 서로 다른 사진)
     raw = [os.path.join(WORK, f"p{i}.jpg") for i in range(len(photos))]
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        ok = list(ex.map(lambda a: fetch_photo(*a), zip(photos, raw)))
-    good = [r for r, o in zip(raw, ok) if o]
-    if not good:
-        raise RuntimeError("사진을 하나도 못 받았어요")
-    for r, o in zip(raw, ok):
-        if not o:
-            shutil.copy(random.choice(good), r)
-    for r in raw:
-        fit(r, r)
+    get_photos(script, photos, raw, os.path.splitext(os.path.basename(out_path))[0])
     # 3) 음성 (문장마다)
     def speak(i_it):
         i, it = i_it

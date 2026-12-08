@@ -5,7 +5,9 @@ Claude 가 일요일에 한 주 치를 몰아서 써 두면 (life/shorts/bank, l
 GitHub 이 매일 정해진 시간에 이 스크립트로 하나씩 꺼내 올린다. (2026-11-07, 크레딧 아끼기)
   MODE=short → 일반 쇼츠 1편
   MODE=pair  → 오늘 올라간 긴 영상의 짝 쇼츠 (긴 영상 대본의 "pair_short"), 없으면 일반 쇼츠
-  MODE=long  → 긴 영상 1편
+  MODE=long  → 긴 영상 1편 (아침 7시 편, 2026-12-08 핑포 결정)
+  MODE=long2 → 긴 영상 두 번째 편 (10시 편, 보관함의 *-long2.json). 사진은 그날 7시 편 사진을 그대로 다시 쓴다
+  월·목 아침 쇼츠(MODE=short, 12시 전)는 그날·전날 긴 영상의 짝 쇼츠를 먼저 올린다 (2026-12-08 핑포 결정)
   MODE=sayeon → 인생ON 사연(숏드라마) 1편 (보관함이 비면 쉼)
 보관함이 비면: 쇼츠는 Gemini 가 대신 쓰고, 긴 영상은 텔레그램으로 알린다.
 """
@@ -88,16 +90,17 @@ def move(src, qdir):
 
 
 def pair_short():
+    """가장 최근(오늘·어제) 공개된 긴 영상 중 아직 짝 쇼츠를 안 올린 것의 pair_short 를 대기열에 넣는다."""
     log = gw.load(ROOT / "life/data/long_log.json", []) or []
-    today = [e for e in log if e.get("url") and e.get("privacy") == "public"
-             and e.get("at", "")[:10] in (f"{NOW:%Y-%m-%d}", f"{NOW - dt.timedelta(days=1):%Y-%m-%d}")]
-    if not today:
-        return None
-    e = today[-1]
-    done = ROOT / "life/long/done" / e["file"]
-    d = gw.load(done, {}) or {}
-    p = d.get("pair_short")
-    if not p or d.get("pair_used"):
+    days = (f"{NOW:%Y-%m-%d}", f"{NOW - dt.timedelta(days=1):%Y-%m-%d}", f"{NOW - dt.timedelta(days=2):%Y-%m-%d}")
+    cands = [e for e in log if e.get("url") and e.get("privacy") == "public" and e.get("at", "")[:10] in days]
+    for e in reversed(cands):
+        done = ROOT / "life/long/done" / e["file"]
+        d = gw.load(done, {}) or {}
+        p = d.get("pair_short")
+        if p and not d.get("pair_used"):
+            break
+    else:
         return None
     p["long_url"] = e["url"]
     d["pair_used"] = True
@@ -107,6 +110,19 @@ def pair_short():
     dst.write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
     print("짝 쇼츠:", p.get("title"), "←", e["title"])
     return dst
+
+
+def morning_long_file():
+    """오늘(한국) 6~8시에 만든 긴 영상(7시 편)의 대본 파일 이름."""
+    log = gw.load(ROOT / "life/data/long_log.json", []) or []
+    for e in reversed(log[-6:]):
+        try:
+            k = dt.datetime.strptime(str(e.get("at", ""))[:16], "%Y-%m-%d %H:%M") + dt.timedelta(hours=9)
+        except ValueError:
+            continue
+        if k.date() == NOW.date() and 6 <= k.hour <= 8 and e.get("file") and not e.get("error"):
+            return e["file"]
+    return None
 
 
 def recent_short(minutes=75):
@@ -137,7 +153,7 @@ def stuck_queue(hours=2):
 # 예약을 창마다 30분 간격으로 여러 번 걸어 두고, 창 안에서 처음 도착한 실행만 올린다.
 # 창 밖에 늦게 도착한 실행은 올리지 않는다 (새벽·한낮 업로드 막기).
 WINDOWS = {"short": [("morning", 7, 11), ("evening", 18, 22)], "pair": [("morning", 7, 11), ("evening", 18, 22)],
-           "long": [("long", 9, 13)]}
+           "long": [("long", 6, 8)], "long2": [("long2", 9, 12)]}  # 긴 영상 7시·10시 (2026-12-08)
 
 
 def window(mode):
@@ -149,7 +165,7 @@ def window(mode):
 
 def done_in_window(mode, lo, hi):
     """오늘 이 창(한국 lo시~hi시 59분)에 이미 올렸거나 만드는 중이면 True."""
-    logf = "life/data/long_log.json" if mode == "long" else "life/data/shorts_log.json"
+    logf = "life/data/long_log.json" if mode in ("long", "long2") else "life/data/shorts_log.json"
     log = gw.load(ROOT / logf, []) or []
     for e in log[-6:]:
         try:  # 기록의 at 은 UTC "YYYY-MM-DD HH:MM"
@@ -158,7 +174,7 @@ def done_in_window(mode, lo, hi):
             continue
         if k.date() == NOW.date() and lo <= k.hour <= hi:
             return True
-    q = LQ if mode == "long" else SQ
+    q = LQ if mode in ("long", "long2") else SQ
     for f in glob.glob(str(q / "*.json")):
         m = re.match(r"(\d{8})-(\d{2})", os.path.basename(f))
         if m and m.group(1) == f"{NOW:%Y%m%d}" and lo <= int(m.group(2)) <= hi:
@@ -206,8 +222,9 @@ def main():
     if mode in ("short", "pair") and recent_short():
         print("방금 다른 쇼츠가 올라가서 이번엔 건너뜀")
         return
-    if mode == "long":
-        b = bank(LB)
+    if mode in ("long", "long2"):
+        allb = bank(LB)
+        b = [f for f in allb if ("-long2" in os.path.basename(f)) == (mode == "long2")] or allb
         if not b:
             gw.telegram("[인생ON] 긴 영상 보관함이 비었어요. 오늘 긴 영상은 쉬어요. (일요일 몰아쓰기 확인 필요)")
             return
@@ -216,10 +233,18 @@ def main():
             print("지금 시간대에 맞는 긴 영상이 없어 이번엔 쉼")
             gw.telegram("[인생ON] 보관함 긴 영상이 모두 다른 시간대 주제라 이번 회차는 쉬어요. (아침 주제는 아침에, 저녁 주제는 저녁에 올라가요)")
             return
-        move(f, LQ)
+        dst = move(f, LQ)
+        if mode == "long2":
+            pf = morning_long_file()
+            if pf:  # 그날 7시 편 사진을 그대로 다시 씀 (2026-12-08 핑포: "사진은 새로 만들지 말고 대본만 새롭게")
+                d = gw.load(dst, {}) or {}
+                d["photos_from"] = pf
+                dst.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+                print("사진은 오늘 7시 편과 같이:", pf)
         out("next", "long-life.yml")
     else:
-        if mode == "pair" and pair_short():
+        mon_thu = mode == "short" and NOW.weekday() in (0, 3) and NOW.hour < 12
+        if (mode == "pair" or mon_thu) and pair_short():
             out("next", "shorts-life.yml")
         else:
             b = bank(SB)
@@ -239,7 +264,7 @@ def main():
                 return
     left_s, left_l = len(bank(SB)), len(bank(LB))
     print(f"남은 보관함: 쇼츠 {left_s}편, 긴 영상 {left_l}편")
-    if mode == "long" and left_l <= 1:
+    if mode in ("long", "long2") and left_l <= 2:
         gw.telegram(f"[인생ON] 보관함이 거의 비었어요 (쇼츠 {left_s}편, 긴 영상 {left_l}편 남음).")
 
 

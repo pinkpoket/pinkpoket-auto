@@ -37,6 +37,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
           pip install -q edge-tts==7.3.1 requests pillow
+      # 10시 편은 그날 7시 편 사진을 그대로 다시 쓴다 (2026-12-08 핑포 결정) — 대본의 photos_from 으로 캐시에서 꺼냄
+      - name: 다시 쓸 사진 이름
+        id: pf
+        run: |
+          PF=$(python3 -c "import json,glob,os;fs=sorted(glob.glob('life/long/queue/*.json'));print(os.path.splitext(json.load(open(fs[0])).get('photos_from') or '')[0] if fs else '')")
+          echo "다시 쓸 사진: ${PF:-없음}"
+          echo "pf=$PF" >> $GITHUB_OUTPUT
+      - name: 7시 편 사진 꺼내기
+        if: steps.pf.outputs.pf != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: life/long/_photos/${{ steps.pf.outputs.pf }}
+          key: long-photos-${{ steps.pf.outputs.pf }}
       - name: 긴 영상 만들기 + 유튜브 업로드
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
@@ -55,6 +68,19 @@ jobs:
           else
             python -u life/make_long.py
           fi
+      - name: 이번 사진 이름
+        id: ps
+        if: always() && inputs.test_file == ''
+        run: |
+          D=$(ls -1t life/long/_photos 2>/dev/null | grep -vx "${{ steps.pf.outputs.pf }}" | head -1)
+          echo "남길 사진: ${D:-없음}"
+          echo "dir=$D" >> $GITHUB_OUTPUT
+      - name: 이번 사진 남기기 (10시 편이 다시 씀)
+        if: always() && steps.ps.outputs.dir != ''
+        uses: actions/cache/save@v4
+        with:
+          path: life/long/_photos/${{ steps.ps.outputs.dir }}
+          key: long-photos-${{ steps.ps.outputs.dir }}
       # 일요일 모음 영상(long-weekly.yml)이 쓰도록 완성 영상을 10일 보관 (공개 저장소라 무료)
       - name: 완성 영상 보관
         if: always()
