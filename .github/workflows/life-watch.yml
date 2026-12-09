@@ -1,0 +1,32 @@
+name: life-watch
+
+# 인생ON 업로드 점검 (2026-12-09 핑포 요청): 쇼츠·긴 영상이 멈추면 텔레그램으로 알림. 문제 없으면 조용히 끝남.
+on:
+  schedule:
+    - cron: "13 4 * * *"    # 한국 13:13 (오늘 7시·10시 긴 영상, 아침·낮 쇼츠 확인)
+    - cron: "13 12 * * *"   # 한국 21:13 (저녁 쇼츠까지 확인)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "1 = 문제가 없어도 시험 알림 보내기"
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: 점검
+        env:
+          TEST: ${{ github.event.inputs.test }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -u ai/life_watch.py

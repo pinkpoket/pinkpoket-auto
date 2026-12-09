@@ -121,7 +121,7 @@ PROFILES = {
         "shorts_outro_bg": "sunrise over calm mountains, warm golden light",
         "comment_fallback": "오늘 '{hook}' 이야기, 마음에 닿으셨나요? 🔥\n소중한 분께 카톡으로 나눠 주시면 큰 힘이 돼요 💛",
         "yt_category": "22",
-        "voice_gain": 1.8, "bgm_volume": 0.07,
+        "voice_gain": 1.8, "bgm_volume": 0.035,  # 2026-12-09 핑포: 배경 음악 더 작게 (0.07 → 0.035), 잔잔한 피아노(brand/bgm_life)
         # 시니어 시청자용: 쇼츠 목소리 D(여성 선희, 낮게, 기본 속도), 긴 영상은 남성 인준(낮게, 기본 속도), 그림은 4장만 만들어 장면끼리 나눠 씀(2026-11-12 되돌림), 화면 이름은 "인생온"
         # 2026-12-05 핑포 결정: 쇼츠는 남자 목소리(인준)로만 — 여성 비교 편도 그만 (11-15 비교: 남성 1,099회 vs 여성 895회)
         "voice": "ko-KR-InJoonNeural", "long_voice": "ko-KR-InJoonNeural", "tts_pitch": "-6Hz", "tts_rate": "+0%",

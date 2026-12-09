@@ -832,7 +832,7 @@ def build_list_video(script, out_path):
     red = tuple(ch.P.get("list_red", (214, 32, 62)))
     list_card.render(script, png, red=red, illust=ill, brand=ch.P.get("list_brand") or ch.P["name"], logo=LOGO,
                      seed=len(script.get("title", "")))
-    bgm = sorted(glob.glob(os.path.join(REPO, "brand", "bgm", "*.mp3")))
+    bgm = bgm_files()
     song = random.Random(script.get("title", "")).choice(bgm) if bgm else None
     list_card.video(png, out_path, seconds=float(ch.P.get("list_seconds", 6)), bgm=song)
     if os.environ.get("PREVIEW_DIR"):  # 미리보기: 원본 크기 카드도 남김
@@ -1018,7 +1018,7 @@ def build_video(script, out_path):
     listfile = os.path.join(WORK, "list.txt")
     with open(listfile, "w") as f:
         f.writelines(f"file '{c}'\n" for c in clips)
-    bgm = sorted(glob.glob(os.path.join(REPO, "brand", "bgm", "*.mp3")))
+    bgm = bgm_files()
     joined = out_path if not bgm else os.path.join(WORK, "joined.mp4")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", listfile,
          "-c", "copy", "-movflags", "+faststart", joined])
@@ -1036,6 +1036,12 @@ def build_video(script, out_path):
         print(f"[음악] {os.path.basename(song)}")
     master_audio(out_path)
     return duration(out_path)
+
+
+def bgm_files():
+    """채널 전용 음악 폴더(brand/bgm_<채널>)가 있으면 그것, 없으면 brand/bgm (2026-12-09 인생ON 피아노)."""
+    own = sorted(glob.glob(os.path.join(REPO, "brand", f"bgm_{ch.CHANNEL}", "*.mp3")))
+    return own or sorted(glob.glob(os.path.join(REPO, "brand", "bgm", "*.mp3")))
 
 
 # ---------------------------------------------------------------- 설명란·쿠팡
