@@ -1,54 +1,93 @@
-import mido, random, sys
-# 잔잔한 피아노: 왼손 넓은 분산화음 + 오른손 느린 선율, 서스테인 페달, 70 BPM 안팎
-NOTE = {'C':0,'C#':1,'Db':1,'D':2,'Eb':3,'E':4,'F':5,'F#':6,'Gb':6,'G':7,'Ab':8,'A':9,'Bb':10,'B':11}
-def chord(root, kind, octv=3):
-    r = 12*(octv+1) + NOTE[root]
-    third = 3 if kind == 'm' else 4
-    return [r, r+7, r+12, r+12+third, r+19]   # 근음-5도-옥타브-3도-5도
-PIECES = {
- 'piano-01': dict(bpm=66, seed=1, prog=[('C',''),('G',''),('A','m'),('F',''),('C',''),('G',''),('F',''),('C','')]),
- 'piano-02': dict(bpm=62, seed=2, prog=[('F',''),('C',''),('D','m'),('Bb',''),('F',''),('A','m'),('Bb',''),('C','')]),
- 'piano-03': dict(bpm=68, seed=3, prog=[('G',''),('E','m'),('C',''),('D',''),('G',''),('B','m'),('C',''),('D','')]),
-}
-def build(name, bpm, seed, prog, loops=3):
-    random.seed(seed)
-    mid = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); mid.tracks.append(tr)
-    tr.append(mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(bpm)))
-    tr.append(mido.Message('program_change', program=0, channel=0))
-    tr.append(mido.Message('control_change', control=91, value=70, channel=0))   # 잔향
-    tr.append(mido.Message('control_change', control=7, value=100, channel=0))
-    ev = []  # (tick, type, note, vel)
-    T = 480; bar = 4*T; t = 0
-    for lp in range(loops):
-        for i,(root,kind) in enumerate(prog):
-            notes = chord(root, kind, 2 if NOTE[root] > 6 else 3)
-            ev.append((t, 'cc', 64, 0)); ev.append((t+5, 'cc', 64, 127))       # 페달 다시 밟기
-            pattern = [0,1,2,3,4,3,2,1]
-            for k,p in enumerate(pattern):                                       # 8분음표 분산화음
-                n = notes[p]; st = t + k*T//2
-                v = 38 + random.randint(-4,4) + (6 if k == 0 else 0)
-                ev.append((st,'on',n,v)); ev.append((st+T*2,'off',n,0))
-            if lp > 0 or i >= 2:                                                  # 오른손 선율 (첫 두 마디는 쉼)
-                top = notes[3] + 12
-                scale = [top, notes[4]+12, notes[2]+12+12 if False else notes[2]+12, top+2 if kind=='' else top+1]
-                rhythm = random.choice([[0,2,3],[0,1.5,3],[0,2],[1,3]])
-                for b in rhythm:
-                    n = random.choice(scale[:3]); st = t + int(b*T)
-                    v = 48 + random.randint(-5,5)
-                    ev.append((st,'on',n,v)); ev.append((st+int(T*1.8),'off',n,0))
+"""인생ON 쇼츠 배경 피아노 3곡 — 곡마다 연주 방식이 다르다 (2026-12-09 핑포: "1번 2번 똑같은 거 아니야?")
+piano-01: 흐르는 분산화음 (C장조, 4/4, 66) — 반주가 8분음표로 잔잔히 굴러감
+piano-02: 느린 왈츠 (F장조, 3/4, 84) — 첫 박 낮은 음 + 둘·셋째 박 화음, 노래하는 선율
+piano-03: 고요한 여백 (D장조, 4/4, 54) — 긴 화음 한 번 누르고 높은 음 몇 개만 띄엄띄엄
+"""
+import mido
+T = 480
+NOTE = {'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11,'Bb':10,'F#':6,'C#':1}
+def n(name, octv):  # 'E5' 같은 표기
+    return 12*(octv+1) + NOTE[name]
+def P(s):  # "E5 D5 C5" → 음 번호
+    out = []
+    for tok in s.split():
+        if tok == '-': out.append(None); continue
+        out.append(n(tok[:-1], int(tok[-1])))
+    return out
+class Song:
+    def __init__(self, bpm, num=4):
+        self.mid = mido.MidiFile(ticks_per_beat=T); self.tr = mido.MidiTrack(); self.mid.tracks.append(self.tr)
+        self.tr.append(mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(bpm)))
+        self.tr.append(mido.MetaMessage('time_signature', numerator=num, denominator=4))
+        self.tr.append(mido.Message('program_change', program=0))
+        self.tr.append(mido.Message('control_change', control=91, value=80))
+        self.ev = []
+    def note(self, t, p, dur, v):
+        if p is None: return
+        self.ev.append((int(t), 1, p, v)); self.ev.append((int(t+dur), 0, p, 0))
+    def pedal(self, t):
+        self.ev.append((int(t), 2, 64, 0)); self.ev.append((int(t)+8, 2, 64, 127))
+    def save(self, path, end):
+        self.ev.append((int(end), 2, 64, 0))
+        self.ev.sort(key=lambda e: (e[0], e[1]))
+        last = 0
+        for t, k, p, v in self.ev:
+            d = t-last; last = t
+            if k == 2: self.tr.append(mido.Message('control_change', control=p, value=v, time=d))
+            elif k == 1: self.tr.append(mido.Message('note_on', note=p, velocity=v, time=d))
+            else: self.tr.append(mido.Message('note_off', note=p, velocity=0, time=d))
+        self.mid.save(path)
+
+def piano01():
+    s = Song(66); bar = 4*T; t = 0
+    chords = [("C3 G3 C4 E4 G4"),("G2 D3 G3 B3 D4"),("A2 E3 A3 C4 E4"),("F2 C3 F3 A3 C4")]*2 + \
+             [("C3 G3 C4 E4 G4"),("E2 B2 E3 G3 B3"),("F2 C3 F3 A3 C4"),("G2 D3 G3 B3 D4")]
+    mel = ["- - E5 D5","D5 - B4 -","C5 - - E5","F5 E5 C5 -","E5 - G5 -","D5 - - -","C5 - A4 C5","B4 - - -",
+           "G5 - E5 -","G5 F5 E5 -","F5 - A5 -","G5 - - -"]
+    for rep in range(2):
+        for i, ch in enumerate(chords):
+            notes = P(ch); s.pedal(t)
+            for k, idx in enumerate([0,1,2,3,4,3,2,1]):
+                s.note(t + k*T/2, notes[idx], T*1.6, 36 + (6 if k == 0 else 0))
+            if rep or i >= 1:
+                for b, p in enumerate(P(mel[i])):
+                    s.note(t + b*T, p, T*1.7, 50)
             t += bar
-    # 마지막 화음 길게
-    root,kind = prog[0]; notes = chord(root, kind, 2 if NOTE[root] > 6 else 3)
-    for n in notes + [notes[3]+12]:
-        ev.append((t,'on',n,36)); ev.append((t+T*8,'off',n,0))
-    ev.append((t+T*8,'cc',64,0))
-    ev.sort(key=lambda e:(e[0], 0 if e[1]=='off' else 1))
-    last = 0
-    for tick,typ,n,v in ev:
-        d = tick-last; last = tick
-        if typ == 'cc': tr.append(mido.Message('control_change', control=n, value=v, channel=0, time=d))
-        elif typ == 'on': tr.append(mido.Message('note_on', note=n, velocity=v, channel=0, time=d))
-        else: tr.append(mido.Message('note_off', note=n, velocity=0, channel=0, time=d))
-    mid.save(f'{name}.mid')
-for k,v in PIECES.items(): build(k, **v)
-print('ok')
+    for p in P("C3 G3 C4 E4 G4 C5"): s.note(t, p, T*8, 34)
+    s.save('piano-01.mid', t + T*8)
+
+def piano02():
+    s = Song(84, 3); bar = 3*T; t = 0
+    prog = [("F2","A3 C4 F4"),("C2","G3 C4 E4"),("D2","A3 D4 F4"),("A1","A3 C4 E4"),
+            ("Bb1","Bb3 D4 F4"),("F2","A3 C4 F4"),("G2","Bb3 D4 G4"),("C2","G3 C4 E4")]
+    mel = ["A5 - G5","G5 - E5","F5 - A5","E5 - -","D5 - F5","C5 - A4","Bb4 C5 D5","C5 - -"]
+    for rep in range(3):
+        for i, (b, ch) in enumerate(prog):
+            s.pedal(t)
+            s.note(t, P(b+" ")[0], T*2.8, 44)                    # 첫 박: 낮은 음
+            for beat in (1, 2):                                  # 둘째·셋째 박: 화음 살짝
+                for p in P(ch): s.note(t + beat*T, p, T*0.9, 30)
+            if rep:                                              # 둘째 바퀴부터 선율
+                for k, p in enumerate(P(mel[i])):
+                    s.note(t + k*T, None if p is None else p - (12 if rep == 2 else 0), T*1.5, 52)
+            t += bar
+    s.note(t, P("F2")[0], T*6, 40)
+    for p in P("A3 C4 F4 A4"): s.note(t + T, p, T*5, 30)
+    s.save('piano-02.mid', t + T*6)
+
+def piano03():
+    s = Song(54); bar = 4*T; t = 0
+    prog = ["D2 A2 F#3 A3", "B1 F#2 D3 F#3", "G1 D2 B2 D3", "A1 E2 C#3 E3"]
+    sparkle = [["- - A5 -", "- F#5 - -"], ["- - - D6", "- B5 - -"], ["- G5 - -", "- - B5 -"], ["- - E5 -", "C#6 - - -"]]
+    for rep in range(4):
+        for i, ch in enumerate(prog):
+            s.pedal(t)
+            for k, p in enumerate(P(ch)): s.note(t + k*40, p, T*7.5, 32)   # 화음을 살짝 흩어 한 번만
+            if rep:
+                pat = sparkle[i][rep % 2]
+                for b, p in enumerate(P(pat)): s.note(t + b*T, p, T*3, 40)
+            t += bar
+    for k, p in enumerate(P("D2 A2 D3 F#3 A3 D5")): s.note(t + k*60, p, T*10, 30)
+    s.save('piano-03.mid', t + T*10)
+
+piano01(); piano02(); piano03(); print('ok')
