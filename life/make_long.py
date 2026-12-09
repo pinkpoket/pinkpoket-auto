@@ -90,11 +90,17 @@ def frame(bg, out, sentence, chapter):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    for y in range(H - 560, H):  # 아래쪽을 부드럽게 어둡게 (자막이 커져 440 → 560)
-        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(215 * ((y - (H - 560)) / 560) ** 1.2)))
     f = ms.font(CAP)
     lines = [" ".join(l) for l in wrap(d, sentence, f, W - 160)][:3] if sentence.strip() else []
-    y = H - 70 - len(lines) * CAP_LH
+    # 자막은 화면 가운데 (2026-12-09 핑포 결정). 글자 뒤만 부드럽게 어둡게 깐다.
+    th = len(lines) * CAP_LH
+    cy = H // 2
+    if lines:
+        half = th // 2 + 150
+        for yy in range(cy - half, cy + half):
+            k = 1 - abs(yy - cy) / half
+            d.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(170 * min(1.0, k * 1.6))))
+    y = cy - th // 2 - 12
     for ln in lines:
         tw = d.textlength(ln, font=f)
         d.text(((W - tw) / 2, y), ln, font=f, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))

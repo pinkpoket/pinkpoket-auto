@@ -156,9 +156,15 @@ WINDOWS = {"short": [("morning", 7, 11), ("evening", 18, 22)], "pair": [("mornin
            "long": [("long", 6, 8)], "long2": [("long2", 9, 12)]}  # 긴 영상 7시·10시 (2026-12-08)
 
 
+# 긴 영상은 이 시각 전에는 꺼내지 않는다 (2026-12-09: 타이머가 9시 21분에 다시 시작하며 10시 편을 바로 꺼내 9시 반에 올라간 일)
+EARLIEST = {"long": (6, 40), "long2": (9, 40)}
+
+
 def window(mode):
     for name, lo, hi in WINDOWS.get(mode, []):
         if lo <= NOW.hour <= hi:
+            if mode in EARLIEST and (NOW.hour, NOW.minute) < EARLIEST[mode]:
+                return None
             return name, lo, hi
     return None
 
