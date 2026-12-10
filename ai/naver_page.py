@@ -57,26 +57,28 @@ def load_series(spec):
 def series_nav(sr, no):
     """여행 시리즈 목차 상자 (본문 안, 이웃추가 배너 앞). 네이버에 붙도록 inline 스타일만 쓴다.
     2026-12-07 핑포 요청: 한 편만 보고 끝나지 않게 시리즈로 이어 보기."""
+    # 2026-12-10 핑포 요청: "시리즈는 본문 글씨보다 작게 — 같으면 본문도 시리즈도 묻히는 느낌" → 목차는 13px·회색 톤
+    S = 'font-size:13px;color:#777777'
     rows = []
     for ep in sr["episodes"]:
         n = ep["no"]
         mark = CIRCLE[n-1] if n <= len(CIRCLE) else f"{n}."
         if n == no:
-            rows.append(f'<p><span style="color:#c25b7f"><b>{mark} {html.escape(ep.get("title") or ep["topic"])} ← 지금 보는 글</b></span></p>')
+            rows.append(f'<p><span style="font-size:13px;color:#c25b7f"><b>{mark} {html.escape(ep.get("title") or ep["topic"])} ← 지금 보는 글</b></span></p>')
         elif ep.get("title") and ep.get("url"):  # 발행한 네이버 글 주소가 있으면 링크를 바로 건다
-            rows.append(f'<p>{mark} <a href="{html.escape(ep["url"])}" target="_blank">{html.escape(ep["title"])}</a></p>')
+            rows.append(f'<p><span style="{S}">{mark} <a href="{html.escape(ep["url"])}" target="_blank">{html.escape(ep["title"])}</a></span></p>')
         elif ep.get("title"):
-            rows.append(f'<p>{mark} {html.escape(ep["title"])}</p>')
+            rows.append(f'<p><span style="{S}">{mark} {html.escape(ep["title"])}</span></p>')
         else:
-            rows.append(f'<p><span style="color:#999999">{mark} {html.escape(ep["topic"])} (곧 올라와요)</span></p>')
+            rows.append(f'<p><span style="font-size:13px;color:#aaaaaa">{mark} {html.escape(ep["topic"])} (곧 올라와요)</span></p>')
     tag = html.escape(sr.get("tag", ""))
     nxt = next((e for e in sr["episodes"] if e["no"] == no + 1), None)
-    tail = (f'<p>다음 편은 <b>{html.escape(nxt["topic"])}</b> 이야기예요 ✈️</p>' if nxt else
-            '<p>이 시리즈의 마지막 편이에요. 지난 편도 함께 봐 주세요 ✈️</p>')
-    return ('<p>&nbsp;</p><h3><span style="font-size:15px;color:#c25b7f;letter-spacing:2px"><b>SERIES</b></span><br>'
-            f'<span style="font-size:24px;color:#42282a"><b>📚 {html.escape(sr["name"])} 시리즈</b></span></h3><p>&nbsp;</p>'
+    tail = (f'<p><span style="{S}">다음 편은 <b>{html.escape(nxt["topic"])}</b> 이야기예요 ✈️</span></p>' if nxt else
+            f'<p><span style="{S}">이 시리즈의 마지막 편이에요. 지난 편도 함께 봐 주세요 ✈️</span></p>')
+    return ('<p>&nbsp;</p><h3><span style="font-size:12px;color:#c25b7f;letter-spacing:2px"><b>SERIES</b></span><br>'
+            f'<span style="font-size:17px;color:#42282a"><b>📚 {html.escape(sr["name"])} 시리즈</b></span></h3><p>&nbsp;</p>'
             + "".join(rows) + '<p>&nbsp;</p>' + tail
-            + (f'<p>블로그에서 <b>{tag}</b> 태그를 누르면 시리즈를 모아 볼 수 있어요.</p>' if tag else "")
+            + (f'<p><span style="{S}">블로그에서 <b>{tag}</b> 태그를 누르면 시리즈를 모아 볼 수 있어요.</span></p>' if tag else "")
             + '<p>&nbsp;</p>')
 
 
