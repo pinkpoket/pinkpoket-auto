@@ -119,6 +119,12 @@ def png_uri(path):
 HEAD_PX = 24  # 소제목 글자 크기 (2026-11-18 핑포 요청: 네이버에 붙이면 소제목이 본문과 크기가 비슷해서 키움)
 
 
+def section_gap(body):
+    """여행 원고: 번호 소제목(01·02…·CHECK·SERIES) 바로 앞 빈 줄을 2개로 (2026-12-10 핑포 요청: "01 02 사이에 한 칸씩 더 띄어 줘, 글이 더 길어 보이게").
+    소제목 바로 뒤·문단 사이는 그대로 1개 (2026-12-09 지적: 소제목 뒤 빈 줄이 많으면 안 됨). 원고 본문(body.html)은 1개 규칙대로 쓰고 여기서만 늘린다."""
+    return re.sub(r'(?:<p>&nbsp;</p>\s*)+(<h3)', r'<p>&nbsp;</p>\n<p>&nbsp;</p>\n\1', body)
+
+
 def big_heads(html, px=HEAD_PX):
     """<h3> 소제목 안 span 마다 글자 크기를 직접 넣는다 (네이버 편집기는 h3 크기를 지우고 inline font-size 만 남김)."""
     def fix(m):
@@ -150,6 +156,8 @@ def build(body, title, cat, photos, orig_urls=None, theme="pink", series=None):
         body = add_series(body, sr, no)
         helper = series_helper(sr, no)
     body = big_heads(body)
+    if theme == "travel":
+        body = section_gap(body)
     if theme == "travel":
         body = add_trip_banner(body)
     m = SIG_TAG_RE.search(body)
