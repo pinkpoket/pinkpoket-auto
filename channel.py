@@ -126,7 +126,7 @@ PROFILES = {
         # 2026-12-05 핑포 결정: 쇼츠는 남자 목소리(인준)로만 — 여성 비교 편도 그만 (11-15 비교: 남성 1,099회 vs 여성 895회)
         "voice": "ko-KR-InJoonNeural", "long_voice": "ko-KR-InJoonNeural", "tts_pitch": "-6Hz", "tts_rate": "+0%",
         # 2026-12-10 핑포 요청 "긴 영상 남자 목소리 조금 톤 다운": 긴 영상만 더 낮게 (쇼츠는 -6Hz 그대로)
-        "long_tts_pitch": "-12Hz",
+        "long_tts_pitch": "-10Hz",
         # 쇼츠 남성 목소리(인준)가 느려서 빠르게 (2026-11-05 핑크포켓님 요청). 대본의 "rate" 가 있으면 그게 먼저.
         "voice_rates": {"ko-KR-InJoonNeural": "+15%"},
         # 2026-12-05 핑포 요청 "시니어분들이 귀로 들었을 때 가장 최적화되게":
