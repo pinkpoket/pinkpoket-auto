@@ -594,6 +594,26 @@ def split_long_scenes(scenes):
     return out
 
 
+# 자막 강조 비교 시험 (2026-12-10 핑포 결정): 12-14 ~ 12-20 인생ON 쇼츠 절반은 노란 강조 없이 흰 글씨만.
+# 날짜(한국) + 아침/저녁을 번갈아 정해 아침·저녁이 양쪽에 고르게 섞이게 한다. 결과는 shorts_log 의 "caption" 으로 비교.
+CAPTION_TEST = ("2026-12-14", "2026-12-20")
+CAPTION_MODE = ["highlight"]
+
+
+def caption_mode(name):
+    """대본 파일 이름(YYYYMMDD-HHMM, 한국 시간)으로 이 쇼츠의 자막 방식을 정한다."""
+    if ch.CHANNEL != "life":
+        return "highlight"
+    try:
+        d = time.strptime(name[:13], "%Y%m%d-%H%M")
+    except ValueError:
+        return "highlight"
+    day = time.strftime("%Y-%m-%d", d)
+    if not (CAPTION_TEST[0] <= day <= CAPTION_TEST[1]):
+        return "highlight"
+    return "plain" if (d.tm_mday + (1 if d.tm_hour >= 12 else 0)) % 2 else "highlight"
+
+
 def caption_png(tokens, active, path, progress):
     """자막: 모든 장면에서 같은 크기·같은 위치(화면 가운데). 문장 전체를 보여 주고 읽는 낱말만 노란색."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -739,7 +759,7 @@ def make_scene(i, scene, hook, audio, words, t0, total):
         tokens, starts = word_times(scene["text"], words, dur)
     for k, st in enumerate(starts):
         cp = os.path.join(WORK, f"cap{i}_{k}.png")
-        caption_png(tokens, k, cp, (t0 + st) / total)
+        caption_png(tokens, -1 if CAPTION_MODE[0] == "plain" else k, cp, (t0 + st) / total)
         end = starts[k + 1] if k + 1 < len(starts) else dur + 1
         caps.append((cp, st if k else 0.0, end))
     frames = int(dur * FPS) + 1
@@ -1248,6 +1268,12 @@ def main():
             entry["voice"] = script.get("voice") or ch.P.get("voice") or "ko-KR-SunHiNeural"
             video = os.path.join(OUT, f"{name}.mp4")
             script["_name"] = name
+            CAPTION_MODE[0] = caption_mode(name)
+            if script.get("format") not in ("list",) and CAPTION_MODE[0] == "plain":
+                entry["caption"] = "plain"
+                print("[자막] 비교 시험: 노란 강조 없이 흰 글씨만")
+            elif ch.CHANNEL == "life" and script.get("format") != "list":
+                entry["caption"] = "highlight"
             # 구독 부탁 (2026-11-19 아침만 시험 → 2026-11-26 핑포 결정: 모든 쇼츠): 마지막 장면 한 줄을 더한다
             if ch.P.get("sub_cta") and not script.get("video_file") \
                     and script.get("format") not in ("sayeon", "list"):
