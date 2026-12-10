@@ -1432,7 +1432,9 @@
       "products": [],
       "series": "",
       "series_no": null,
-      "images": []
+      "images": [
+        "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@d78e3166d866aaf2abc48213690fe3c7d7b8c8d8/news/images/20261209-1830-1.jpg"
+      ]
     },
     {
       "file": "20261210-0007.json",
