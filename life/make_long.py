@@ -104,7 +104,7 @@ def frame(bg, out, sentence, chapter):
     y = cy - th // 2 - 12
     for ln in lines:
         tw = d.textlength(ln, font=f)
-        d.text(((W - tw) / 2, y), ln, font=f, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
+        d.text(((W - tw) / 2, y), ln, font=f, fill=(255, 255, 255), stroke_width=11, stroke_fill=(0, 0, 0))  # 테두리 6 → 11 (2026-12-10 핑포)
         y += CAP_LH
     if chapter:
         fc = ms.font(40)
