@@ -761,5 +761,18 @@
   "url": "https://youtube.com/shorts/ZvXvaj44yWs",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261210-2022.json",
+  "at": "2026-12-10 11:25",
+  "title": "서울 아파트값 2주 연속 하락, 강남3구·분당도 꺾였다",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.5,
+  "ai_images": 0,
+  "video_id": "h4GsylgEbUM",
+  "url": "https://youtube.com/shorts/h4GsylgEbUM",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
