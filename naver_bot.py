@@ -37,9 +37,29 @@ def style_of(jid, i):
     return None  # 살림 원고: 채널 기본 스타일
 
 
+# 2026-12-10 핑포 결정: 여행 원고(-t) 사진은 살림 계정 대신 거의 안 쓰이는 인생ON 쪽 Cloudflare 계정으로.
+# (12-10 오전 살림 계정 하루 무료 한도 10,000 neurons 가 바닥 — 네이버 살림·여행, 살림 구글 블로그·쇼츠가 한 계정을 나눠 씀)
+MAIN_CF = (os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip())
+TRAVEL_CF = (os.environ.get("TRAVEL_CF_ACCOUNT_ID", "").strip(), os.environ.get("TRAVEL_CF_API_TOKEN", "").strip())
+
+
+def accounts(jid):
+    """이 원고가 차례로 쓸 Cloudflare 계정. 여행은 여행용 계정 먼저, 한도가 끝나면 살림 계정."""
+    out = []
+    if "-t" in jid and all(TRAVEL_CF):
+        out.append(("travel", TRAVEL_CF))
+    if all(MAIN_CF):
+        out.append(("main", MAIN_CF))
+    return out
+
+
+def use(cf):
+    os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"] = cf
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    quota_out = False  # 하루 무료 한도(4006)가 끝나면 남은 사진은 AI 시도 없이 넘김 → naver_stock.py 가 무료 사진으로 채움
+    quota_out = set()  # 하루 무료 한도(4006)가 끝난 계정은 AI 시도 없이 넘김 → naver_stock.py 가 무료 사진으로 채움
     for job in sorted(glob.glob(os.path.join(ROOT, "naver", "jobs", "*.json"))):
         if job.endswith(".result.json") or os.path.exists(job[:-5] + ".result.json"):
             continue
@@ -48,19 +68,27 @@ def main():
         files = []
         for i, it in enumerate((obj.get("images") or [])[:3], 1):
             path = os.path.join(OUT, f"{jid}-{i}.jpg")
-            for attempt in range(0 if quota_out else 3):
-                try:
-                    make_images.fetch(str(it.get("prompt", "")), path, i + attempt,
-                                      style=style_of(jid, i), steps=STEPS)
-                    files.append(path)
-                    break
-                except Exception as e:  # noqa: BLE001
-                    print(f"[네이버 사진] {jid} #{i} 실패: {e}")
-                    if "4006" in str(e) or "daily free allocation" in str(e):
-                        quota_out = True  # 2026-12-05: 한도 초과에 15초씩 재시도하다 20분 제한에 걸려 결과가 안 올라왔음
+            done = False
+            for name, cf in accounts(jid):
+                if done or name in quota_out:
+                    continue
+                use(cf)
+                for attempt in range(3):
+                    try:
+                        make_images.fetch(str(it.get("prompt", "")), path, i + attempt,
+                                          style=style_of(jid, i), steps=STEPS)
+                        files.append(path)
+                        done = True
+                        if name != "main":
+                            print(f"[네이버 사진] {jid} #{i}: 여행용 계정으로 만듦")
                         break
-                    if attempt < 2:
-                        time.sleep(15)  # 잠깐 몰린 요청(429 등)은 조금 기다리면 풀리는 경우가 많음
+                    except Exception as e:  # noqa: BLE001
+                        print(f"[네이버 사진] {jid} #{i} 실패({name}): {e}")
+                        if "4006" in str(e) or "daily free allocation" in str(e):
+                            quota_out.add(name)  # 2026-12-05: 한도 초과에 15초씩 재시도하다 20분 제한에 걸려 결과가 안 올라왔음
+                            break
+                        if attempt < 2:
+                            time.sleep(15)  # 잠깐 몰린 요청(429 등)은 조금 기다리면 풀리는 경우가 많음
         products = []
         try:
             products = coupang_api.pick(obj.get("coupang_keywords") or [], count=2,
