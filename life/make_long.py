@@ -43,6 +43,7 @@ OUT = os.path.join(HERE, "long", "_out")
 PHOTOS = os.path.join(HERE, "long", "_photos")
 LOG = os.path.join(HERE, "data", "long_log.json")
 VOICE = ch.P.get("long_voice") or ch.P.get("voice") or "ko-KR-SunHiNeural"  # 긴 영상: 남성 인준
+ms.TTS_PITCH = os.environ.get("LONG_TTS_PITCH") or ch.P.get("long_tts_pitch") or ms.TTS_PITCH  # 2026-12-10 톤 다운
 C = ch.P["colors"]
 BOX, YEL = tuple(C["hook_bg"]), tuple(C["hook_text"])
 CAP = 110         # 자막 글씨 크기 (시니어용, 74 → 88 → 110, 2026-11-08 핑포 요청)

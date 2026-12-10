@@ -1,0 +1,45 @@
+name: life-voice-sample
+
+# 인생ON 긴 영상 목소리 높낮이 견본 (2026-12-10 핑포 "남자 목소리 조금 톤 다운"): 같은 문장을 높낮이만 달리해 mp3 로 저장
+on:
+  workflow_dispatch:
+    inputs:
+      pitches:
+        description: "견본으로 만들 높낮이들 (띄어쓰기로)"
+        default: "-6Hz -12Hz -18Hz"
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q edge-tts==7.3.1
+      - name: 견본 만들기
+        env:
+          PITCHES: ${{ inputs.pitches }}
+        run: |
+          mkdir -p life/data/voice_sample
+          python - <<'PY'
+          import asyncio, os, edge_tts
+          text = "딸은 돌아가는 길에 차를 세우고 한참 울었답니다. 엄마, 그 말 들으려고 십 년 기다렸나 봐요. 당연한 효도는 없습니다. 고맙다는 말이 효도를 이어 줍니다."
+          async def main():
+              for p in os.environ["PITCHES"].split():
+                  out = f"life/data/voice_sample/injoon{p.replace('Hz','')}.mp3"
+                  await edge_tts.Communicate(text, "ko-KR-InJoonNeural", rate="+0%", pitch=p).save(out)
+                  print("만듦:", out)
+          asyncio.run(main())
+          PY
+      - name: 저장
+        run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add life/data/voice_sample
+          git commit -q -m "인생ON 목소리 견본" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
