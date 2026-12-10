@@ -330,6 +330,39 @@ def news_corner():
     return "money", "money", "💰 돈·부동산 뉴스 (저녁 코너)"
 
 
+def corner_of(fname):
+    """news/posts·shorts 파일 이름(YYYYMMDD-HHMM)의 시각으로 코너를 정한다 (news_corner 와 같은 기준)."""
+    try:
+        h = int(os.path.basename(fname)[9:11])
+    except ValueError:
+        return ""
+    return "morning" if h < 10 else ("life" if h < 15 else "money")
+
+
+# 2026-12-10 쇼츠 점검: GitHub 예약이 몇 시간씩 밀려 저녁 쇼츠가 새벽 3시, 출근길 쇼츠가 9시 반에 올라감.
+# 이제 life-timer 가 제시간에 부르고(auto=1), 시간 창 밖이거나 이미 만든 코너면 건너뛴다.
+NEWS_WINDOWS = {"news-blog": {"morning": (6, 9), "life": (11, 14)},
+                "news-shorts": {"morning": (6, 9), "life": (11, 14), "money": (18, 22)}}
+
+
+def news_slot_open(job):
+    corner = news_corner()[0]
+    if os.environ.get("AUTO", "0").strip() != "1":
+        return True  # 손으로 실행하면 그대로
+    win = NEWS_WINDOWS[job].get(corner)
+    if not win or not win[0] <= NOW.hour <= win[1]:
+        print(f"[건너뜀] {job}: 지금 {NOW:%H:%M} 은 올릴 시간 창이 아니에요")
+        return False
+    today = f"{NOW:%Y%m%d}"
+    pats = (["news/posts/{d}-*.json"] if job == "news-blog"
+            else ["news/shorts/queue/{d}-*.json", "news/shorts/done/{d}-*.json"])
+    have = [f for pat in pats for f in glob.glob(str(ROOT / pat.format(d=today))) if corner_of(f) == corner]
+    if have:
+        print(f"[건너뜀] {job}: 오늘 {corner} 코너는 이미 있어요 ({os.path.basename(have[0])})")
+        return False
+    return True
+
+
 # ================================================================ 살림 블로그
 # 2026-11-23 애드센스 점검: 최근 글을 '형식 예시'로 그대로 보여 주니 제목·구성이 "겨울철 ~ 4단계"로 굳고
 # 마크다운(**)·<div> 실수까지 따라 했다. → 최근 글 대신 고정 예시를 주고, 글 형식을 돌려 쓰고, 검사를 늘린다.
@@ -537,6 +570,8 @@ JSON 의 format 칸에는 "{fmt}" 를 넣는다. 최근 글들과 제목 모양�
 
 # ================================================================ 오늘뉴스 블로그
 def news_blog(models):
+    if not news_slot_open("news-blog"):
+        return
     guide = (ROOT / "news/WRITING_GUIDE.md").read_text(encoding="utf-8")
     corner, kind, name = news_corner()
     items = fetch_news(kind)
@@ -632,11 +667,47 @@ def salim_shorts(models):
 
 
 # ================================================================ 오늘뉴스 쇼츠
+# 2026-12-10 쇼츠 점검: 첫 장면이 "바쁜 아침 꼭 챙겨야 할 주요 소식입니다" 같은 인사·소개면 넘겨진다.
+# 조회수 1,000회 넘은 쇼츠는 첫 화면부터 숫자+결과였다 ("코스피 5퍼센트 급락", "비트코인 58% 손실").
+BAD_OPEN = re.compile(r"(전해\s?드립니다|정리해\s?드(립니다|려요|릴게요)|알려\s?드(립니다|릴게요)|주요\s?(뉴스|소식)|핵심\s?(뉴스|소식)|"
+                      r"안녕하세요|핑포의\s?오늘뉴스|오늘의\s?소식|챙겨야\s?할)")
+
+
+def hook_problems(d):
+    sc = d.get("scenes") or []
+    if not sc:
+        return []
+    first, last = sc[0]["text"], sc[-1]["text"]
+    errs = []
+    if not 10 <= len(first) <= 28:
+        errs.append(f"첫 장면이 {len(first)}자 — 12~25자 한 문장으로 (화면 가운데 큰 글씨 카드가 돼요)")
+    if BAD_OPEN.search(first):
+        errs.append(f"첫 장면 '{first}' 은 인사·소개 문장 — 가장 놀라운 숫자나 결과로 바로 시작 (예: '코스피가 오늘 5% 넘게 빠졌어요')")
+    formal = sum(1 for x in sc if re.search(r"(습니다|니다|바랍니다)[.!?]?$", x["text"].strip()))
+    if formal > 2:
+        errs.append(f"'~습니다'로 끝난 장면이 {formal}개 — 다정한 해요체로 ('~했어요', '~하세요')")
+    if re.search(r"바랍니다|신중하게", last):
+        errs.append("마지막 장면이 '바랍니다/신중하게' 같은 맺음말 — 오늘 바로 할 한 가지나 첫 장면으로 이어지는 말로")
+    return errs
+
+
 def news_shorts(models):
+    if not news_slot_open("news-shorts"):
+        return
     guide = (ROOT / "news/SHORTS_GUIDE.md").read_text(encoding="utf-8")
     corner, kind, name = news_corner()
     today = f"{NOW:%Y%m%d}"
-    latest = sorted(glob.glob(str(ROOT / f"news/posts/{today}-*.json")))
+
+    def same_corner():
+        return sorted(f for f in glob.glob(str(ROOT / f"news/posts/{today}-*.json")) if corner_of(f) == corner)
+    latest = same_corner()
+    for _ in range(20):  # 같은 코너 블로그 글이 아직 안 써졌으면 최대 20분 기다림 (다른 코너 글로 쓰지 않게)
+        if latest:
+            break
+        print("같은 코너 블로그 글을 기다리는 중…")
+        time.sleep(60)
+        subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT, check=False)
+        latest = same_corner()
     post, src = None, {}
     if latest:  # 방금 쓴 뉴스 글이 블로그에 올라갈 때까지 최대 20분 기다림
         fname = os.path.basename(latest[-1])
@@ -661,11 +732,11 @@ def news_shorts(models):
         source = news_text(items)
     titles = titles_from("news/shorts/done/*.json", n=30)
     ex = latest_example("news/shorts/done/*.json")
-    LEN = {"morning": "장면 7개(훅 1장면 15~25자 + 첫째~다섯째 소식 한 장면씩 30~40자 + 마무리 1장면), scenes text 합 230~280자, 60초 미만.",
+    LEN = {"morning": "장면 5개(훅 1장면 12~25자 + 첫째~셋째 소식 한 장면씩 30~40자 + 마무리 1장면), scenes text 합 160~200자, 30초 미만.",
            "life": "22~28초, 30초 미만. 장면 5~6개, 장면당 30~40자(첫 장면 훅만 15~25자), scenes text 합 170~200자.",
            "money": "22~28초, 30초 미만. 장면 5~6개, 장면당 30~40자(첫 장면 훅만 15~25자), scenes text 합 170~200자. 마지막 장면이나 설명란에 \"투자 판단은 본인 몫\"."}
-    rng = (7, 7, 225, 285) if corner == "morning" else (5, 6, 165, 205)
-    soft_rng = (6, 8, 210, 300) if corner == "morning" else (5, 7, 155, 215)
+    rng = (5, 5, 155, 205) if corner == "morning" else (5, 6, 165, 205)
+    soft_rng = (5, 6, 145, 220) if corner == "morning" else (5, 7, 155, 215)
     prompt = header("유튜브 쇼츠 채널 「핑포의 오늘뉴스」의 대본 작가") + f"""[할 일]
 {task}
 
@@ -682,8 +753,10 @@ def news_shorts(models):
 [규칙]
 {guide}
 """
-    def check(d, r=rng):
+    def check(d, r=rng, strict=True):
         e = check_scenes(d, *r, need_bg=False)
+        if not e and strict:
+            e = hook_problems(d)
         if not e:
             bad = unknown_numbers(" ".join(x["text"] for x in d["scenes"]) + " " + d["title"]
                                   + " " + d.get("description", ""), source)
@@ -691,13 +764,11 @@ def news_shorts(models):
                 e.append(f"자료에 없는 숫자를 썼음: {', '.join(bad[:8])} — 지우거나 자료의 숫자로만")
         return e
 
-    d = write_loop(models, prompt, check, soft=lambda d: check(d, soft_rng))
+    d = write_loop(models, prompt, check, soft=lambda d: check(d, soft_rng, strict=False))
     d["blog_url"] = post["url"] if post else ""
     d["voice"] = ex.get("voice", "ko-KR-SunHiNeural")
     d["coupang_keywords"] = []
-    d.pop("rate", None)
-    if corner == "morning":
-        d["rate"] = "+40%"
+    d.pop("rate", None)  # 모든 코너 기본 +35% (아침 +40% 는 소식 3개로 줄이며 뺌, 2026-12-10)
     for s in d["scenes"]:
         s["bg"] = ""  # 오늘뉴스는 고정 배경 한 장
     d["writer"] = "gemini"

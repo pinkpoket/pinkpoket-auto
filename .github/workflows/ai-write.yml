@@ -4,12 +4,9 @@ name: ai-write
 # Claude 예약 작업 대신 (2026-11-06, 크레딧 아끼기). 인생ON 은 Claude 가 계속 씀.
 on:
   schedule:
-    - cron: "23 21 * * *"   # 한국 06:23 오늘뉴스 블로그
-    - cron: "23 2 * * *"    # 한국 11:23 오늘뉴스 블로그
+    # 오늘뉴스 블로그 06:23·11:23, 쇼츠 06:51·11:51·18:51 은 life-timer 가 제시간에 부름 (job=news-*, auto=1).
+    # GitHub 예약이 몇 시간씩 밀려 저녁 쇼츠가 새벽 3시에 올라가던 것 막기 (2026-12-10 쇼츠 점검)
     # 한국 18:23 오늘뉴스 블로그(돈·부동산)는 Claude 예약 작업이 웹 검색으로 확인해 씀 (2026-11-06 핑포 결정)
-    - cron: "51 21 * * *"   # 한국 06:51 오늘뉴스 쇼츠
-    - cron: "51 2 * * *"    # 한국 11:51 오늘뉴스 쇼츠
-    - cron: "51 9 * * *"    # 한국 18:51 오늘뉴스 쇼츠
     # 살림 블로그는 Claude 예약 작업이 씀 (2026-11-23 핑포 결정)
     # 한국 12:44 살림 블로그는 뺌 — 하루 2편 (2026-11-08 핑포 결정)
     - cron: "37 3 * * *"    # 한국 12:37 살림 쇼츠
@@ -22,6 +19,9 @@ on:
         required: true
       dry_run:
         description: "1 = 써서 보여 주기만 (올리지 않음)"
+        default: "0"
+      auto:
+        description: "1 = 타이머가 부름 (오늘뉴스: 시간 창 밖이거나 이미 만든 코너면 건너뜀)"
         default: "0"
 
 permissions:
@@ -90,6 +90,7 @@ jobs:
         id: w
         env:
           JOB: ${{ steps.job.outputs.job }}
+          AUTO: ${{ github.event.inputs.auto || '0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
