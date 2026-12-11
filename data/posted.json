@@ -1323,7 +1323,9 @@
       "products": [],
       "series": "작은 욕실 물 문제 혼자 해결하기",
       "series_no": 3,
-      "images": []
+      "images": [
+        "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@cf32e69d15c245305a49821ac9351e254017e659/images/20261209-1833-1.jpg"
+      ]
     },
     {
       "file": "20261210-0933.json",
@@ -1335,7 +1337,9 @@
       "products": [],
       "series": "작은 욕실 물 문제 혼자 해결하기",
       "series_no": 4,
-      "images": []
+      "images": [
+        "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@cf32e69d15c245305a49821ac9351e254017e659/images/20261210-0933-1.jpg"
+      ]
     },
     {
       "file": "20261210-1838.json",
