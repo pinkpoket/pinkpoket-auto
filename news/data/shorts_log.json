@@ -787,5 +787,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261211-1851.json",
+  "at": "2026-12-11 09:55",
+  "title": "코스피 5.3% 급락 5,064 마감, 오늘 내 계좌에서 꼭 확인할 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.9,
+  "ai_images": 0,
+  "video_id": "qMHl5V2Kdmw",
+  "url": "https://youtube.com/shorts/qMHl5V2Kdmw",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
