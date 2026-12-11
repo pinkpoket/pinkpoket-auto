@@ -68,17 +68,17 @@ def tlen(d, text, f):
     return d.textlength(text, font=f) + TRACK * f.size * max(len(text) - 1, 0)
 
 
-def ttext(d, xy, text, f, fill):
+def ttext(d, xy, text, f, fill, stroke=0, stroke_fill=(0, 0, 0)):
     x, y = xy
     for ch_ in text:
-        d.text((x, y), ch_, font=f, fill=fill)
+        d.text((x, y), ch_, font=f, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
         x += d.textlength(ch_, font=f) + TRACK * f.size
     return x
 
 
-def _draw_rich(d, x, y, parts, f, base, hi):
+def _draw_rich(d, x, y, parts, f, base, hi, stroke=0):
     for t, red in parts:
-        x = ttext(d, (x, y), t, f, hi if red else base)
+        x = ttext(d, (x, y), t, f, hi if red else base, stroke)
     return x
 
 
@@ -99,7 +99,13 @@ def feather(im, r=60):
     return m.filter(ImageFilter.GaussianBlur(r // 2))
 
 
-def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, brand=None, logo=None, seed=0):
+YELLOW = (255, 212, 0)
+
+
+def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, brand=None, logo=None, seed=0,
+           title_style="red", desc=None):
+    """title_style="yellow": 제목을 노란 글씨 + 굵은 검정 테두리 ([ ] 낱말만 빨강). desc: 목록 설명 글씨 색 (없으면 red)."""
+    desc = desc or red
     img = paper(seed)
     d = ImageDraw.Draw(img)
     # 맨 위 작은 채널 표시
@@ -119,11 +125,14 @@ def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, b
     lines = script.get("list_title") or [script.get("title", "")]
     for k, line in enumerate(lines[:2]):
         parts = _parts(line)
-        base, hi = (red, dark) if k == 0 else (dark, red)
-        f = _fit(d, parts, "Black", W - 60, 160 if k == 0 else 150)
+        if title_style == "yellow":  # 2026-12-11 핑포: 빨강이 너무 많아 제목을 노랑으로
+            base, hi, stroke = YELLOW, red, 9
+        else:
+            base, hi, stroke = ((red, dark) if k == 0 else (dark, red)) + (0,)
+        f = _fit(d, parts, "Black", W - 60 - stroke * 2, 160 if k == 0 else 150)
         tw = sum(tlen(d, t, f) for t, _ in parts)
-        _draw_rich(d, (W - tw) / 2, y, parts, f, base, hi)
-        y += int(f.size * 1.12)
+        _draw_rich(d, (W - tw) / 2, y + stroke, parts, f, base, hi, stroke)
+        y += int(f.size * 1.12) + stroke
     y += 24
     # 그림 자리 (오른쪽 아래)
     items = [it if isinstance(it, (list, tuple)) else [it, ""] for it in script["items"]][:16]
@@ -170,9 +179,9 @@ def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, b
         tx = x0 + nw
         ex = ttext(d, (tx, yy), a, fk, dark)
         if b and two:
-            ttext(d, (tx, yy + size * 1.1), b, fv, red)
+            ttext(d, (tx, yy + size * 1.1), b, fv, desc)
         elif b:
-            ttext(d, (ex + 14, yy + size * 0.1), "— " + b, fv, red)
+            ttext(d, (ex + 14, yy + size * 0.1), "— " + b, fv, desc)
     if iw:
         il = Image.open(illust).convert("RGB")
         r = max(iw / il.width, ih / il.height)
