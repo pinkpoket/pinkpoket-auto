@@ -481,6 +481,7 @@ def main():
         try:
             script = json.load(open(path, encoding="utf-8"))
             entry["title"] = script["title"]
+            entry["opener"] = script.get("opener") or "two"  # 시작 방식 비교 (2026-12-11): two/scene/line/ask
             video = os.path.join(OUT, f"{name}.mp4")
             secs, marks, thumb = build(script, video)
             entry["seconds"] = round(secs, 1)
