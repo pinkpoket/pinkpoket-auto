@@ -78,7 +78,8 @@ def ttext(d, xy, text, f, fill, stroke=0, stroke_fill=(0, 0, 0)):
 
 def _draw_rich(d, x, y, parts, f, base, hi, stroke=0):
     for t, red in parts:
-        x = ttext(d, (x, y), t, f, hi if red else base, stroke)
+        c = hi if red else base
+        x = ttext(d, (x, y), t, f, c, stroke if c == YELLOW else 0)  # 테두리는 노란 글씨에만
     return x
 
 
@@ -104,7 +105,9 @@ YELLOW = (255, 212, 0)
 
 def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, brand=None, logo=None, seed=0,
            title_style="red", desc=None):
-    """title_style="yellow": 제목을 노란 글씨 + 굵은 검정 테두리 ([ ] 낱말만 빨강). desc: 목록 설명 글씨 색 (없으면 red)."""
+    """title_style="yellow": 제목을 노란 글씨 + 굵은 검정 테두리 ([ ] 낱말만 빨강).
+    title_style="yellow1": 제목 첫 줄의 빨강만 노랑(검정 테두리)으로, 나머지는 그대로 (2026-12-11 핑포 결정).
+    desc: 목록 설명 글씨 색 (없으면 red)."""
     desc = desc or red
     img = paper(seed)
     d = ImageDraw.Draw(img)
@@ -127,6 +130,8 @@ def render(script, out_png, red=(214, 32, 62), dark=(28, 28, 32), illust=None, b
         parts = _parts(line)
         if title_style == "yellow":  # 2026-12-11 핑포: 빨강이 너무 많아 제목을 노랑으로
             base, hi, stroke = YELLOW, red, 9
+        elif title_style == "yellow1" and k == 0:
+            base, hi, stroke = YELLOW, dark, 9
         else:
             base, hi, stroke = ((red, dark) if k == 0 else (dark, red)) + (0,)
         f = _fit(d, parts, "Black", W - 60 - stroke * 2, 160 if k == 0 else 150)

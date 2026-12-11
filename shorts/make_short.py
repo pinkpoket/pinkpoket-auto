@@ -851,7 +851,7 @@ def build_list_video(script, out_path):
     png = os.path.join(WORK, f"{name}-card.png")
     red = tuple(ch.P.get("list_red", (214, 32, 62)))
     list_card.render(script, png, red=red, illust=ill, brand=ch.P.get("list_brand") or ch.P["name"], logo=LOGO,
-                     seed=len(script.get("title", "")))
+                     seed=len(script.get("title", "")), title_style=ch.P.get("list_title_style", "red"))
     bgm = bgm_files()
     song = random.Random(script.get("title", "")).choice(bgm) if bgm else None
     list_card.video(png, out_path, seconds=float(ch.P.get("list_seconds", 6)), bgm=song)
