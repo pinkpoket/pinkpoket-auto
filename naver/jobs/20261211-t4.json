@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a quiet cobblestone town square at dusk in winter with a tall christmas tree glowing with warm lights, light snow on rooftops, wide view",
+   "stock": "christmas market square"
+  },
+  {
+   "prompt": "close-up of a brown leather wallet and a small coin pouch on a wooden cafe table by a frosty window, warm morning light, shallow depth of field",
+   "stock": "leather wallet table"
+  },
+  {
+   "prompt": "a small crossbody travel bag and a folded wool scarf on a hotel bed near a window with soft winter light, calm and tidy",
+   "stock": "travel bag hotel"
+  }
+ ],
+ "coupang_keywords": []
+}

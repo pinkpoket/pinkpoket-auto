@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "an empty winding two-lane road through snowy rolling hills lined with low black volcanic stone walls, light snowfall, soft overcast winter morning, wide view",
+   "stock": "jeju winter road"
+  },
+  {
+   "prompt": "close-up of red camellia flowers covered with fresh snow on a glossy green branch, soft winter daylight, shallow depth of field",
+   "stock": "camellia snow"
+  },
+  {
+   "prompt": "a plain blue city bus with no signs driving along a quiet coastal road beside a calm winter sea, dark volcanic rocks on the shore, late afternoon light",
+   "stock": "coastal road bus"
+  }
+ ],
+ "coupang_keywords": []
+}

@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a calm city canal at blue hour with warm lights reflecting on the water, modern buildings and a low pedestrian bridge, crisp winter evening, wide view",
+   "stock": "osaka canal night"
+  },
+  {
+   "prompt": "close-up of a small ceramic teapot and a cup of green tea on a hotel room window ledge, blurred city lights outside, cozy winter evening",
+   "stock": "green tea hotel window"
+  },
+  {
+   "prompt": "a compact modern hotel room with a neatly made bed and a large window overlooking a city at dusk, a carry-on suitcase by the wall, soft warm lamp light",
+   "stock": "hotel room city view"
+  }
+ ],
+ "coupang_keywords": []
+}
