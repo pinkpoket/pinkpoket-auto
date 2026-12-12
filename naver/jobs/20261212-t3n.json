@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a calm wide river in a large modern city at winter sunrise, a long steel railway bridge crossing the water, soft pink and blue sky, distant towers as soft silhouettes, wide view",
+   "stock": "city river bridge sunrise"
+  },
+  {
+   "prompt": "a pair of comfortable grey walking sneakers and a small dark backpack on the wooden floor by the door of a tidy hotel room, soft winter morning light",
+   "stock": "sneakers backpack hotel"
+  },
+  {
+   "prompt": "view from a train window seat of a sunny winter city passing by, an empty blue seat and clean window frame in the foreground, soft morning light",
+   "stock": "train window seat city"
+  }
+ ],
+ "coupang_keywords": []
+}

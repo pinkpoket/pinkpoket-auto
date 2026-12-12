@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "rooftops of a dense modern city under a clear winter evening sky, a distant snow-capped mountain on the horizon, warm sunset glow, wide view from a high window",
+   "stock": "city skyline mountain sunset"
+  },
+  {
+   "prompt": "close-up of a folded grey wool scarf and a small plain leather coin purse on a wooden hotel desk by a window, soft winter morning light",
+   "stock": "wool scarf desk"
+  },
+  {
+   "prompt": "a quiet elevated railway track curving through a city at golden hour, no train, clean concrete and steel, soft winter light, view from above",
+   "stock": "elevated railway city"
+  }
+ ],
+ "coupang_keywords": []
+}
