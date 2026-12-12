@@ -1252,5 +1252,19 @@
   "url": "https://youtube.com/shorts/hB_QHv6sdag",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261213-0721.json",
+  "at": "2026-12-12 22:23",
+  "title": "이 중 2개 이상이면 그 사람에게 더는 베풀지 않아도 됩니다",
+  "voice": "ko-KR-InJoonNeural",
+  "caption": "highlight",
+  "sub_cta": true,
+  "seconds": 50.3,
+  "ai_images": 4,
+  "video_id": "F-8BbfuGhkQ",
+  "url": "https://youtube.com/shorts/F-8BbfuGhkQ",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
