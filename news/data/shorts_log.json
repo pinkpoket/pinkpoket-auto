@@ -826,5 +826,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261212-1853.json",
+  "at": "2026-12-12 09:56",
+  "title": "서울 21개 구 전셋값 전고점 돌파, 지금 세입자가 확인할 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 21.9,
+  "ai_images": 0,
+  "video_id": "u9u3CgxKbGc",
+  "url": "https://youtube.com/shorts/u9u3CgxKbGc",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
