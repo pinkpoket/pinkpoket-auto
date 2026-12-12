@@ -1,0 +1,13 @@
+{
+ "images": [
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a bright hotel room window with sheer white curtains, snowy view outside, calm minimal room, winter morning light",
+   "stock": "suitcase hotel window"
+  },
+  {
+   "prompt": "a neatly made hotel bed with a small grey carry-on suitcase standing at its foot, a large window with soft winter morning light, calm minimal room",
+   "stock": "hotel room suitcase"
+  }
+ ],
+ "coupang_keywords": []
+}
