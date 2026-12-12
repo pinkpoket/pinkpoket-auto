@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a frosty winter morning seen through a large airport terminal window, a plain white airplane with no markings parked on the apron, pale blue sky, wide view",
+   "stock": "airport window winter"
+  },
+  {
+   "prompt": "top-down close-up of an open suitcase on a bed neatly packed with a down jacket, knit sweater, thermal layers and rolled wool socks, soft daylight",
+   "stock": "packed suitcase winter clothes"
+  },
+  {
+   "prompt": "a compact carry-on bag and a puffy winter coat hanging by the door of a bright hotel room, winter morning light through sheer curtains",
+   "stock": "hotel room suitcase coat"
+  }
+ ],
+ "coupang_keywords": []
+}

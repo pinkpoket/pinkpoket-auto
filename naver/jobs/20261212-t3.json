@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a modern city at winter dusk with an elevated train line curving between buildings, clear sky with a soft pink glow, plain rooftops without signs, wide view from high above",
+   "stock": "tokyo city train dusk"
+  },
+  {
+   "prompt": "close-up of a folded wool scarf, leather gloves and a small plain travel card holder on a wooden hotel desk by the window, winter morning light",
+   "stock": "scarf gloves desk"
+  },
+  {
+   "prompt": "the interior of an empty clean commuter train car in soft morning light, rows of seats and hanging straps, plain walls without advertisements, view along the aisle",
+   "stock": "empty train interior"
+  }
+ ],
+ "coupang_keywords": []
+}
