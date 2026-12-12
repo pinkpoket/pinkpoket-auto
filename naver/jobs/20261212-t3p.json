@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "close-up of a cup of hot green tea in a simple ceramic cup on a wooden table by a window, blurred city rooftops outside on a clear winter morning, soft light",
+   "stock": "green tea window"
+  },
+  {
+   "prompt": "a neatly folded light grey down jacket and a small dark backpack on a made white hotel bed, soft winter morning light, close-up",
+   "stock": "jacket backpack bed"
+  },
+  {
+   "prompt": "a sleek plain silver commuter train crossing a long steel bridge over a calm river at winter sunset, side view from the riverbank, warm light",
+   "stock": "train bridge sunset"
+  }
+ ],
+ "coupang_keywords": []
+}
