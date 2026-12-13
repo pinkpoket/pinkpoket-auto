@@ -1073,5 +1073,18 @@
   "url": "https://youtube.com/shorts/TQ0cul-Gafo",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261213-0921.json",
+  "at": "2026-12-13 00:24",
+  "title": "모르면 불 날 뻔하는 멀티탭 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "q66G83h-R7U",
+  "url": "https://youtube.com/shorts/q66G83h-R7U",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
