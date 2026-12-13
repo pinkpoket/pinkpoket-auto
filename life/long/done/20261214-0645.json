@@ -366,7 +366,7 @@
   "hook": "탓하는 말 대신",
   "headline": "그러게\n내가 뭐랬니\n[금지]",
   "voice": "ko-KR-InJoonNeural",
-  "long_url": "",
+  "long_url": "https://youtu.be/y3qWg46lOao",
   "scenes": [
    {
     "text": "그 말에 딸이 돌아섰습니다.",
@@ -426,5 +426,6 @@
   ],
   "comment": "속상한 마음에 탓하는 말이 먼저 나올 때가 있지요.\n여러분은 힘들어하는 자식에게 어떤 말을 건네고 싶으신가요?\n전체 이야기는 채널의 긴 영상에 있어요. 댓글로 생각도 남겨 주세요.",
   "coupang_keywords": []
- }
+ },
+ "pair_used": true
 }
