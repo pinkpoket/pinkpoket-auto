@@ -1,0 +1,49 @@
+{
+ "title": "주방 타일 줄눈 기름때, 닦는 순서 따로 있어요",
+ "hook": "기름때 닦는 순서",
+ "scenes": [
+  {
+   "text": "가스레인지 옆 타일 끈적할 때, 어디부터 닦아야 할까요?",
+   "bg": "close up of kitchen tile wall with greasy film, centered"
+  },
+  {
+   "text": "첫째, 가스레인지 불을 끄고 상판을 완전히 식혀요.",
+   "bg": "close up of induction cooktop turned off, centered"
+  },
+  {
+   "text": "둘째, 따뜻한 물에 중성세제를 풀어 위에서 아래로 적셔요.",
+   "bg": "close up of sponge with neutral detergent on white tile, centered"
+  },
+  {
+   "text": "셋째, 세제로 기름막을 불린 뒤 부드러운 면으로 닦아내요.",
+   "bg": "close up of soft cloth wiping tile surface, centered"
+  },
+  {
+   "text": "넷째, 칫솔에 세제를 묻혀 줄눈 결을 따라 짧게 문질러요.",
+   "bg": "close up of toothbrush cleaning tile grout, centered"
+  },
+  {
+   "text": "세제 물이 남지 않도록 깨끗한 물로 꼼꼼히 헹궈주세요.",
+   "bg": "close up of clean water wiping tile wall, centered"
+  }
+ ],
+ "illust": "minimal cozy kitchen wall with clean white tiles, soft warm indoor lighting, centered",
+ "closing": "타일 면은 위에서 아래로 불려 닦고 줄눈은 결을 따라 칫솔로 닦아내면 힘을 줄여 깨끗해집니다.",
+ "description": "주방 벽 타일 줄눈 기름때 닦는 순서, 누레진 실리콘 원인까지 블로그에서 확인해 보세요! #주방청소 #줄눈기름때 #타일청소 #살림꿀팁 #핑포의작은집연구소",
+ "tags": [
+  "주방청소",
+  "줄눈기름때",
+  "타일청소",
+  "실리콘변색",
+  "살림꿀팁",
+  "주방살림",
+  "청소순서",
+  "핑포의작은집연구소",
+  "shorts"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/kitchen-wall-tile-grout-grease-silicone.html",
+ "comment": "끈적한 주방 벽 타일, 닦아도 목이 뻐근하셨죠? 🧽\n오늘 위에서 아래로 가볍게 불려 닦아보시면 훨씬 수월해질 거예요 💛",
+ "coupang_keywords": [],
+ "writer": "gemini",
+ "voice": "ko-KR-SunHiNeural"
+}
