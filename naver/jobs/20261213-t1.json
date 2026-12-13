@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a snowy airport apron at dawn seen from a large terminal window, a plain white jet with no markings being de-iced, soft pink sky, snowy hills in the distance, wide view",
+   "stock": "snowy airport winter"
+  },
+  {
+   "prompt": "close-up of a warm knit beanie and leather gloves beside a small zip travel pouch on a wooden windowsill, snow falling softly outside, soft morning light, shallow depth of field",
+   "stock": "winter gloves window"
+  },
+  {
+   "prompt": "interior of a quiet modern train carriage with empty seats, large windows showing snowy fields and bare trees passing by, winter afternoon light, eye-level view",
+   "stock": "train window snow"
+  }
+ ],
+ "coupang_keywords": []
+}

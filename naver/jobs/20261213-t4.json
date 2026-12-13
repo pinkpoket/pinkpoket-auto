@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a bright airport departure hall with tall windows and morning sunlight, empty rows of seats, a single grey carry-on suitcase standing upright, wide view",
+   "stock": "airport departure hall"
+  },
+  {
+   "prompt": "close-up of a small first aid pouch, a digital thermometer and a water bottle neatly arranged on a white hotel bed, soft daylight, shallow depth of field",
+   "stock": "first aid kit travel"
+  },
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a bright hotel window overlooking a calm city at sunrise, eye-level view",
+   "stock": "suitcase hotel window"
+  }
+ ],
+ "coupang_keywords": []
+}
