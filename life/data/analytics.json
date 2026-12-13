@@ -1,104 +1,401 @@
 {
- "at": "2026-12-08T03:03:09.866927Z",
+ "at": "2026-12-13T11:42:46.938986Z",
  "channel": "인생ON : 마음의 불을 켜다",
- "subscribers": "3110",
+ "subscribers": "3190",
  "analytics": true,
  "videos": [
+  {
+   "id": "4pzmJB3tDQg",
+   "title": "일흔이 넘으면 자식 직장 이야기에 이 3가지 말은 참으세요 #shorts",
+   "published": "2026-12-13T09:25:03Z",
+   "duration": "PT50S",
+   "views": 789,
+   "likes": 12,
+   "comments": 1
+  },
+  {
+   "id": "BQfotqu9BXg",
+   "title": "이런 사람에게는 절대 돈을 빌려주지 마세요 10가지 #shorts",
+   "published": "2026-12-13T03:23:38Z",
+   "duration": "PT7S",
+   "views": 1211,
+   "likes": 3,
+   "comments": 1
+  },
+  {
+   "id": "E3g5ABDqaoA",
+   "title": "나이 들수록 마음이 맑아지는 사람들의 6가지 지혜",
+   "published": "2026-12-13T01:04:12Z",
+   "duration": "PT26M22S",
+   "views": 9,
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "F-8BbfuGhkQ",
+   "title": "이 중 2개 이상이면 그 사람에게 더는 베풀지 않아도 됩니다 #shorts",
+   "published": "2026-12-12T22:24:52Z",
+   "duration": "PT51S",
+   "views": 1166,
+   "likes": 14,
+   "comments": 1
+  },
+  {
+   "id": "i_JHgczTZws",
+   "title": "자식 연락이 뜸할 때 절대 하면 안 되는 6가지",
+   "published": "2026-12-12T22:07:23Z",
+   "duration": "PT26M18S",
+   "views": 45,
+   "likes": 2,
+   "comments": 1
+  },
+  {
+   "id": "hB_QHv6sdag",
+   "title": "자식이 집을 구할 때 부모가 먼저 꺼내면 안 되는 말 3가지 #shorts",
+   "published": "2026-12-12T09:24:35Z",
+   "duration": "PT50S",
+   "views": 21,
+   "likes": 2,
+   "comments": 1
+  },
+  {
+   "id": "11zgf2v26QY",
+   "title": "자식이 부모 집에 오기 싫어지는 행동 10가지 #shorts",
+   "published": "2026-12-12T03:23:17Z",
+   "duration": "PT7S",
+   "views": 7067,
+   "likes": 8,
+   "comments": 1
+  },
+  {
+   "id": "qU5MqSZQwa0",
+   "title": "70 넘어서도 몸이 가벼운 사람들의 6가지 습관",
+   "published": "2026-12-12T01:06:59Z",
+   "duration": "PT25M56S",
+   "views": 24,
+   "likes": 1,
+   "comments": 1
+  },
+  {
+   "id": "2mforztTQtE",
+   "title": "다 큰 자식이 내 말대로 하지 않아도 서운해하지 마세요 #shorts",
+   "published": "2026-12-11T22:24:43Z",
+   "duration": "PT46S",
+   "views": 1087,
+   "likes": 12,
+   "comments": 1
+  },
+  {
+   "id": "pgqDN0tQijE",
+   "title": "자식과 함께 살 때 절대 하면 안 되는 6가지",
+   "published": "2026-12-11T22:05:00Z",
+   "duration": "PT27M7S",
+   "views": 38,
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "bctGdyf24nY",
+   "title": "형만큼만 하라는 한마디가 형제 사이를 멀어지게 하는 이유 #shorts",
+   "published": "2026-12-11T09:25:36Z",
+   "duration": "PT48S",
+   "views": 1532,
+   "likes": 28,
+   "comments": 1
+  },
+  {
+   "id": "4IVyEq3b-xA",
+   "title": "손주 돌볼 때 자식과 싸우지 않는 법 10가지 #shorts",
+   "published": "2026-12-11T03:24:08Z",
+   "duration": "PT7S",
+   "views": 1225,
+   "likes": 1,
+   "comments": 1,
+   "avg_view_sec": 22,
+   "avg_view_pct": 328.22,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 628
+  },
+  {
+   "id": "cAfDkRzm4ts",
+   "title": "노후에 새로 사귄 사람에게 절대 하면 안 될 6가지",
+   "published": "2026-12-11T01:05:00Z",
+   "duration": "PT25M53S",
+   "views": 174,
+   "likes": 3,
+   "comments": 1,
+   "avg_view_sec": 340,
+   "avg_view_pct": 21.92,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 27
+  },
+  {
+   "id": "N5cEk5joyrE",
+   "title": "보증 서 달라는 부탁은 이 3가지 말로 정중히 거절하세요 #shorts",
+   "published": "2026-12-10T22:24:30Z",
+   "duration": "PT47S",
+   "views": 1665,
+   "likes": 36,
+   "comments": 1,
+   "avg_view_sec": 44,
+   "avg_view_pct": 94.92,
+   "shares": 7,
+   "subs_gained": 6,
+   "views_period": 1006
+  },
+  {
+   "id": "WF1Kwp0ZIS4",
+   "title": "몸이 아플 때 자식에게 절대 하면 안 되는 6가지",
+   "published": "2026-12-10T22:05:13Z",
+   "duration": "PT26M6S",
+   "views": 56,
+   "likes": 0,
+   "comments": 1,
+   "avg_view_sec": 234,
+   "avg_view_pct": 14.96,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 10
+  },
+  {
+   "id": "cyO_cDUs-WE",
+   "title": "자식 앞에서 신세 한탄을 줄일수록 자식 발걸음이 잦아집니다 #shorts",
+   "published": "2026-12-10T09:24:49Z",
+   "duration": "PT48S",
+   "views": 52,
+   "likes": 1,
+   "comments": 1,
+   "avg_view_sec": 15,
+   "avg_view_pct": 33,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 43
+  },
+  {
+   "id": "ZKdt3jvEWhI",
+   "title": "곁에 두면 복이 되는 사람 10가지 #shorts",
+   "published": "2026-12-10T03:23:28Z",
+   "duration": "PT7S",
+   "views": 8382,
+   "likes": 20,
+   "comments": 1,
+   "avg_view_sec": 19,
+   "avg_view_pct": 273.6,
+   "shares": 9,
+   "subs_gained": 4,
+   "views_period": 6272
+  },
+  {
+   "id": "XHahn9omjy8",
+   "title": "60 넘어 배우자에게 절대 하면 안 되는 말 6가지",
+   "published": "2026-12-10T01:06:42Z",
+   "duration": "PT26M8S",
+   "views": 86,
+   "likes": 1,
+   "comments": 1,
+   "avg_view_sec": 396,
+   "avg_view_pct": 25.259999999999998,
+   "shares": 0,
+   "subs_gained": 1,
+   "views_period": 58
+  },
+  {
+   "id": "JzKKjEX7Msw",
+   "title": "했던 이야기를 또 할수록 자식이 전화를 빨리 끊는 이유 #shorts",
+   "published": "2026-12-09T22:25:00Z",
+   "duration": "PT47S",
+   "views": 1013,
+   "likes": 6,
+   "comments": 1,
+   "avg_view_sec": 46,
+   "avg_view_pct": 99.66,
+   "shares": 1,
+   "subs_gained": 2,
+   "views_period": 1012
+  },
+  {
+   "id": "upk3V5H8oMU",
+   "title": "자식에게 짐 되지 않는 부모들의 6가지 준비",
+   "published": "2026-12-09T22:10:47Z",
+   "duration": "PT25M35S",
+   "views": 126,
+   "likes": 1,
+   "comments": 1,
+   "avg_view_sec": 378,
+   "avg_view_pct": 24.69,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 76
+  },
+  {
+   "id": "LcLdTromRKM",
+   "title": "다 큰 자식 살림에 대해 부모가 묻지 말아야 할 3가지 #shorts",
+   "published": "2026-12-09T06:21:05Z",
+   "duration": "PT48S",
+   "views": 1768,
+   "likes": 19,
+   "comments": 1,
+   "avg_view_sec": 47,
+   "avg_view_pct": 98.17,
+   "shares": 1,
+   "subs_gained": 3,
+   "views_period": 1733
+  },
+  {
+   "id": "Zx3IKbTIgK8",
+   "title": "혼자 사는 노후에 절대 하면 안 되는 6가지",
+   "published": "2026-12-09T00:41:52Z",
+   "duration": "PT26M26S",
+   "views": 930,
+   "likes": 13,
+   "comments": 1,
+   "avg_view_sec": 381,
+   "avg_view_pct": 24.03,
+   "shares": 0,
+   "subs_gained": 10,
+   "views_period": 710
+  },
+  {
+   "id": "8aKbC6aSFpM",
+   "title": "자식이 속으로 힘들어하는 부모들의 6가지 공통점",
+   "published": "2026-12-08T22:06:17Z",
+   "duration": "PT25M35S",
+   "views": 139,
+   "likes": 4,
+   "comments": 1,
+   "avg_view_sec": 271,
+   "avg_view_pct": 17.7,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 45
+  },
   {
    "id": "K7BTlMBiHh0",
    "title": "마음이 무너진 노년에 다시 일어선 사람들의 6가지",
    "published": "2026-12-08T00:39:09Z",
    "duration": "PT26M32S",
-   "views": 2,
-   "likes": 0,
-   "comments": 1
+   "views": 411,
+   "likes": 1,
+   "comments": 1,
+   "avg_view_sec": 251,
+   "avg_view_pct": 15.770000000000001,
+   "shares": 0,
+   "subs_gained": 2,
+   "views_period": 404
   },
   {
    "id": "VkM_Xv9ffrU",
    "title": "작은 약속을 자주 어기는 사람에게는 큰일을 맡기지 마세요 #shorts",
    "published": "2026-12-07T09:25:16Z",
    "duration": "PT45S",
-   "views": 499,
-   "likes": 19,
-   "comments": 1
+   "views": 704,
+   "likes": 28,
+   "comments": 1,
+   "avg_view_sec": 48,
+   "avg_view_pct": 107.33,
+   "shares": 4,
+   "subs_gained": 4,
+   "views_period": 700
   },
   {
    "id": "kkOWHeQc3OM",
    "title": "자식 결혼 앞두고 부모가 절대 하면 안 되는 6가지",
    "published": "2026-12-07T00:37:50Z",
    "duration": "PT26M21S",
-   "views": 185,
-   "likes": 3,
-   "comments": 1
+   "views": 960,
+   "likes": 6,
+   "comments": 1,
+   "avg_view_sec": 323,
+   "avg_view_pct": 20.49,
+   "shares": 0,
+   "subs_gained": 3,
+   "views_period": 947
   },
   {
    "id": "JitxJelTzPc",
    "title": "다 너 잘되라고 한 말이 자식 귀에는 잔소리로만 남는 이유 #shorts",
    "published": "2026-12-06T22:24:59Z",
    "duration": "PT47S",
-   "views": 1017,
-   "likes": 11,
-   "comments": 1
+   "views": 1041,
+   "likes": 12,
+   "comments": 1,
+   "avg_view_sec": 53,
+   "avg_view_pct": 114.44000000000001,
+   "shares": 2,
+   "subs_gained": 2,
+   "views_period": 1043
   },
   {
    "id": "QBMdHSV4RpY",
    "title": "70 넘어도 자식에게 절대 넘기면 안 되는 6가지 (이번 주 이야기 7편 몰아 듣기)",
    "published": "2026-12-06T15:27:41Z",
    "duration": "PT3H11M11S",
-   "views": 37,
+   "views": 52,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 1090,
+   "avg_view_pct": 9.5,
+   "shares": 0,
+   "subs_gained": 2,
+   "views_period": 50
   },
   {
    "id": "on_thc42Vow",
    "title": "이 중 하나라도 떠오른다면 자식에게 미안했다고 말할 때입니다 #shorts",
    "published": "2026-12-06T09:24:30Z",
    "duration": "PT48S",
-   "views": 1036,
+   "views": 1043,
    "likes": 4,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 19,
+   "avg_view_pct": 40.25,
+   "shares": 1,
+   "subs_gained": 3,
+   "views_period": 1042
   },
   {
    "id": "h0Pc7lMSxn4",
    "title": "자식에게 짐 되는 부모들의 6가지 공통점",
    "published": "2026-12-06T00:35:59Z",
    "duration": "PT26M38S",
-   "views": 6163,
-   "likes": 41,
+   "views": 15238,
+   "likes": 91,
    "comments": 1,
-   "avg_view_sec": 442,
-   "avg_view_pct": 27.690000000000005,
-   "shares": 1,
-   "subs_gained": 0,
-   "views_period": 65
+   "avg_view_sec": 368,
+   "avg_view_pct": 23.09,
+   "shares": 32,
+   "subs_gained": 40,
+   "views_period": 13070
   },
   {
    "id": "T8r-m6Idu0g",
    "title": "자식 부탁을 다 들어주는 부모가 오히려 더 서운해지는 이유 #shorts",
    "published": "2026-12-05T22:24:43Z",
    "duration": "PT48S",
-   "views": 1145,
+   "views": 1171,
    "likes": 41,
    "comments": 1,
-   "avg_view_sec": 35,
-   "avg_view_pct": 74.97,
+   "avg_view_sec": 40,
+   "avg_view_pct": 84.34,
    "shares": 2,
    "subs_gained": 8,
-   "views_period": 1055
+   "views_period": 1171
   },
   {
    "id": "oKHymbtGX34",
    "title": "자식 앞에서 배우자 흉을 보면 자식 마음은 두 번 아픕니다 #shorts",
    "published": "2026-12-05T09:24:33Z",
    "duration": "PT47S",
-   "views": 1193,
+   "views": 1209,
    "likes": 14,
    "comments": 1,
-   "avg_view_sec": 41,
-   "avg_view_pct": 88.03,
+   "avg_view_sec": 40,
+   "avg_view_pct": 86.54,
    "shares": 0,
    "subs_gained": 2,
-   "views_period": 1161
+   "views_period": 1209
   },
   {
    "id": "2UL2oX8AGD4",
@@ -108,81 +405,81 @@
    "views": 463,
    "likes": 1,
    "comments": 1,
-   "avg_view_sec": 16,
-   "avg_view_pct": 240.07,
+   "avg_view_sec": 17,
+   "avg_view_pct": 242.97999999999996,
    "shares": 1,
    "subs_gained": 0,
-   "views_period": 387
+   "views_period": 463
   },
   {
    "id": "gWOuusznDDw",
    "title": "자식 부부 사이에 끼어들면 생기는 6가지 손해",
    "published": "2026-12-05T00:34:47Z",
    "duration": "PT26M38S",
-   "views": 84,
-   "likes": 0,
+   "views": 109,
+   "likes": 1,
    "comments": 1,
-   "avg_view_sec": 299,
-   "avg_view_pct": 18.74,
+   "avg_view_sec": 244,
+   "avg_view_pct": 15.289999999999997,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 35
+   "views_period": 110
   },
   {
    "id": "x4fFKfwgQL0",
    "title": "사위에게 이 3가지를 묻지 않는 장인 장모가 오래 대접받습니다 #shorts",
    "published": "2026-12-04T22:24:32Z",
    "duration": "PT44S",
-   "views": 594,
+   "views": 604,
    "likes": 16,
    "comments": 1,
-   "avg_view_sec": 36,
-   "avg_view_pct": 83.81,
+   "avg_view_sec": 40,
+   "avg_view_pct": 91.37,
    "shares": 0,
    "subs_gained": 3,
-   "views_period": 545
+   "views_period": 602
   },
   {
    "id": "mIP8OjQnRyI",
    "title": "이 중 2개 이상이면 자식 부부가 부모 집에 오는 날을 미룹니다 #shorts",
    "published": "2026-12-04T09:23:56Z",
    "duration": "PT44S",
-   "views": 1075,
+   "views": 1080,
    "likes": 11,
    "comments": 1,
    "avg_view_sec": 46,
-   "avg_view_pct": 105.67999999999999,
+   "avg_view_pct": 105.86,
    "shares": 1,
    "subs_gained": 1,
-   "views_period": 1052
+   "views_period": 1080
   },
   {
    "id": "-5Hm_KxZ3Tw",
    "title": "며느리 사위가 고마워하는 시부모 행동 10가지 #shorts",
    "published": "2026-12-04T03:22:47Z",
    "duration": "PT7S",
-   "views": 2012,
+   "views": 2025,
    "likes": 1,
    "comments": 1,
    "avg_view_sec": 19,
-   "avg_view_pct": 285.25,
-   "shares": 0,
+   "avg_view_pct": 284.62,
+   "shares": 3,
    "subs_gained": 0,
-   "views_period": 1793
+   "views_period": 2025
   },
   {
    "id": "CIAQr3OLjEQ",
    "title": "노후에 이웃과 절대 나누면 안 되는 이야기 6가지",
    "published": "2026-12-04T00:34:56Z",
    "duration": "PT27M30S",
-   "views": 284,
+   "views": 286,
    "likes": 1,
    "comments": 1,
-   "avg_view_sec": 377,
-   "avg_view_pct": 22.88,
+   "avg_view_sec": 351,
+   "avg_view_pct": 21.32,
    "shares": 0,
    "subs_gained": 1,
-   "views_period": 254
+   "views_period": 285
   },
   {
    "id": "CHrNDalaknM",
@@ -193,10 +490,10 @@
    "likes": 8,
    "comments": 1,
    "avg_view_sec": 24,
-   "avg_view_pct": 68.06,
+   "avg_view_pct": 54.61,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1035
+   "views_period": 1037
   },
   {
    "id": "C4H4XhiXWiU",
@@ -206,8 +503,8 @@
    "views": 21,
    "likes": 1,
    "comments": 1,
-   "avg_view_sec": 28,
-   "avg_view_pct": 68.98,
+   "avg_view_sec": 29,
+   "avg_view_pct": 71.64,
    "shares": 0,
    "subs_gained": 0,
    "views_period": 21
@@ -217,28 +514,28 @@
    "title": "나이 들수록 멀리해야 할 사람 10가지 #shorts",
    "published": "2026-12-03T03:22:49Z",
    "duration": "PT7S",
-   "views": 340,
+   "views": 343,
    "likes": 3,
    "comments": 1,
-   "avg_view_sec": 18,
-   "avg_view_pct": 257.83,
+   "avg_view_sec": 17,
+   "avg_view_pct": 251.86,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 346
+   "views_period": 343
   },
   {
    "id": "2O3AjERWEKM",
    "title": "70 넘어도 자식에게 절대 넘기면 안 되는 6가지",
    "published": "2026-12-03T00:36:17Z",
    "duration": "PT26M46S",
-   "views": 303,
+   "views": 306,
    "likes": 2,
    "comments": 1,
-   "avg_view_sec": 380,
-   "avg_view_pct": 23.67,
+   "avg_view_sec": 364,
+   "avg_view_pct": 22.68,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 291
+   "views_period": 306
   },
   {
    "id": "C1wQgv6x4cg",
@@ -249,10 +546,10 @@
    "likes": 18,
    "comments": 1,
    "avg_view_sec": 39,
-   "avg_view_pct": 91.92,
+   "avg_view_pct": 91.82,
    "shares": 0,
    "subs_gained": 3,
-   "views_period": 1154
+   "views_period": 1155
   },
   {
    "id": "ArcWefmWGig",
@@ -263,66 +560,66 @@
    "likes": 6,
    "comments": 1,
    "avg_view_sec": 40,
-   "avg_view_pct": 94.89,
+   "avg_view_pct": 94.55,
    "shares": 0,
    "subs_gained": 1,
-   "views_period": 444
+   "views_period": 447
   },
   {
    "id": "6vk32QAmR-M",
    "title": "노후에 돈이 줄줄 새는 습관 12가지 #shorts",
    "published": "2026-12-02T03:23:09Z",
    "duration": "PT7S",
-   "views": 964,
+   "views": 965,
    "likes": 3,
    "comments": 1,
    "avg_view_sec": 21,
-   "avg_view_pct": 306.95,
+   "avg_view_pct": 307.01,
    "shares": 0,
    "subs_gained": 1,
-   "views_period": 964
+   "views_period": 965
   },
   {
    "id": "rtSBNiXrMBI",
    "title": "노후에 돈 빌려주고 사람까지 잃는 6가지 실수",
    "published": "2026-12-02T00:38:14Z",
    "duration": "PT29M3S",
-   "views": 117,
+   "views": 118,
    "likes": 2,
    "comments": 1,
-   "avg_view_sec": 406,
-   "avg_view_pct": 23.34,
+   "avg_view_sec": 407,
+   "avg_view_pct": 23.39,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 115
+   "views_period": 118
   },
   {
    "id": "8W3x3Z8OKtA",
    "title": "자식이 오랜만에 집에 오면 이 3가지 잔소리부터 멈추세요 #shorts",
    "published": "2026-12-01T22:36:57Z",
    "duration": "PT45S",
-   "views": 1297,
+   "views": 1299,
    "likes": 21,
    "comments": 3,
-   "avg_view_sec": 49,
-   "avg_view_pct": 108.95000000000002,
+   "avg_view_sec": 48,
+   "avg_view_pct": 108.80000000000001,
    "shares": 3,
    "subs_gained": 1,
-   "views_period": 1297
+   "views_period": 1299
   },
   {
    "id": "sgT-yyvd_Co",
    "title": "평소 자주 연락하던 사람이 내가 아플 때 조용해지는 이유 #shorts",
    "published": "2026-12-01T09:24:14Z",
    "duration": "PT42S",
-   "views": 480,
+   "views": 482,
    "likes": 7,
    "comments": 1,
    "avg_view_sec": 31,
    "avg_view_pct": 75.6,
    "shares": 1,
    "subs_gained": 1,
-   "views_period": 479
+   "views_period": 482
   },
   {
    "id": "8XJ4CV-EdY0",
@@ -332,25 +629,25 @@
    "views": 766,
    "likes": 5,
    "comments": 1,
-   "avg_view_sec": 26,
-   "avg_view_pct": 383.23,
+   "avg_view_sec": 25,
+   "avg_view_pct": 370.49,
    "shares": 1,
    "subs_gained": 0,
-   "views_period": 610
+   "views_period": 766
   },
   {
    "id": "isnNQ3LtmHo",
    "title": "60 넘어 형제와 등지게 되는 말 6가지",
    "published": "2026-12-01T00:50:04Z",
    "duration": "PT26M27S",
-   "views": 93,
+   "views": 94,
    "likes": 2,
    "comments": 1,
-   "avg_view_sec": 370,
-   "avg_view_pct": 23.35,
+   "avg_view_sec": 379,
+   "avg_view_pct": 23.94,
    "shares": 0,
    "subs_gained": 3,
-   "views_period": 87
+   "views_period": 94
   },
   {
    "id": "R5RP4JDVhV4",
@@ -360,11 +657,11 @@
    "views": 258,
    "likes": 8,
    "comments": 1,
-   "avg_view_sec": 27,
-   "avg_view_pct": 63.61,
-   "shares": 0,
+   "avg_view_sec": 26,
+   "avg_view_pct": 61.199999999999996,
+   "shares": 1,
    "subs_gained": 0,
-   "views_period": 115
+   "views_period": 258
   },
   {
    "id": "PcF88KhoRbY",
@@ -374,25 +671,25 @@
    "views": 14,
    "likes": 1,
    "comments": 1,
-   "avg_view_sec": 31,
-   "avg_view_pct": 72.03,
+   "avg_view_sec": 36,
+   "avg_view_pct": 83.78,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 6
+   "views_period": 14
   },
   {
    "id": "q6-4AHGliwY",
    "title": "자식 집에 갈 때 절대 하면 안 되는 행동 6가지",
    "published": "2026-11-30T00:50:35Z",
    "duration": "PT27M55S",
-   "views": 63,
+   "views": 64,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 68,
-   "avg_view_pct": 4.1,
+   "avg_view_sec": 337,
+   "avg_view_pct": 20.18,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 10
+   "views_period": 64
   },
   {
    "id": "Eer_UIU9kmU",
@@ -402,39 +699,39 @@
    "views": 1055,
    "likes": 8,
    "comments": 1,
-   "avg_view_sec": 22,
-   "avg_view_pct": 53.32,
+   "avg_view_sec": 35,
+   "avg_view_pct": 84.24,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 6
+   "subs_gained": 1,
+   "views_period": 1055
   },
   {
    "id": "XoYOJwpgYgE",
    "title": "자식에게 노후 자금을 미리 다 내주면 결국 서로 힘들어지는 이유 #shorts",
    "published": "2026-11-29T09:25:06Z",
    "duration": "PT42S",
-   "views": 1127,
+   "views": 1129,
    "likes": 11,
    "comments": 1,
-   "avg_view_sec": 18,
-   "avg_view_pct": 43.38,
+   "avg_view_sec": 49,
+   "avg_view_pct": 117.65,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 10
+   "subs_gained": 5,
+   "views_period": 1128
   },
   {
    "id": "Tai-u6WK2hA",
    "title": "배우자 떠난 뒤 이것만은 하지 마세요 6가지 (이번 주 이야기 7편 몰아 듣기)",
    "published": "2026-11-29T07:04:54Z",
    "duration": "PT3H3M53S",
-   "views": 86,
+   "views": 88,
    "likes": 1,
    "comments": 1,
-   "avg_view_sec": 95,
-   "avg_view_pct": 0.8699999999999999,
+   "avg_view_sec": 870,
+   "avg_view_pct": 7.89,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 26
+   "subs_gained": 1,
+   "views_period": 88
   },
   {
    "id": "Lu3E-Bg1Z5Y",
@@ -444,25 +741,25 @@
    "views": 7,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 79,
-   "avg_view_pct": 5.08,
+   "avg_view_sec": 253,
+   "avg_view_pct": 16.31,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 7
   },
   {
    "id": "KSgniZvDk9c",
    "title": "내 앞에서 남의 비밀을 말하는 사람은 내 비밀도 남에게 말합니다 #shorts",
    "published": "2026-11-28T22:24:31Z",
    "duration": "PT42S",
-   "views": 1189,
+   "views": 1190,
    "likes": 23,
    "comments": 1,
-   "avg_view_sec": 46,
-   "avg_view_pct": 110.57999999999998,
+   "avg_view_sec": 34,
+   "avg_view_pct": 83.17,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 22
+   "subs_gained": 2,
+   "views_period": 1190
   },
   {
    "id": "zXOuYgo7K64",
@@ -472,25 +769,25 @@
    "views": 1349,
    "likes": 22,
    "comments": 1,
-   "avg_view_sec": 87,
-   "avg_view_pct": 190.81,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 19
+   "avg_view_sec": 46,
+   "avg_view_pct": 102.17,
+   "shares": 3,
+   "subs_gained": 8,
+   "views_period": 1349
   },
   {
    "id": "ivqHHq89g1g",
    "title": "자식이 부모를 멀리하게 되는 말버릇 6가지",
    "published": "2026-11-28T00:47:57Z",
    "duration": "PT26M39S",
-   "views": 645,
+   "views": 648,
    "likes": 6,
    "comments": 1,
-   "avg_view_sec": 730,
-   "avg_view_pct": 45.66,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 8
+   "avg_view_sec": 312,
+   "avg_view_pct": 19.57,
+   "shares": 1,
+   "subs_gained": 1,
+   "views_period": 648
   },
   {
    "id": "scIRCC_4LVw",
@@ -500,11 +797,11 @@
    "views": 38,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 19,
-   "avg_view_pct": 43.75,
+   "avg_view_sec": 39,
+   "avg_view_pct": 88.92,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 38
   },
   {
    "id": "RrZnCTFok3k",
@@ -514,11 +811,11 @@
    "views": 383,
    "likes": 6,
    "comments": 1,
-   "avg_view_sec": 27,
-   "avg_view_pct": 64.88,
+   "avg_view_sec": 29,
+   "avg_view_pct": 70.51,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 4
+   "views_period": 383
   },
   {
    "id": "LY85hE8SkNw",
@@ -528,11 +825,11 @@
    "views": 410,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 10,
-   "avg_view_pct": 0.65,
+   "avg_view_sec": 256,
+   "avg_view_pct": 16.49,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "subs_gained": 2,
+   "views_period": 410
   },
   {
    "id": "0y8Au5VzEw0",
@@ -542,25 +839,25 @@
    "views": 1261,
    "likes": 19,
    "comments": 1,
-   "avg_view_sec": 29,
-   "avg_view_pct": 65.17,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 8
+   "avg_view_sec": 43,
+   "avg_view_pct": 95.61,
+   "shares": 2,
+   "subs_gained": 3,
+   "views_period": 1261
   },
   {
    "id": "6QdfM45_srY",
    "title": "며느리·사위에게 절대 해서는 안 될 말 6가지",
    "published": "2026-11-26T09:08:54Z",
    "duration": "PT26M23S",
-   "views": 109,
+   "views": 113,
    "likes": 1,
    "comments": 1,
-   "avg_view_sec": 962,
-   "avg_view_pct": 60.8,
+   "avg_view_sec": 298,
+   "avg_view_pct": 18.87,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 112
   },
   {
    "id": "GcS3mQYJUxQ",
@@ -570,11 +867,11 @@
    "views": 817,
    "likes": 9,
    "comments": 1,
-   "avg_view_sec": 25,
-   "avg_view_pct": 67.57,
+   "avg_view_sec": 38,
+   "avg_view_pct": 104.67,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 817
   },
   {
    "id": "sSVXOp3Wcb4",
@@ -584,11 +881,11 @@
    "views": 899,
    "likes": 10,
    "comments": 1,
-   "avg_view_sec": 24,
-   "avg_view_pct": 54.84,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 7
+   "avg_view_sec": 37,
+   "avg_view_pct": 83.85,
+   "shares": 1,
+   "subs_gained": 1,
+   "views_period": 899
   },
   {
    "id": "kauzPFxOEEQ",
@@ -597,7 +894,12 @@
    "duration": "PT26M24S",
    "views": 65,
    "likes": 2,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 497,
+   "avg_view_pct": 31.41,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 65
   },
   {
    "id": "i3J0JBX4q7U",
@@ -607,11 +909,11 @@
    "views": 1215,
    "likes": 23,
    "comments": 1,
-   "avg_view_sec": 7,
-   "avg_view_pct": 16.14,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "avg_view_sec": 46,
+   "avg_view_pct": 106.59,
+   "shares": 8,
+   "subs_gained": 6,
+   "views_period": 1215
   },
   {
    "id": "aoSV3RAZwow",
@@ -622,10 +924,10 @@
    "likes": 19,
    "comments": 1,
    "avg_view_sec": 46,
-   "avg_view_pct": 106.98,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 3
+   "avg_view_pct": 108.01,
+   "shares": 2,
+   "subs_gained": 3,
+   "views_period": 999
   },
   {
    "id": "FK8ifeV-5c8",
@@ -634,7 +936,12 @@
    "duration": "PT26M25S",
    "views": 31,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 889,
+   "avg_view_pct": 56.11999999999999,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 31
   },
   {
    "id": "DM_I_HVzfIw",
@@ -644,11 +951,11 @@
    "views": 1021,
    "likes": 4,
    "comments": 1,
-   "avg_view_sec": 14,
-   "avg_view_pct": 32.11,
+   "avg_view_sec": 28,
+   "avg_view_pct": 63.97999999999999,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 3
+   "subs_gained": 1,
+   "views_period": 1021
   },
   {
    "id": "atTgCa3EmbI",
@@ -658,11 +965,11 @@
    "views": 17,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 40,
-   "avg_view_pct": 104.86999999999999,
+   "avg_view_sec": 33,
+   "avg_view_pct": 86.6,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 17
   },
   {
    "id": "biCnw3S74mc",
@@ -671,7 +978,12 @@
    "duration": "PT25M53S",
    "views": 117,
    "likes": 2,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 407,
+   "avg_view_pct": 26.21,
+   "shares": 1,
+   "subs_gained": 1,
+   "views_period": 117
   },
   {
    "id": "QjUW4Eo0PO4",
@@ -681,11 +993,11 @@
    "views": 1038,
    "likes": 4,
    "comments": 1,
-   "avg_view_sec": 16,
-   "avg_view_pct": 37.56,
+   "avg_view_sec": 45,
+   "avg_view_pct": 101.1,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 3
+   "subs_gained": 3,
+   "views_period": 1038
   },
   {
    "id": "2KEG6TGTVKM",
@@ -695,11 +1007,11 @@
    "views": 32,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 28,
-   "avg_view_pct": 66.67,
+   "avg_view_sec": 26,
+   "avg_view_pct": 62.580000000000005,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 32
   },
   {
    "id": "ZjZKQLPLqXE",
@@ -708,35 +1020,40 @@
    "duration": "PT3H1M52S",
    "views": 28,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 843,
+   "avg_view_pct": 7.73,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 28
   },
   {
    "id": "MLScnzmKKtY",
    "title": "60 넘어 이런 친구는 당장 멀리하세요 6가지",
    "published": "2026-11-22T02:00:45Z",
    "duration": "PT25M51S",
-   "views": 88,
+   "views": 89,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 361,
-   "avg_view_pct": 23.31,
+   "avg_view_sec": 281,
+   "avg_view_pct": 18.14,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 89
   },
   {
    "id": "gyvFRiTHz9A",
    "title": "손주에게 용돈 줄 때 자식과 부딪치지 않는 3가지 방법 #shorts",
    "published": "2026-11-21T22:56:39Z",
    "duration": "PT43S",
-   "views": 1074,
+   "views": 1099,
    "likes": 7,
    "comments": 1,
-   "avg_view_sec": 23,
-   "avg_view_pct": 55.35,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 10
+   "avg_view_sec": 29,
+   "avg_view_pct": 67.68,
+   "shares": 3,
+   "subs_gained": 2,
+   "views_period": 1091
   },
   {
    "id": "3bxyRyAkutE",
@@ -746,11 +1063,11 @@
    "views": 1071,
    "likes": 14,
    "comments": 1,
-   "avg_view_sec": 13,
-   "avg_view_pct": 22.37,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "avg_view_sec": 63,
+   "avg_view_pct": 107.06,
+   "shares": 3,
+   "subs_gained": 2,
+   "views_period": 1071
   },
   {
    "id": "R20iH4ZPcqc",
@@ -759,7 +1076,12 @@
    "duration": "PT26M18S",
    "views": 45,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 237,
+   "avg_view_pct": 15.079999999999998,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 45
   },
   {
    "id": "Uy6rtGLdU28",
@@ -769,11 +1091,11 @@
    "views": 1035,
    "likes": 5,
    "comments": 1,
-   "avg_view_sec": 59,
-   "avg_view_pct": 92.81,
+   "avg_view_sec": 62,
+   "avg_view_pct": 97.97,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "subs_gained": 2,
+   "views_period": 1035
   },
   {
    "id": "HCU3JPE4XPw",
@@ -783,11 +1105,11 @@
    "views": 26,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 22,
-   "avg_view_pct": 36.39,
+   "avg_view_sec": 51,
+   "avg_view_pct": 84.95,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 26
   },
   {
    "id": "HefSnDYSJVc",
@@ -797,25 +1119,25 @@
    "views": 116,
    "likes": 3,
    "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 379,
+   "avg_view_pct": 23.49,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 4
+   "subs_gained": 1,
+   "views_period": 116
   },
   {
    "id": "ehSyDXtHvtE",
    "title": "한 번 거절했다고 등 돌리는 사람은 이제 놓아주셔도 됩니다 #shorts",
    "published": "2026-11-19T23:03:07Z",
    "duration": "PT1M4S",
-   "views": 1076,
+   "views": 1082,
    "likes": 14,
    "comments": 1,
-   "avg_view_sec": 34,
-   "avg_view_pct": 53.23,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 9
+   "avg_view_sec": 48,
+   "avg_view_pct": 75.94,
+   "shares": 3,
+   "subs_gained": 5,
+   "views_period": 1081
   },
   {
    "id": "wbqB5CAkylc",
@@ -825,11 +1147,11 @@
    "views": 1046,
    "likes": 13,
    "comments": 3,
-   "avg_view_sec": 22,
-   "avg_view_pct": 38.97,
+   "avg_view_sec": 35,
+   "avg_view_pct": 61.970000000000006,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "subs_gained": 1,
+   "views_period": 1046
   },
   {
    "id": "UbhGAWG00dk",
@@ -838,7 +1160,12 @@
    "duration": "PT26M10S",
    "views": 47,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 296,
+   "avg_view_pct": 18.9,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 47
   },
   {
    "id": "1_qIpGSRUww",
@@ -848,11 +1175,11 @@
    "views": 513,
    "likes": 6,
    "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "avg_view_sec": 84,
+   "avg_view_pct": 154.04,
+   "shares": 3,
+   "subs_gained": 1,
+   "views_period": 513
   },
   {
    "id": "IWiG4_23fIc",
@@ -861,21 +1188,26 @@
    "duration": "PT25M21S",
    "views": 63,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 372,
+   "avg_view_pct": 24.47,
+   "shares": 0,
+   "subs_gained": 1,
+   "views_period": 63
   },
   {
    "id": "lAUMn_ysAyI",
    "title": "돈 빌려 간 뒤 이 3가지 말을 하는 사람에게는 절대 다시 빌려주지 마세요 #shorts",
    "published": "2026-11-17T23:09:44Z",
    "duration": "PT1M3S",
-   "views": 1220,
+   "views": 1222,
    "likes": 21,
    "comments": 1,
-   "avg_view_sec": 25,
-   "avg_view_pct": 40,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "avg_view_sec": 46,
+   "avg_view_pct": 74.44,
+   "shares": 6,
+   "subs_gained": 1,
+   "views_period": 1221
   },
   {
    "id": "2QO7c5REG6A",
@@ -885,20 +1217,25 @@
    "views": 207,
    "likes": 4,
    "comments": 1,
-   "avg_view_sec": 12,
-   "avg_view_pct": 22.95,
+   "avg_view_sec": 15,
+   "avg_view_pct": 28.33,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 207
   },
   {
    "id": "S-_PlEGREvw",
    "title": "죽기 전에 사람들이 가장 많이 하는 후회 5가지",
    "published": "2026-11-17T02:02:43Z",
    "duration": "PT25M6S",
-   "views": 45,
+   "views": 50,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 179,
+   "avg_view_pct": 11.89,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 50
   },
   {
    "id": "meZpOGV2gFI",
@@ -908,11 +1245,11 @@
    "views": 917,
    "likes": 4,
    "comments": 1,
-   "avg_view_sec": 12,
-   "avg_view_pct": 20.83,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "avg_view_sec": 46,
+   "avg_view_pct": 76.82,
+   "shares": 2,
+   "subs_gained": 1,
+   "views_period": 917
   },
   {
    "id": "Yt-NdgvCMlI",
@@ -922,11 +1259,11 @@
    "views": 132,
    "likes": 3,
    "comments": 1,
-   "avg_view_sec": 11,
-   "avg_view_pct": 17.16,
-   "shares": 0,
+   "avg_view_sec": 101,
+   "avg_view_pct": 151.52,
+   "shares": 1,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 132
   },
   {
    "id": "oPUCfTd6s5I",
@@ -935,7 +1272,12 @@
    "duration": "PT25M53S",
    "views": 50,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 416,
+   "avg_view_pct": 26.839999999999996,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 50
   },
   {
    "id": "6ZgWy8vY6ZQ",
@@ -945,11 +1287,11 @@
    "views": 1231,
    "likes": 19,
    "comments": 1,
-   "avg_view_sec": 12,
-   "avg_view_pct": 24.06,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "avg_view_sec": 52,
+   "avg_view_pct": 98.44,
+   "shares": 6,
+   "subs_gained": 1,
+   "views_period": 1231
   },
   {
    "id": "x529xIiWe6Y",
@@ -959,11 +1301,11 @@
    "views": 1187,
    "likes": 7,
    "comments": 1,
-   "avg_view_sec": 27,
-   "avg_view_pct": 51.23,
-   "shares": 0,
+   "avg_view_sec": 41,
+   "avg_view_pct": 78.43,
+   "shares": 2,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 1187
   },
   {
    "id": "0njGJw0qNec",
@@ -972,7 +1314,12 @@
    "duration": "PT2H31M1S",
    "views": 29,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 1693,
+   "avg_view_pct": 18.7,
+   "shares": 1,
+   "subs_gained": 0,
+   "views_period": 29
   },
   {
    "id": "WU1ZzSolRzM",
@@ -981,7 +1328,12 @@
    "duration": "PT25M19S",
    "views": 71,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 201,
+   "avg_view_pct": 13.29,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 61
   },
   {
    "id": "wi75oxt9qLg",
@@ -991,25 +1343,25 @@
    "views": 88,
    "likes": 3,
    "comments": 1,
-   "avg_view_sec": 16,
-   "avg_view_pct": 27.67,
-   "shares": 0,
+   "avg_view_sec": 38,
+   "avg_view_pct": 63.55,
+   "shares": 2,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 59
   },
   {
    "id": "dl0urfFGX9E",
    "title": "자식이 돈 빌려 달라고 하면 절대 바로 대답하지 마세요! 관계도 노후도 지키는 3마디 #shorts",
    "published": "2026-11-14T06:20:14Z",
    "duration": "PT1M1S",
-   "views": 1037,
+   "views": 1039,
    "likes": 20,
    "comments": 1,
-   "avg_view_sec": 5,
-   "avg_view_pct": 8.2,
+   "avg_view_sec": 42,
+   "avg_view_pct": 70.3,
    "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
+   "subs_gained": 1,
+   "views_period": 21
   },
   {
    "id": "j-YBUYr5Fdg",
@@ -1019,11 +1371,11 @@
    "views": 1068,
    "likes": 14,
    "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 86,
+   "avg_view_pct": 155.04,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 52
   },
   {
    "id": "LG3UaF3Xrh4",
@@ -1033,11 +1385,11 @@
    "views": 249,
    "likes": 5,
    "comments": 1,
-   "avg_view_sec": 33,
-   "avg_view_pct": 58.93000000000001,
+   "avg_view_sec": 44,
+   "avg_view_pct": 78.93,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 3
   },
   {
    "id": "eVLbMg7K3Nk",
@@ -1046,7 +1398,12 @@
    "duration": "PT25M37S",
    "views": 764,
    "likes": 3,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 370,
+   "avg_view_pct": 24.09,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 64
   },
   {
    "id": "GKN5yetrrzY",
@@ -1056,11 +1413,11 @@
    "views": 303,
    "likes": 4,
    "comments": 1,
-   "avg_view_sec": 24,
-   "avg_view_pct": 42.41,
+   "avg_view_sec": 15,
+   "avg_view_pct": 27.07,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 3
   },
   {
    "id": "RFG9t7S7wOo",
@@ -1069,21 +1426,26 @@
    "duration": "PT10M31S",
    "views": 28,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "G6VEnN_pgLg",
    "title": "어디서나 대접받는 어른은 식사 자리에서 이 3가지가 다릅니다 #shorts",
    "published": "2026-11-12T10:23:50Z",
    "duration": "PT1M",
-   "views": 798,
+   "views": 799,
    "likes": 3,
    "comments": 1,
-   "avg_view_sec": 50,
-   "avg_view_pct": 83.67,
-   "shares": 0,
+   "avg_view_sec": 33,
+   "avg_view_pct": 56.61000000000001,
+   "shares": 1,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 18
   },
   {
    "id": "-GauPZKbF8E",
@@ -1093,20 +1455,25 @@
    "views": 437,
    "likes": 1,
    "comments": 1,
-   "avg_view_sec": 73,
-   "avg_view_pct": 127.07,
+   "avg_view_sec": 67,
+   "avg_view_pct": 116.55,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 4
   },
   {
    "id": "35lNIt4i7sI",
    "title": "걷기만 하는 노후 운동, 이것을 꼭 더하세요",
    "published": "2026-11-12T01:57:55Z",
    "duration": "PT10M18S",
-   "views": 163,
+   "views": 164,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 42,
+   "avg_view_pct": 6.819999999999999,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 5
   },
   {
    "id": "XwyKYsBhdDM",
@@ -1116,11 +1483,11 @@
    "views": 726,
    "likes": 7,
    "comments": 1,
-   "avg_view_sec": 36,
-   "avg_view_pct": 60.5,
+   "avg_view_sec": 48,
+   "avg_view_pct": 80.92,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 4
   },
   {
    "id": "TAKDfHbXcGQ",
@@ -1138,12 +1505,7 @@
    "duration": "PT53S",
    "views": 173,
    "likes": 1,
-   "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 1
   },
   {
    "id": "4vhmn_9IRp8",
@@ -1152,7 +1514,12 @@
    "duration": "PT25M48S",
    "views": 52,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 160,
+   "avg_view_pct": 10.37,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "Ty_TzTLRmiM",
@@ -1161,12 +1528,7 @@
    "duration": "PT57S",
    "views": 981,
    "likes": 4,
-   "comments": 2,
-   "avg_view_sec": 42,
-   "avg_view_pct": 75.26,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 2
   },
   {
    "id": "26VMXBTxiaA",
@@ -1175,7 +1537,12 @@
    "duration": "PT26M10S",
    "views": 18,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 16,
+   "avg_view_pct": 1.07,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "pFns1NiU6sc",
@@ -1194,11 +1561,11 @@
    "views": 1279,
    "likes": 13,
    "comments": 1,
-   "avg_view_sec": 11,
-   "avg_view_pct": 20.36,
+   "avg_view_sec": 53,
+   "avg_view_pct": 98.09,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 3
   },
   {
    "id": "5VPDgUJtqM0",
@@ -1212,7 +1579,7 @@
    "avg_view_pct": 59.91,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 6
+   "views_period": 9
   },
   {
    "id": "1G7nHr8KoKI",
@@ -1226,7 +1593,7 @@
    "avg_view_pct": 3.12,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 6
   },
   {
    "id": "O-gUFAITjyI",
@@ -1236,25 +1603,20 @@
    "views": 265,
    "likes": 4,
    "comments": 1,
-   "avg_view_sec": 14,
-   "avg_view_pct": 23.5,
+   "avg_view_sec": 35,
+   "avg_view_pct": 58.78,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 7
   },
   {
    "id": "Tdy6np0HAdA",
    "title": "이 중 3개 이상이면 그 모임은 이제 잠시 쉬셔도 됩니다 #shorts",
    "published": "2026-11-09T10:19:25Z",
    "duration": "PT57S",
-   "views": 1010,
+   "views": 1011,
    "likes": 8,
-   "comments": 1,
-   "avg_view_sec": 52,
-   "avg_view_pct": 91.4,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 1
   },
   {
    "id": "IPq5Fvzrnaw",
@@ -1277,7 +1639,12 @@
    "duration": "PT26M40S",
    "views": 75,
    "likes": 4,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 19,
+   "avg_view_pct": 1.24,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 9
   },
   {
    "id": "4_RKBvXXPtQ",
@@ -1298,14 +1665,14 @@
    "title": "나이 들수록 신경 끄면 마음이 편해지는 3가지",
    "published": "2026-11-08T13:03:28Z",
    "duration": "PT10M29S",
-   "views": 225,
+   "views": 226,
    "likes": 4,
    "comments": 1,
-   "avg_view_sec": 1,
-   "avg_view_pct": 0.17,
+   "avg_view_sec": 193,
+   "avg_view_pct": 30.740000000000002,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 44
   },
   {
    "id": "9udwePx5xQI",
@@ -1315,11 +1682,11 @@
    "views": 1108,
    "likes": 26,
    "comments": 1,
-   "avg_view_sec": 50,
-   "avg_view_pct": 89.3,
+   "avg_view_sec": 147,
+   "avg_view_pct": 258.86,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 6
   },
   {
    "id": "Q2HDkS1sHrA",
@@ -1343,11 +1710,11 @@
    "views": 1208,
    "likes": 8,
    "comments": 1,
-   "avg_view_sec": 41,
-   "avg_view_pct": 68.52,
+   "avg_view_sec": 43,
+   "avg_view_pct": 70.51,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 3
   },
   {
    "id": "YMowXgrRwus",
@@ -1361,7 +1728,7 @@
    "avg_view_pct": 25.5,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 2
   },
   {
    "id": "w5IOntFGFCg",
@@ -1370,12 +1737,7 @@
    "duration": "PT58S",
    "views": 1256,
    "likes": 19,
-   "comments": 1,
-   "avg_view_sec": 6,
-   "avg_view_pct": 11.03,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 1
   },
   {
    "id": "sYrZ-x6oaPg",
@@ -1384,12 +1746,7 @@
    "duration": "PT53S",
    "views": 930,
    "likes": 15,
-   "comments": 1,
-   "avg_view_sec": 9,
-   "avg_view_pct": 18.11,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 1
   },
   {
    "id": "D8nlgroAgTg",
@@ -1399,11 +1756,11 @@
    "views": 1420,
    "likes": 18,
    "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 59,
+   "avg_view_pct": 99.83,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 4
   },
   {
    "id": "iL8eXi7GFPA",
@@ -1412,12 +1769,7 @@
    "duration": "PT1M2S",
    "views": 531,
    "likes": 4,
-   "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 1
   },
   {
    "id": "QirOdoVkoH4",
@@ -1431,21 +1783,21 @@
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 5
   },
   {
    "id": "6j84NRAahjA",
    "title": "착해 보여도 이런 사람은 절대 내 편이 아닙니다",
    "published": "2026-11-06T00:47:07Z",
    "duration": "PT10M46S",
-   "views": 96,
+   "views": 97,
    "likes": 6,
    "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 213,
+   "avg_view_pct": 33.1,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 11
   },
   {
    "id": "kQPP2wJodbQ",
@@ -1468,7 +1820,7 @@
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 5
   },
   {
    "id": "fR-QHqBldFk",
@@ -1482,7 +1834,7 @@
    "avg_view_pct": 3.2400000000000007,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 9
   },
   {
    "id": "5PBuK-q-ImU",
@@ -1492,11 +1844,11 @@
    "views": 1415,
    "likes": 15,
    "comments": 1,
-   "avg_view_sec": 4,
-   "avg_view_pct": 7.23,
+   "avg_view_sec": 23,
+   "avg_view_pct": 36.62,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 3
   },
   {
    "id": "cTEJTeUTrvE",
@@ -1506,11 +1858,11 @@
    "views": 1384,
    "likes": 24,
    "comments": 1,
-   "avg_view_sec": 9,
-   "avg_view_pct": 14.78,
+   "avg_view_sec": 6,
+   "avg_view_pct": 9.85,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 5
   },
   {
    "id": "sTDnDHTbi6U",
@@ -1519,12 +1871,7 @@
    "duration": "PT1M3S",
    "views": 1359,
    "likes": 25,
-   "comments": 3,
-   "avg_view_sec": 33,
-   "avg_view_pct": 52.38,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 3
   },
   {
    "id": "nAvnhmQykUk",
@@ -1534,11 +1881,11 @@
    "views": 98,
    "likes": 2,
    "comments": 1,
-   "avg_view_sec": 55,
-   "avg_view_pct": 8.88,
+   "avg_view_sec": 94,
+   "avg_view_pct": 15.06,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 3
   },
   {
    "id": "3T76dWPaQZM",
@@ -1548,11 +1895,11 @@
    "views": 1324,
    "likes": 15,
    "comments": 1,
-   "avg_view_sec": 35,
-   "avg_view_pct": 59.489999999999995,
+   "avg_view_sec": 43,
+   "avg_view_pct": 73.9,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 2
   },
   {
    "id": "AgtcQyHky58",
@@ -1561,16 +1908,26 @@
    "duration": "PT9M54S",
    "views": 17,
    "likes": 2,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 7,
+   "avg_view_pct": 1.23,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "OkiAM-u7gs8",
    "title": "나이 들수록 반드시 끊어야 할 인연 7가지 | 노후가 편안해지는 사람 정리법",
    "published": "2026-11-03T11:22:15Z",
-   "duration": "PT7M55S",
+   "duration": "PT7M56S",
    "views": 13,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 18,
+   "avg_view_pct": 3.92,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 5
   },
   {
    "id": "JcjdxNB_Iu4",
@@ -1584,7 +1941,7 @@
    "avg_view_pct": 14.150000000000002,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 4
   },
   {
    "id": "9zJPmIwCUbQ",
@@ -1598,7 +1955,7 @@
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 2
   },
   {
    "id": "SvX8xKtQT1g",
@@ -1608,11 +1965,11 @@
    "views": 1387,
    "likes": 13,
    "comments": 1,
-   "avg_view_sec": 19,
-   "avg_view_pct": 36,
+   "avg_view_sec": 58,
+   "avg_view_pct": 107.03,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 5
   },
   {
    "id": "Z826mTrKNEE",
@@ -1621,12 +1978,7 @@
    "duration": "PT1M23S",
    "views": 3690,
    "likes": 78,
-   "comments": 1,
-   "avg_view_sec": 53,
-   "avg_view_pct": 63.85999999999999,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 1
   },
   {
    "id": "r5drN6Xr75w",
@@ -1654,11 +2006,11 @@
    "views": 8186,
    "likes": 180,
    "comments": 2,
-   "avg_view_sec": 10,
-   "avg_view_pct": 11.69,
+   "avg_view_sec": 69,
+   "avg_view_pct": 78.21,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 4
+   "views_period": 7
   },
   {
    "id": "3Jmar1pgm74",
@@ -1667,7 +2019,12 @@
    "duration": "PT1M2S",
    "views": 2478,
    "likes": 33,
-   "comments": 0
+   "comments": 0,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "F27wtstNdxo",
@@ -1677,11 +2034,11 @@
    "views": 8493,
    "likes": 231,
    "comments": 0,
-   "avg_view_sec": 60,
-   "avg_view_pct": 79.41,
+   "avg_view_sec": 27,
+   "avg_view_pct": 36.5,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 13
+   "views_period": 19
   },
   {
    "id": "r8m4JZxLv2M",
@@ -1708,7 +2065,12 @@
    "duration": "PT1M5S",
    "views": 2080,
    "likes": 29,
-   "comments": 0
+   "comments": 0,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "eqn3dheh1aQ",
@@ -1751,14 +2113,14 @@
    "title": "매번 얻어먹기만 하는 얌체 친구, 여러분은 어떻게 하시겠습니까?",
    "published": "2026-06-08T23:00:05Z",
    "duration": "PT1M1S",
-   "views": 1226,
-   "likes": 19,
+   "views": 1230,
+   "likes": 20,
    "comments": 1,
-   "avg_view_sec": 9,
-   "avg_view_pct": 14.75,
+   "avg_view_sec": 16,
+   "avg_view_pct": 27.339999999999996,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 9
+   "views_period": 17
   },
   {
    "id": "a8GF9GvCrMs",
@@ -1803,7 +2165,12 @@
    "duration": "PT1M35S",
    "views": 1277,
    "likes": 35,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "P4c2oyetmRo",
@@ -1817,7 +2184,7 @@
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 4
   },
   {
    "id": "zPpWAF8DKao",
@@ -1851,9 +2218,14 @@
    "title": "밤마다 불안해서 잠이 안 올 때 무조건 보세요 #부처님 말씀",
    "published": "2026-05-25T12:33:35Z",
    "duration": "PT1M17S",
-   "views": 1893,
+   "views": 1894,
    "likes": 21,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 6,
+   "avg_view_pct": 8.81,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "Fuh6PKXToaQ",
@@ -1863,6 +2235,20 @@
    "views": 7467,
    "likes": 120,
    "comments": 1
+  },
+  {
+   "id": "Z3F7qt-xmVI",
+   "title": "인간관계에 지쳐 마음이 헛헛할 때, 반드시 명심해야 할 3가지 인생 지혜",
+   "published": "2026-05-22T07:32:59Z",
+   "duration": "PT3M58S",
+   "views": 128,
+   "likes": 0,
+   "comments": 1,
+   "avg_view_sec": 94,
+   "avg_view_pct": 39.54,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 20
   },
   {
    "id": "L_h8pTuMm5g",
@@ -1905,23 +2291,28 @@
    "title": "노년에 혼자 살면 무조건 좋은 5가지 이유",
    "published": "2026-05-17T22:00:20Z",
    "duration": "PT1M32S",
-   "views": 1304,
+   "views": 1305,
    "likes": 29,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 28,
+   "avg_view_pct": 30.820000000000004,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "M0FJvcnx9W8",
    "title": "나이 들어 혼자여도 비참하지 않고 우아하게 사는 법",
    "published": "2026-05-16T11:00:22Z",
    "duration": "PT1M16S",
-   "views": 9019,
+   "views": 9020,
    "likes": 291,
    "comments": 3,
    "avg_view_sec": 0,
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 0
+   "views_period": 1
   },
   {
    "id": "WzZ6kyb5ykY",
@@ -1955,9 +2346,14 @@
    "title": "지금 죽고 싶을 만큼 힘들다면, 당신은 곧 대박 날 징조입니다",
    "published": "2026-05-13T09:30:05Z",
    "duration": "PT1M9S",
-   "views": 1254,
+   "views": 1255,
    "likes": 67,
-   "comments": 61
+   "comments": 61,
+   "avg_view_sec": 28,
+   "avg_view_pct": 41.67,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "dQ63rPU9bis",
@@ -2034,7 +2430,12 @@
    "duration": "PT1M4S",
    "views": 1817,
    "likes": 38,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0.31,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "kOVsqbnoHrQ",
@@ -2052,14 +2453,19 @@
    "duration": "PT1M7S",
    "views": 4676,
    "likes": 115,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 5
   },
   {
    "id": "9m_dTtve9Zk",
    "title": "자식에게 서운해하지 마세요! 노후에 무시당하지 않고 자식 복福 터지게 만드는 법",
    "published": "2026-05-01T22:00:00Z",
    "duration": "PT50S",
-   "views": 2331,
+   "views": 2332,
    "likes": 52,
    "comments": 3
   },
@@ -2068,14 +2474,14 @@
    "title": "더 이상 사람에게 상처받지 마세요! 법륜 스님이 말하는 인연의 괴로움에서 단숨에 벗어나는 법",
    "published": "2026-04-29T22:00:00Z",
    "duration": "PT1M7S",
-   "views": 2729,
+   "views": 2733,
    "likes": 86,
    "comments": 11,
    "avg_view_sec": 15,
    "avg_view_pct": 22.4,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 10
   },
   {
    "id": "d7WMjRfk0Zc",
@@ -2084,7 +2490,12 @@
    "duration": "PT54S",
    "views": 9977,
    "likes": 199,
-   "comments": 15
+   "comments": 15,
+   "avg_view_sec": 399,
+   "avg_view_pct": 739.07,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 5
   },
   {
    "id": "9Vm2VkSy_o8",
@@ -2093,7 +2504,12 @@
    "duration": "PT1M6S",
    "views": 4040,
    "likes": 128,
-   "comments": 9
+   "comments": 9,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "dOy4O69_aDI",
@@ -2138,7 +2554,12 @@
    "duration": "PT57S",
    "views": 1230,
    "likes": 44,
-   "comments": 3
+   "comments": 3,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "DRTrZUFHrNw",
@@ -2183,7 +2604,12 @@
    "duration": "PT1M7S",
    "views": 13208,
    "likes": 791,
-   "comments": 111
+   "comments": 111,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "7doSYUH6JNQ",
@@ -2199,9 +2625,14 @@
    "title": "법정 스님이 들려주는 악연 정리하는 법  더 이상 참지 마세요",
    "published": "2026-04-20T03:00:00Z",
    "duration": "PT1M16S",
-   "views": 1087,
+   "views": 1091,
    "likes": 34,
-   "comments": 9
+   "comments": 9,
+   "avg_view_sec": 99,
+   "avg_view_pct": 131.08,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 6
   },
   {
    "id": "gZ7SbdEG6pc",
@@ -2210,12 +2641,7 @@
    "duration": "PT1M14S",
    "views": 1098,
    "likes": 34,
-   "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 1
   },
   {
    "id": "1GzzSxXamLM",
@@ -2249,9 +2675,14 @@
    "title": "노후가 편안해지기 위해 당장 버려야 할 '이것' #법륜스님#지혜",
    "published": "2026-04-16T10:40:37Z",
    "duration": "PT54S",
-   "views": 1722,
+   "views": 1724,
    "likes": 39,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 39,
+   "avg_view_pct": 73.89,
+   "shares": 2,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "h4sFsD7yQGY",
@@ -2260,7 +2691,12 @@
    "duration": "PT1M1S",
    "views": 22081,
    "likes": 410,
-   "comments": 3
+   "comments": 3,
+   "avg_view_sec": 46,
+   "avg_view_pct": 75.91,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "HC0rmcJJj7I",
@@ -2357,14 +2793,14 @@
    "title": "경조사 다 챙기면 쓸쓸하게 죽습니다  니체가 경고한 인맥의 민낯",
    "published": "2026-04-06T22:15:00Z",
    "duration": "PT1M26S",
-   "views": 1089,
+   "views": 1102,
    "likes": 42,
-   "comments": 1,
-   "avg_view_sec": 42,
-   "avg_view_pct": 49.48,
+   "comments": 2,
+   "avg_view_sec": 45,
+   "avg_view_pct": 53.22,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 6
+   "views_period": 51
   },
   {
    "id": "sGY5jIhH94g",
@@ -2400,7 +2836,12 @@
    "duration": "PT1M1S",
    "views": 2243,
    "likes": 97,
-   "comments": 5
+   "comments": 5,
+   "avg_view_sec": 507,
+   "avg_view_pct": 832.3500000000001,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 19
   },
   {
    "id": "wxnMMNuR7nU",
@@ -2409,12 +2850,7 @@
    "duration": "PT59S",
    "views": 2680,
    "likes": 58,
-   "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 0
+   "comments": 1
   },
   {
    "id": "6nDt54uzWmg",
@@ -2459,14 +2895,19 @@
    "duration": "PT59S",
    "views": 1566,
    "likes": 35,
-   "comments": 5
+   "comments": 5,
+   "avg_view_sec": 58,
+   "avg_view_pct": 99.83,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "-iEWbh80pes",
    "title": "자존감 높은 사람이 실수했을 때 절대 하지 않는 '이것'",
    "published": "2026-03-30T22:00:00Z",
    "duration": "PT1M5S",
-   "views": 1370,
+   "views": 1372,
    "likes": 38,
    "comments": 1
   },
@@ -2484,7 +2925,7 @@
    "title": "자식 걱정 이제 그만하세요  70 넘으면 재산도 인생도 나를 위해 써야 합니다",
    "published": "2026-03-29T22:00:00Z",
    "duration": "PT55S",
-   "views": 1573,
+   "views": 1574,
    "likes": 54,
    "comments": 1
   },
@@ -2513,7 +2954,12 @@
    "duration": "PT1M15S",
    "views": 2238,
    "likes": 46,
-   "comments": 0
+   "comments": 0,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "vy7KCxajqY4",
@@ -2576,7 +3022,12 @@
    "duration": "PT51S",
    "views": 1275,
    "likes": 18,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 2,
+   "avg_view_pct": 5.1,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "mx1YaOHuDLc",
@@ -2603,7 +3054,12 @@
    "duration": "PT1M14S",
    "views": 5702,
    "likes": 188,
-   "comments": 5
+   "comments": 5,
+   "avg_view_sec": 60,
+   "avg_view_pct": 82.16,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "SNNOxKv3Yus",
@@ -2612,7 +3068,12 @@
    "duration": "PT1M31S",
    "views": 16761,
    "likes": 618,
-   "comments": 3
+   "comments": 3,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "3v2szbB6pJk",
@@ -2657,7 +3118,12 @@
    "duration": "PT1M15S",
    "views": 1152,
    "likes": 31,
-   "comments": 5
+   "comments": 5,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "ZYEdaIf-CUQ",
@@ -2667,11 +3133,11 @@
    "views": 754,
    "likes": 13,
    "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 20,
+   "avg_view_pct": 25.319999999999997,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 4
   },
   {
    "id": "tv1D7fmgt1M",
@@ -2714,7 +3180,7 @@
    "title": "죽을 때까지 걱정만 하실 겁니까? 복잡한 머릿속을 단칼에 정리하는 지혜",
    "published": "2026-03-10T10:30:00Z",
    "duration": "PT58S",
-   "views": 993,
+   "views": 994,
    "likes": 30,
    "comments": 1
   },
@@ -2770,7 +3236,12 @@
    "duration": "PT57S",
    "views": 1508,
    "likes": 70,
-   "comments": 5
+   "comments": 5,
+   "avg_view_sec": 91,
+   "avg_view_pct": 160.18,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "vaqEgbDz3l4",
@@ -2797,12 +3268,7 @@
    "duration": "PT1M2S",
    "views": 4279,
    "likes": 78,
-   "comments": 5,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 0
+   "comments": 5
   },
   {
    "id": "QT6XsfAGGcA",
@@ -2820,7 +3286,12 @@
    "duration": "PT56S",
    "views": 1089,
    "likes": 24,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "O3s4rvIEjJc",
@@ -2830,11 +3301,11 @@
    "views": 12981,
    "likes": 514,
    "comments": 9,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 18,
+   "avg_view_pct": 31.16,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 6
   },
   {
    "id": "_NgkMEf1u20",
@@ -2859,14 +3330,14 @@
    "title": "착한 척하다가 노후 망칩니다 정약용이 말하는 우아하게 혼자 사는 법",
    "published": "2026-03-01T11:00:00Z",
    "duration": "PT56S",
-   "views": 881,
+   "views": 882,
    "likes": 19,
    "comments": 6,
    "avg_view_sec": 0,
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 4
   },
   {
    "id": "CGA_qMaONBM",
@@ -2884,7 +3355,12 @@
    "duration": "PT1M12S",
    "views": 1314,
    "likes": 21,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "iSmFIJ7FWvc",
@@ -2912,11 +3388,11 @@
    "views": 2929,
    "likes": 101,
    "comments": 1,
-   "avg_view_sec": 54,
-   "avg_view_pct": 55.28999999999999,
+   "avg_view_sec": 53,
+   "avg_view_pct": 53.75,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 3
+   "views_period": 6
   },
   {
    "id": "bBTOJZRmgzk",
@@ -2948,7 +3424,7 @@
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 2
   },
   {
    "id": "iK5bcAfjdYY",
@@ -3005,14 +3481,14 @@
    "title": "마음이 지옥 같을 때 반드시 들어보세요 (정약용의 마음 다스리는 법)",
    "published": "2026-02-21T23:00:00Z",
    "duration": "PT1M7S",
-   "views": 2297,
+   "views": 2316,
    "likes": 70,
    "comments": 1,
-   "avg_view_sec": 50,
-   "avg_view_pct": 75.58,
-   "shares": 0,
+   "avg_view_sec": 632,
+   "avg_view_pct": 943.6399999999999,
+   "shares": 1,
    "subs_gained": 0,
-   "views_period": 10
+   "views_period": 63
   },
   {
    "id": "BiQrVrjL2XY",
@@ -3048,7 +3524,12 @@
    "duration": "PT1M1S",
    "views": 1030,
    "likes": 15,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "mXZYmbuRwAs",
@@ -3091,7 +3572,7 @@
    "title": "설날 아침, 복을 부르는 '최고의 행동' 조상님이 돈벼락 내리는 집의 특징",
    "published": "2026-02-14T23:00:00Z",
    "duration": "PT56S",
-   "views": 890,
+   "views": 891,
    "likes": 18,
    "comments": 1
   },
@@ -3102,7 +3583,12 @@
    "duration": "PT1M1S",
    "views": 1061,
    "likes": 20,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 22,
+   "avg_view_pct": 37.05,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "H2b4guw2wdw",
@@ -3120,7 +3606,12 @@
    "duration": "PT1M4S",
    "views": 934,
    "likes": 26,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 6
   },
   {
    "id": "v7JNd9gaewI",
@@ -3145,7 +3636,7 @@
    "title": "\"현관에서 거실로 들어올 때 '이 식물' 보이면 집안 대대로 부자 됩니다\"",
    "published": "2026-02-10T23:00:00Z",
    "duration": "PT57S",
-   "views": 161,
+   "views": 163,
    "likes": 4,
    "comments": 1
   },
@@ -3188,7 +3679,7 @@
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 2
   },
   {
    "id": "fcnvzImNbTM",
@@ -3196,7 +3687,7 @@
    "published": "2026-02-07T23:00:00Z",
    "duration": "PT48S",
    "views": 1308,
-   "likes": 28,
+   "likes": 27,
    "comments": 1
   },
   {
@@ -3265,14 +3756,19 @@
    "duration": "PT56S",
    "views": 1533,
    "likes": 32,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 51,
+   "avg_view_pct": 92.41,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "aUtFTpd1_FM",
    "title": "\"부자들은 지갑에 '이것' 절대 안 넣습니다\" 돈복을 줄줄 새게 하는 지갑 속 3가지",
    "published": "2026-02-03T11:38:10Z",
    "duration": "PT57S",
-   "views": 1554,
+   "views": 1556,
    "likes": 9,
    "comments": 1
   },
@@ -3302,11 +3798,11 @@
    "views": 9124,
    "likes": 247,
    "comments": 144,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 59,
+   "avg_view_pct": 109.44,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 5
   },
   {
    "id": "AXJXuvw2yaw",
@@ -3324,7 +3820,12 @@
    "duration": "PT58S",
    "views": 961,
    "likes": 31,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 157,
+   "avg_view_pct": 271.21,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "IPKtFlXMqSs",
@@ -3334,11 +3835,11 @@
    "views": 6682,
    "likes": 148,
    "comments": 3,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 2,
+   "avg_view_pct": 4.08,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 0
+   "views_period": 1
   },
   {
    "id": "Vp-n94Ab3Lg",
@@ -3384,11 +3885,11 @@
    "views": 7683,
    "likes": 134,
    "comments": 3,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 6,
+   "avg_view_pct": 9.58,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 2
   },
   {
    "id": "GlCVPLoW9s4",
@@ -3426,10 +3927,10 @@
    "likes": 38,
    "comments": 5,
    "avg_view_sec": 38,
-   "avg_view_pct": 90.47,
+   "avg_view_pct": 90.58,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 5
   },
   {
    "id": "1EU7yHS4S-w",
@@ -3443,7 +3944,7 @@
    "avg_view_pct": 8.85,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 3
   },
   {
    "id": "zwiuTGeug2M",
@@ -3479,7 +3980,12 @@
    "duration": "PT38S",
    "views": 5942,
    "likes": 76,
-   "comments": 3
+   "comments": 3,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "5dRAyBBzm9E",
@@ -3495,14 +4001,14 @@
    "title": "돈 없는 노인은 자식도 외면하는 게 현실입니다. 명심보감, 석가모니, 법륜스님이 전하는 비정한 인간 본성",
    "published": "2026-01-22T11:57:51Z",
    "duration": "PT6M2S",
-   "views": 29,
+   "views": 30,
    "likes": 1,
    "comments": 1,
    "avg_view_sec": 1,
    "avg_view_pct": 0.3,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 2
   },
   {
    "id": "Yf7s_ypxNYE",
@@ -3529,7 +4035,12 @@
    "duration": "PT58S",
    "views": 1705,
    "likes": 37,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 75,
+   "avg_view_pct": 130.22,
+   "shares": 2,
+   "subs_gained": 0,
+   "views_period": 7
   },
   {
    "id": "HCQIKN7TCXU",
@@ -3549,10 +4060,10 @@
    "likes": 15,
    "comments": 1,
    "avg_view_sec": 53,
-   "avg_view_pct": 99.19,
+   "avg_view_pct": 99.09,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 2
+   "views_period": 6
   },
   {
    "id": "9KXqEuiSqPo",
@@ -3579,12 +4090,7 @@
    "duration": "PT1M",
    "views": 1308,
    "likes": 19,
-   "comments": 3,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 1
+   "comments": 3
   },
   {
    "id": "frKI6iePDEQ",
@@ -3620,7 +4126,12 @@
    "duration": "PT57S",
    "views": 1081,
    "likes": 8,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 52,
+   "avg_view_pct": 92.11,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "7yy-VVyL8uM",
@@ -3690,9 +4201,14 @@
    "title": "당신의 가치를 높이는 대화의 비밀 6가지 (이런 사람 놓치지 마라)",
    "published": "2026-01-11T07:18:08Z",
    "duration": "PT1M4S",
-   "views": 957,
+   "views": 959,
    "likes": 25,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 28,
+   "avg_view_pct": 43.75,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "5kGnavEX2Os",
@@ -3744,9 +4260,14 @@
    "title": "늙어서 돈 보다 더 무서운 것은 '이것'입니다 (노후에 반드시 깨달아야 할 것)",
    "published": "2026-01-07T12:49:12Z",
    "duration": "PT1M20S",
-   "views": 1521,
+   "views": 1523,
    "likes": 36,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 2
   },
   {
    "id": "eyrzkO8NAdQ",
@@ -3764,7 +4285,12 @@
    "duration": "PT1M13S",
    "views": 1413,
    "likes": 27,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "FAJWaDu_RBE",
@@ -3800,7 +4326,12 @@
    "duration": "PT54S",
    "views": 1312,
    "likes": 25,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "NR2nAM1rXeY",
@@ -3818,7 +4349,12 @@
    "duration": "PT54S",
    "views": 7287,
    "likes": 142,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 52,
+   "avg_view_pct": 96.3,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 5
   },
   {
    "id": "tt0_PX6OIm4",
@@ -3926,7 +4462,12 @@
    "duration": "PT49S",
    "views": 1262,
    "likes": 11,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 1
   },
   {
    "id": "qUa3YteS2Mc",
@@ -3969,14 +4510,14 @@
    "title": "이 말 한 마디가 업보를 복으로 바꾼다 | 불교가 말하는 복 받는 말",
    "published": "2025-12-25T02:47:20Z",
    "duration": "PT1M15S",
-   "views": 1127,
+   "views": 1129,
    "likes": 8,
    "comments": 1,
-   "avg_view_sec": 0,
-   "avg_view_pct": 0,
+   "avg_view_sec": 2243,
+   "avg_view_pct": 2990.79,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 1
+   "views_period": 8
   },
   {
    "id": "SGj0BXE6MK8",
@@ -4017,7 +4558,12 @@
    "duration": "PT1M26S",
    "views": 1139,
    "likes": 10,
-   "comments": 1
+   "comments": 1,
+   "avg_view_sec": 54,
+   "avg_view_pct": 62.970000000000006,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 3
   },
   {
    "id": "1dwjez0UfKg",
@@ -4029,224 +4575,52 @@
    "comments": 1
   },
   {
-   "id": "o82ULRFfGqM",
-   "title": "침묵이 손절입니다 설명하지 마세요",
-   "published": "2025-12-22T06:14:20Z",
-   "duration": "PT57S",
-   "views": 1405,
-   "likes": 14,
-   "comments": 1
-  },
-  {
-   "id": "4aHiCNqtWSU",
-   "title": "사람을 떠나보낸 뒤 생긴 3가지 변화 | 외로움이 아니었습니다",
-   "published": "2025-12-22T01:00:10Z",
-   "duration": "PT1M1S",
-   "views": 1047,
-   "likes": 13,
-   "comments": 1
-  },
-  {
-   "id": "ze0wC8IsGuU",
-   "title": "비우면 편해지는 나이, 사람이 없어도 무너지지 않는 이유",
-   "published": "2025-12-21T21:00:57Z",
-   "duration": "PT51S",
-   "views": 1350,
-   "likes": 28,
-   "comments": 1
-  },
-  {
-   "id": "C4iBV75WQXM",
-   "title": "떠나보내고 나서, 삶이 이렇게 달라졌습니다",
-   "published": "2025-12-21T11:57:40Z",
-   "duration": "PT46S",
-   "views": 926,
-   "likes": 17,
-   "comments": 1
-  },
-  {
-   "id": "MizR_VRbKys",
-   "title": "오래된 인연을 정리해야 하는 진짜 이유",
-   "published": "2025-12-20T20:00:30Z",
-   "duration": "PT1M12S",
-   "views": 1247,
-   "likes": 8,
-   "comments": 0
-  },
-  {
-   "id": "Or7FxxJXZGA",
-   "title": "나이 들어서 말을 가볍게 하는 사람은 곁에 두지 마세요",
-   "published": "2025-12-20T15:28:06Z",
-   "duration": "PT35S",
-   "views": 1930,
-   "likes": 4,
-   "comments": 1
-  },
-  {
-   "id": "0qiLbHx6GYc",
-   "title": "죽음을 앞두고도 쇼펜하우어가 포기하지 않은 인간관계 철학",
-   "published": "2025-12-20T14:17:12Z",
-   "duration": "PT48S",
-   "views": 1569,
-   "likes": 19,
-   "comments": 1
-  },
-  {
-   "id": "v47kIueDzec",
-   "title": "나이 들어서 곁에 두지 말아야 할 사람 다섯 가지",
-   "published": "2025-12-19T17:00:33Z",
-   "duration": "PT1M32S",
-   "views": 1582,
-   "likes": 30,
-   "comments": 1
-  },
-  {
-   "id": "Tyo0m27ub74",
-   "title": "60대에 이르러서야, 대부분이 뒤늦게 깨닫는 다섯 가지 #명언",
-   "published": "2025-12-19T07:06:06Z",
-   "duration": "PT1M33S",
-   "views": 1011,
-   "likes": 12,
-   "comments": 0
-  },
-  {
-   "id": "QaBei1HKdtE",
-   "title": "쇼펜하우어가 말한, 고독을 두려워하지 말아야 하는 이유",
-   "published": "2025-12-19T01:43:10Z",
-   "duration": "PT43S",
-   "views": 456,
-   "likes": 6,
-   "comments": 1
-  },
-  {
-   "id": "aW6AXDejeuY",
-   "title": "평생 믿었던 사람에게 배신 당했을 때 꼭 들어야 할 말 ㅣ쇼펜하우어",
-   "published": "2025-12-18T15:32:11Z",
-   "duration": "PT1M29S",
-   "views": 1307,
-   "likes": 0,
-   "comments": 1
+   "id": "w3KiTE1vNL4",
+   "avg_view_sec": 9,
+   "avg_view_pct": 60.63000000000001,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 8
   },
   {
    "id": "4FNvHxginyE",
-   "title": "눈빛만 봐도 사람의 본성이 보입니다｜철학이 말하는 인간관계",
-   "published": "2025-12-18T13:44:30Z",
-   "duration": "PT52S",
-   "views": 1539,
-   "likes": 8,
-   "comments": 1,
+   "avg_view_sec": 0,
+   "avg_view_pct": 0,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 5
+  },
+  {
+   "id": "aW6AXDejeuY",
+   "avg_view_sec": 31,
+   "avg_view_pct": 34.83,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 5
+  },
+  {
+   "id": "-IdZks6X9kY",
+   "avg_view_sec": 135,
+   "avg_view_pct": 171.27,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 4
+  },
+  {
+   "id": "o82ULRFfGqM",
+   "avg_view_sec": 48,
+   "avg_view_pct": 85.44,
+   "shares": 0,
+   "subs_gained": 0,
+   "views_period": 4
+  },
+  {
+   "id": "NJUONDJnCHQ",
    "avg_view_sec": 0,
    "avg_view_pct": 0,
    "shares": 0,
    "subs_gained": 0,
    "views_period": 1
-  },
-  {
-   "id": "NJUONDJnCHQ",
-   "title": "정신과 의사가 말합니다, 이 관계는 끊으세요",
-   "published": "2025-12-18T09:00:00Z",
-   "duration": "PT1M13S",
-   "views": 1816,
-   "likes": 50,
-   "comments": 0
-  },
-  {
-   "id": "iM-9bUEXyd8",
-   "title": "성격은 얼굴에 티가 난다｜나이 들수록 숨길 수 없는 이유",
-   "published": "2025-12-18T06:14:19Z",
-   "duration": "PT47S",
-   "views": 486,
-   "likes": 2,
-   "comments": 1
-  },
-  {
-   "id": "De5vOUGmKCk",
-   "title": "〈외로움과 고독의 차이〉쇼펜하우어 철학",
-   "published": "2025-12-17T14:33:41Z",
-   "duration": "PT44S",
-   "views": 3566,
-   "likes": 47,
-   "comments": 0
-  },
-  {
-   "id": "8OfG_dZCKHY",
-   "title": "나이 들면서 사람을 떠나보내는 것의 진짜 의미 #인생 #철학 #깨달음",
-   "published": "2025-12-17T14:08:33Z",
-   "duration": "PT56S",
-   "views": 5668,
-   "likes": 140,
-   "comments": 6
-  },
-  {
-   "id": "qqOwjMVQLK8",
-   "title": "쇼펜하우어가 말한 ‘버티지 않아도 되는 삶'",
-   "published": "2025-12-16T15:01:40Z",
-   "duration": "PT56S",
-   "views": 1431,
-   "likes": 38,
-   "comments": 1
-  },
-  {
-   "id": "1y0o8ueW6I8",
-   "title": "왜 착한 사람일수록 인생이 힘들까",
-   "published": "2025-12-16T14:25:19Z",
-   "duration": "PT53S",
-   "views": 1541,
-   "likes": 25,
-   "comments": 3
-  },
-  {
-   "id": "yGS70BVrP0E",
-   "title": "이 한마디로 인생이 달라졌어요! #명언 #좋은글",
-   "published": "2025-12-15T18:41:07Z",
-   "duration": "PT46S",
-   "views": 405,
-   "likes": 0,
-   "comments": 0
-  },
-  {
-   "id": "NjF87bJVryo",
-   "title": "떠나는 인간관계의 진실 -쇼펜하우어",
-   "published": "2025-12-14T16:50:47Z",
-   "duration": "PT38S",
-   "views": 2462,
-   "likes": 23,
-   "comments": 0
-  },
-  {
-   "id": "HAsWksFtwjA",
-   "title": "쇼펜하우어-그들은 떠난 게 아니라, 본모습이 드러난 것이다.",
-   "published": "2025-12-14T16:50:36Z",
-   "duration": "PT6M8S",
-   "views": 8,
-   "likes": 0,
-   "comments": 1
-  },
-  {
-   "id": "zSgxmsbdSeQ",
-   "title": "걱정 많은 당신, 오늘 이 말 꼭 들으세요 (데일 카네기 조언)",
-   "published": "2025-12-14T03:01:19Z",
-   "duration": "PT1M3S",
-   "views": 807,
-   "likes": 24,
-   "comments": 0
-  },
-  {
-   "id": "eIov1Tv3vcE",
-   "title": "상처는 타인이 아니라 ‘내 마음’이 만든다",
-   "published": "2025-12-13T21:00:48Z",
-   "duration": "PT2M1S",
-   "views": 1210,
-   "likes": 21,
-   "comments": 0
-  },
-  {
-   "id": "Z3F7qt-xmVI",
-   "avg_view_sec": 94,
-   "avg_view_pct": 39.54,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 2
   }
  ]
 }
