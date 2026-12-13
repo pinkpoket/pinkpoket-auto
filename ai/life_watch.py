@@ -3,7 +3,7 @@
 
 하루 두 번(한국 13시대·21시대) GitHub 이 돌린다. 문제가 있을 때만 텔레그램으로 알린다.
   - 쇼츠: 마지막 공개 쇼츠가 14시간 넘게 없음 (하루 3편: 07:21 · 12:21 · 18:21)
-  - 긴 영상: 오늘 7시·10시 편이 안 올라감 (13시 점검), 마지막 긴 영상이 20시간 넘게 없음 (21시 점검)
+  - 긴 영상: 13시 점검 때 오늘 7시 편, 21시 점검 때 오후 4시 편까지 안 올라감, 마지막 긴 영상이 20시간 넘게 없음
   - 대기열에 2시간 넘게 걸린 대본 (제작 실패)
   - 최근 기록의 오류
   - 보관함이 거의 빔
@@ -76,8 +76,9 @@ def main():
     if NOW.hour >= 13:
         today = [x for x in l_log if x.get("url") and not x.get("error")
                  and kst(x.get("at")) and kst(x.get("at")).date() == NOW.date()]
-        if len(today) < 2:
-            probs.append(f"🔴 오늘 긴 영상이 {len(today)}편만 올라갔어요 (7시·10시 2편이어야 해요)")
+        need = 2 if NOW.hour >= 17 else 1  # 7시 편 + 오후 4시 편 (2026-12-13)
+        if len(today) < need:
+            probs.append(f"🔴 오늘 긴 영상이 {len(today)}편만 올라갔어요 (지금쯤 {need}편이어야 해요: 7시·오후 4시)")
     if not t or (NOW - t).total_seconds() > 20 * 3600:
         probs.append(f"🔴 긴 영상이 마지막으로 올라간 지 오래됐어요 (마지막: {t:%m/%d %H:%M})" if t else "🔴 긴 영상 기록을 못 읽었어요")
 

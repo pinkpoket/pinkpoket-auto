@@ -6,7 +6,7 @@ GitHub 이 매일 정해진 시간에 이 스크립트로 하나씩 꺼내 올�
   MODE=short → 일반 쇼츠 1편
   MODE=pair  → 오늘 올라간 긴 영상의 짝 쇼츠 (긴 영상 대본의 "pair_short"), 없으면 일반 쇼츠
   MODE=long  → 긴 영상 1편 (아침 7시 편, 2026-12-08 핑포 결정)
-  MODE=long2 → 긴 영상 두 번째 편 (10시 편, 보관함의 *-long2.json). 사진은 그날 7시 편 사진을 그대로 다시 쓴다
+  MODE=long2 → 긴 영상 두 번째 편 (오후 4시 편 — 2026-12-13 핑포 결정, 그전엔 10시, 보관함의 *-long2.json). 사진은 그날 7시 편 사진을 그대로 다시 쓴다
   월·목 아침 쇼츠(MODE=short, 12시 전)는 그날·전날 긴 영상의 짝 쇼츠를 먼저 올린다 (2026-12-08 핑포 결정)
   MODE=sayeon → 인생ON 사연(숏드라마) 1편 (보관함이 비면 쉼)
 보관함이 비면: 쇼츠는 Gemini 가 대신 쓰고, 긴 영상은 텔레그램으로 알린다.
@@ -112,6 +112,19 @@ def pair_short():
     return dst
 
 
+def longs_today():
+    log = gw.load(ROOT / "life/data/long_log.json", []) or []
+    n = 0
+    for e in log[-6:]:
+        try:
+            k = dt.datetime.strptime(str(e.get("at", ""))[:16], "%Y-%m-%d %H:%M") + dt.timedelta(hours=9)
+        except ValueError:
+            continue
+        if k.date() == NOW.date() and not e.get("error"):
+            n += 1
+    return n
+
+
 def morning_long_file():
     """오늘(한국) 6~8시에 만든 긴 영상(7시 편)의 대본 파일 이름."""
     log = gw.load(ROOT / "life/data/long_log.json", []) or []
@@ -153,11 +166,11 @@ def stuck_queue(hours=2):
 # 예약을 창마다 30분 간격으로 여러 번 걸어 두고, 창 안에서 처음 도착한 실행만 올린다.
 # 창 밖에 늦게 도착한 실행은 올리지 않는다 (새벽·한낮 업로드 막기).
 WINDOWS = {"short": [("morning", 7, 11), ("evening", 18, 22)], "pair": [("morning", 7, 11), ("evening", 18, 22)],
-           "long": [("long", 6, 8)], "long2": [("long2", 9, 12)]}  # 긴 영상 7시·10시 (2026-12-08)
+           "long": [("long", 6, 8)], "long2": [("long2", 15, 17)]}  # 긴 영상 7시·오후 4시 (2026-12-13, 시간 텀)
 
 
 # 긴 영상은 이 시각 전에는 꺼내지 않는다 (2026-12-09: 타이머가 9시 21분에 다시 시작하며 10시 편을 바로 꺼내 9시 반에 올라간 일)
-EARLIEST = {"long": (6, 40), "long2": (9, 40)}
+EARLIEST = {"long": (6, 40), "long2": (15, 40)}
 
 
 def window(mode):
@@ -227,6 +240,9 @@ def main():
         return
     if mode in ("short", "pair") and recent_short():
         print("방금 다른 쇼츠가 올라가서 이번엔 건너뜀")
+        return
+    if mode == "long2" and longs_today() >= 2:
+        print("오늘 긴 영상 2편이 이미 올라감 — 건너뜀 (2026-12-13 10시 → 오후 4시로 옮긴 날 겹치지 않게)")
         return
     if mode in ("long", "long2"):
         allb = bank(LB)
