@@ -1307,5 +1307,19 @@
   "url": "https://youtube.com/shorts/d1amMzteKss",
   "privacy": "public",
   "comment_error": "댓글 실패 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"The specified video couldn't be found. Check the value of the \\u003ccode\\u003e\\u003ca href=\\\"/youtube/data/reference/rest/v3/commentThreads#CommentThrea"
+ },
+ {
+  "file": "20261214-0722.json",
+  "at": "2026-12-13 22:25",
+  "title": "일 잃은 딸에게 그러게 내가 뭐랬니, 한마디가 남긴 것",
+  "voice": "ko-KR-InJoonNeural",
+  "caption": "highlight",
+  "sub_cta": true,
+  "seconds": 46.3,
+  "ai_images": 4,
+  "video_id": "8oen10gMAGg",
+  "url": "https://youtube.com/shorts/8oen10gMAGg",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
