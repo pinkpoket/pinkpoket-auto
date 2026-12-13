@@ -852,5 +852,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261213-1152.json",
+  "at": "2026-12-13 02:53",
+  "title": "수산공익직불금 12월 중순 순차 지급, 어업인이 꼭 챙겨야 할 확인사항",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.9,
+  "ai_images": 0,
+  "video_id": "Oi42dK5vLBw",
+  "url": "https://youtube.com/shorts/Oi42dK5vLBw",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
