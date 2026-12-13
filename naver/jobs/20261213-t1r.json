@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a snowy airport runway at dawn seen through a large terminal window, soft pink and blue sky, snow-covered hills in the distance, calm and empty, wide view",
+   "stock": "snowy runway dawn"
+  },
+  {
+   "prompt": "close-up of a grey knit beanie and brown leather gloves resting on a wooden windowsill, snow falling softly outside, soft morning light, shallow depth of field",
+   "stock": "knit hat gloves window"
+  },
+  {
+   "prompt": "a train window view of wide snowy fields and bare birch trees under a pale blue winter sky, an empty brown seat in the soft foreground, afternoon light",
+   "stock": "train window snowy field"
+  }
+ ],
+ "coupang_keywords": []
+}
