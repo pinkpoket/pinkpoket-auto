@@ -878,5 +878,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261214-0626.json",
+  "at": "2026-12-13 21:28",
+  "title": "정년 65세 연장 연구부터 비만약 수입 3.3배까지, 오늘 출근길 꼭 확인할 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 32.0,
+  "ai_images": 0,
+  "video_id": "1fbMqDqpFrQ",
+  "url": "https://youtube.com/shorts/1fbMqDqpFrQ",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
