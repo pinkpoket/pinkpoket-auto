@@ -1,0 +1,50 @@
+{
+ "name": "삿포로 겨울 여행",
+ "tag": "#삿포로겨울여행시리즈",
+ "area": "해외",
+ "status": "진행 중",
+ "episodes": [
+  {
+   "no": 1,
+   "topic": "여행 준비 체크리스트(눈축제)",
+   "title": "삿포로 눈축제 2027 여행 준비, 꼭 챙길 체크리스트 6가지",
+   "date": "2026-12-05"
+  },
+  {
+   "no": 2,
+   "topic": "항공편·입국심사 준비",
+   "title": "삿포로 항공권과 입국심사 준비, 비짓재팬웹 등록까지 정리",
+   "date": "2026-12-13"
+  },
+  {
+   "no": 3,
+   "topic": "숙소 지역 고르는 법",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 4,
+   "topic": "공항·시내 교통",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 5,
+   "topic": "투어 종류·먹거리 정리",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 6,
+   "topic": "일정별 코스 짜기",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 7,
+   "topic": "겨울 날씨·옷차림과 눈길 안전",
+   "title": null,
+   "date": null
+  }
+ ]
+}
