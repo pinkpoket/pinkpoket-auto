@@ -1099,5 +1099,18 @@
   "url": "https://youtube.com/shorts/sk_oRzoQHx4",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261213-2023.json",
+  "at": "2026-12-13 11:26",
+  "title": "모르면 돈만 날리는 창문 뽁뽁이 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "OYqyUAuWXXo",
+  "url": "https://youtube.com/shorts/OYqyUAuWXXo",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
