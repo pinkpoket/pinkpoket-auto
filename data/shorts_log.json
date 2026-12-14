@@ -1124,5 +1124,18 @@
   "url": "https://youtube.com/shorts/RzLcPseNv4o",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261214-0921.json",
+  "at": "2026-12-14 00:24",
+  "title": "모르면 돈 벼락 맞는 수도 동파 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "aS6gf9NSiOI",
+  "url": "https://youtube.com/shorts/aS6gf9NSiOI",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
