@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a cozy hotel room window at night overlooking snowy city rooftops and warm glowing apartment lights, heavy snow falling, soft warm lamp light inside, eye-level wide view",
+   "stock": "snowy city night window"
+  },
+  {
+   "prompt": "close-up of a white electric kettle and two ceramic teacups on a wooden hotel desk beside a frosted window, soft blue winter dusk light outside, shallow depth of field",
+   "stock": "hotel tea winter"
+  },
+  {
+   "prompt": "a quiet snow-covered residential street at night lined with tall leafless trees and warm street lamps, fresh untouched snow, gentle snowfall, wide low-angle view",
+   "stock": "snow street night"
+  }
+ ],
+ "coupang_keywords": []
+}

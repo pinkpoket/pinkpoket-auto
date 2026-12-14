@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a spacious modern airport departure hall with tall glass walls and a parked white jet outside, polished floor reflecting soft morning sunlight, empty and calm, wide view",
+   "stock": "airport departure hall"
+  },
+  {
+   "prompt": "close-up of a dark grey zip travel pouch and a silver pen on a clean white desk beside a bright window, soft winter morning light, minimal composition, shallow depth of field",
+   "stock": "travel pouch desk"
+  },
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a bright apartment window with sheer curtains, light wooden floor, calm winter morning light, eye-level view",
+   "stock": "suitcase window"
+  }
+ ],
+ "coupang_keywords": []
+}
