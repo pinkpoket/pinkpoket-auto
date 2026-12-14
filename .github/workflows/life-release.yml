@@ -34,6 +34,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: 최신 main 으로 (앞 실행이 막 꺼낸 것을 보도록 — 2026-12-14 예약·타이머 두 실행이 같은 짝 쇼츠를 두 번 올림)
+        run: git fetch -q origin main && git reset -q --hard origin/main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
