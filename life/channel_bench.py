@@ -12,8 +12,9 @@ import sys
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HANDLE = os.environ["HANDLE"].strip().lstrip("@")
-OUT = os.path.join(ROOT, "analysis", "benchmark", "channels", re.sub(r"[^\w-]", "_", HANDLE))
+HANDLE = os.environ.get("HANDLE", "").strip().lstrip("@")
+CHANNEL_ID = os.environ.get("CHANNEL_ID", "").strip()  # 한글 핸들 대신 채널 ID 로 찾기 (2026-12-14)
+OUT = os.path.join(ROOT, "analysis", "benchmark", "channels", os.environ.get("OUT_NAME") or re.sub(r"[^\w-]", "_", HANDLE))
 TOP = int(os.environ.get("TOP", "8") or 8)
 
 
@@ -29,7 +30,7 @@ def main():
     h = {"Authorization": f"Bearer {tok}"}
     api = "https://www.googleapis.com/youtube/v3/"
     r = requests.get(api + "channels", headers=h, timeout=30, params={
-        "part": "snippet,statistics,contentDetails,brandingSettings", "forHandle": "@" + HANDLE}).json()
+        "part": "snippet,statistics,contentDetails,brandingSettings", **({"id": CHANNEL_ID} if CHANNEL_ID else {"forHandle": "@" + HANDLE})}).json()
     if not r.get("items"):
         print("채널을 못 찾음:", r); sys.exit(1)
     c = r["items"][0]

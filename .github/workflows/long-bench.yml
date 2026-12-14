@@ -1,0 +1,57 @@
+name: long-bench
+
+on:
+  # 긴 영상 채널 벤치마킹 (공개 정보만 읽음): analysis/benchmark/requests/<이름>.txt 에 채널 ID 한 줄을 올리면
+  # analysis/benchmark/channels/<이름>/ 에 영상 목록(조회수·길이·제목) + 조회수 상위 긴 영상 자막을 저장 (2026-12-14, 수면·사연 채널 준비)
+  push:
+    branches: [main]
+    paths: ["analysis/benchmark/requests/**"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -U requests yt-dlp
+      - name: 요청 파일마다 모으기
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TOP: "0"
+        run: |
+          for f in analysis/benchmark/requests/*.txt; do
+            name=$(basename "$f" .txt)
+            D="analysis/benchmark/channels/$name"
+            [ -f "$D/channel.json" ] && continue
+            CHANNEL_ID=$(head -1 "$f" | tr -d '[:space:]') OUT_NAME="$name" python -u life/channel_bench.py || continue
+            mkdir -p "$D/subs"
+            # 조회수 상위 긴 영상(3분 넘는 것) 6편 자막 — 사연 구성 분석용
+            for id in $(python -c "import json;v=json.load(open('$D/channel.json'))['videos'];s=sorted([x for x in v if x['seconds']>180],key=lambda x:-x['views']);print(' '.join(x['id'] for x in s[:6]))"); do
+              yt-dlp --skip-download --write-auto-subs --write-subs --sub-langs "ko.*,ko" --sub-format vtt \
+                -o "$D/subs/$id.%(ext)s" "https://www.youtube.com/watch?v=$id" 2>&1 | tail -2 || true
+            done
+            # 상위 영상 썸네일
+            mkdir -p "$D/thumbs"
+            for id in $(python -c "import json;v=json.load(open('$D/channel.json'))['videos'];s=sorted(v,key=lambda x:-x['views']);print(' '.join(x['id'] for x in s[:12]))"); do
+              curl -sf -o "$D/thumbs/$id.jpg" "https://i.ytimg.com/vi/$id/hqdefault.jpg" || true
+            done
+            ls "$D" "$D/subs" | head -40
+          done
+      - name: 저장
+        if: always()
+        run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add analysis/benchmark/channels
+          git diff --cached --quiet && exit 0
+          git commit -m "긴 영상 채널 벤치마킹 자료"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
