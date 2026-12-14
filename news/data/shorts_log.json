@@ -891,5 +891,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261214-1126.json",
+  "at": "2026-12-14 02:28",
+  "title": "고양시 쓰레기 종량제봉투 가격 6% 인상, 내년 1월 1일 시행 전 알아둘 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 26.3,
+  "ai_images": 0,
+  "video_id": "DpJGgclo9Fk",
+  "url": "https://youtube.com/shorts/DpJGgclo9Fk",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
