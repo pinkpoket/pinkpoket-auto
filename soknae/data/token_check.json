@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-15 11:51",
+ "want": "UCtGsooIDqaaBxr8mEaM_gzQ",
+ "scopes": [
+  "https://www.googleapis.com/auth/yt-analytics.readonly",
+  "https://www.googleapis.com/auth/youtube.upload",
+  "https://www.googleapis.com/auth/youtube.force-ssl"
+ ],
+ "channels": [
+  {
+   "id": "UCtGsooIDqaaBxr8mEaM_gzQ",
+   "title": "인생속내",
+   "videos": "0",
+   "subscribers": "15"
+  }
+ ],
+ "ok": true
+}
