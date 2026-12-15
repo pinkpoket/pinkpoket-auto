@@ -255,6 +255,8 @@ def gemini_tts(text, voice, dst):
                 last = str(e); continue
             if r.status_code == 404:
                 continue
+            if r.status_code == 402:  # 선불 크레딧이 다 떨어짐 → 대본을 그대로 두고 다음에 (2026-12-15)
+                raise QuotaError(f"제미나이 선불 크레딧 없음 (AI Studio에서 충전 필요): {r.text[:200]}")
             if r.status_code == 429:
                 last = r.text[:300]
                 if "PerDay" in r.text or "per day" in r.text.lower():
