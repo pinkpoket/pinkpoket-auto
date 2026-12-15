@@ -1,0 +1,12 @@
+{
+ "01_선희_기본": "ok",
+ "02_선희_느리고낮게": "ok",
+ "03_다국어_에바": "ok",
+ "04_다국어_엠마": "ok",
+ "05_다국어_세라피나": "실패: No audio was received. Please verify that your parameters are correct.",
+ "06_다국어_비비안": "실패: No audio was received. Please verify that your parameters are correct.",
+ "07_제미나이_가크룩스_성숙": "ok (gemini-2.5-flash-preview-tts)",
+ "08_제미나이_술라팟_따뜻": "ok (gemini-2.5-flash-preview-tts)",
+ "09_제미나이_아케르나르_부드러움": "ok (gemini-2.5-flash-preview-tts)",
+ "10_제미나이_코레_단단": "ok (gemini-2.5-flash-preview-tts)"
+}
