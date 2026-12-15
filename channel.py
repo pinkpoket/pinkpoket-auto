@@ -176,6 +176,30 @@ PROFILES = {
                    "gradients": [((255, 250, 220), (245, 230, 160)), ((252, 246, 214), (236, 222, 170)),
                                  ((250, 244, 220), (230, 215, 170))]},
     },
+    # 다섯 번째 채널: 인생속내 (2026-12-15, 옛 달빛 안부 라디오 → 시니어 사연 오디오북, soknae/ 폴더, 다른 구글 계정 dalbitanbu)
+    "soknae": {
+        "name": "인생속내",
+        "base": "soknae",
+        "blog_home": "",
+        "yt_link_text": "",
+        "author_box": "",
+        "default_notice": "",
+        "items_title": "",
+        "image_style": "",
+        "shorts_style": "warm calm scenery, no people, no text",
+        "shorts_default_bg": "warm lamp light at night",
+        "shorts_signature": "인생속내",
+        "shorts_outro": "",
+        "shorts_outro_bg": "",
+        "comment_fallback": "",
+        "yt_category": "24",  # 엔터테인먼트 (달빛라디오와 같은 분류)
+        "voice": "ko-KR-SunHiNeural", "tts_rate": "+0%", "tts_pitch": "-2Hz",
+        "senior_audio": True,
+        # 팥색·크림 (프로필 사진·배너와 같은 색)
+        "colors": {"accent": (140, 31, 43), "bar": (140, 31, 43), "hook_bg": (140, 31, 43),
+                   "hook_text": (246, 236, 217), "hi_text": (255, 214, 120), "hi_stroke": (0, 0, 0),
+                   "gradients": [((40, 20, 22), (20, 12, 12))]},
+    },
 }
 
 CHANNEL = os.environ.get("CHANNEL", "").strip() or "salim"

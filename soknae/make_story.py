@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""인생속내 사연 오디오북(가로 16:9, 약 1시간) 자동 제작 + 유튜브 업로드 (2026-12-15 시작).
+
+화면 (2026-12-15 핑포 결정: 장면 사진 없이 큰 자막 위주, 달빛라디오 화면 참고):
+  짙은 바탕 가운데에 지금 읽는 문장을 아주 큰 글씨로, 아래 팥색 띠에 로고 + 오늘 사연 제목 고정.
+  따옴표 대사는 연노랑 글씨. 진행자 얼굴·AI 인물은 넣지 않는다.
+
+soknae/queue/*.json 대본 (형식은 soknae/GUIDE.md):
+{
+  "title": "유튜브 제목 (한 문장 훅)",
+  "thumb_lines": ["썸네일 1줄", ... 5줄],
+  "hook": ["영상 맨 앞 2~4문장 (절정 장면 미리 듣기)"],
+  "parts": [{"title": "목차 이름", "sentences": ["한 문장씩", ...]}],
+  "outro": ["마무리 문장", ...],
+  "description": "설명 (목차·구독·창작 안내는 봇이 붙임)",
+  "tags": ["..."],
+  "comment": "고정 댓글"
+}
+"""
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import wave
+from concurrent.futures import ThreadPoolExecutor
+
+os.environ.setdefault("CHANNEL", "soknae")
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(REPO, "shorts"))
+sys.path.insert(0, REPO)
+import make_short as ms  # noqa: E402
+import channel as ch  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+W, H, FPS = 1920, 1080, 15
+QUEUE = os.path.join(REPO, os.environ["STORY_QUEUE"]) if os.environ.get("STORY_QUEUE") else os.path.join(HERE, "queue")
+DONE = os.path.join(HERE, "done")
+WORK = os.path.join(HERE, "_work")
+OUT = os.path.join(HERE, "_out")
+PREVIEW = os.path.join(REPO, os.environ.get("PREVIEW_DIR") or "soknae/data/preview")
+LOG = os.path.join(HERE, "data", "story_log.json")
+ICON = os.path.join(HERE, "brand", "icon.png")
+VOICE = ch.P.get("voice", "ko-KR-SunHiNeural")
+
+BG = (20, 15, 15)
+RED = (140, 31, 43)
+GOLD = (204, 153, 66)
+CREAM = (246, 236, 217)
+WHITE = (250, 248, 244)
+QUOTE = (255, 222, 140)   # 따옴표 대사
+SENT_PAD = 0.45           # 문장 사이 쉬는 시간(초)
+PART_PAD = 1.6            # 목차가 바뀔 때 쉬는 시간
+END_SECS = 15.0           # 마지막 멘트 뒤 최종 화면 자리
+
+GREETING = "인생속내입니다."
+SUB_OPEN = "구독 한 번 눌러 주시면 매일 밤 새 사연으로 찾아뵙겠습니다."
+SUB_LINE = "오늘 이야기가 마음에 닿으셨다면 구독과 좋아요 눌러 주세요. 매일 밤 새 사연으로 찾아뵙겠습니다."
+SUB_TEXT = "🔔 구독과 좋아요 눌러 주시면 매일 밤 새 사연으로 찾아뵙겠습니다."
+NOTICE = ("※ 이 채널의 사연은 실제 인물·사건과 관계없는 창작 이야기입니다.\n"
+          "※ AI 음성을 사용해 만들었습니다.\n📩 문의: dalbitanbu@gmail.com")
+
+FONT_BLACK = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
+FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+
+
+def kfont(path, size):
+    for idx in range(10):
+        try:
+            f = ImageFont.truetype(path, size, index=idx)
+            if "KR" in " ".join(f.getname()):
+                return f
+        except Exception:  # noqa: BLE001
+            break
+    return ms.font(size)
+
+
+def wrap(d, text, f, max_w):
+    toks = text.split()
+    return [" ".join(toks[k] for k in line) for line in ms.wrap_tokens(d, toks, f, max_w)]
+
+
+# ---------------------------------------------------------------- 화면
+
+def base_frame(title):
+    """영상 내내 같은 바탕: 짙은 바탕 + 아래 팥색 띠(로고 + 오늘 사연 제목)."""
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    top = 830
+    d.rectangle([0, top, W, H], fill=RED)
+    d.rectangle([0, top, W, top + 6], fill=GOLD)
+    try:
+        ic = Image.open(ICON).convert("RGB").resize((200, 200), Image.LANCZOS)
+        mask = Image.new("L", (200, 200), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, 199, 199], fill=255)
+        img.paste(ic, (50, top + 26), mask)
+    except Exception:  # noqa: BLE001
+        pass
+    fb = kfont(FONT_BOLD, 40)
+    d.text((290, top + 34), "인생속내 · 오늘의 사연", font=fb, fill=GOLD)
+    ft = kfont(FONT_BOLD, 54)
+    lines = wrap(d, title, ft, W - 340)[:2]
+    if len(wrap(d, title, ft, W - 340)) > 2:
+        lines[-1] = lines[-1].rstrip(" .…") + "…"
+    y = top + 96
+    for ln in lines:
+        d.text((290, y), ln, font=ft, fill=CREAM)
+        y += 70
+    return img
+
+
+def text_frame(base, sentence, out):
+    img = base.copy()
+    d = ImageDraw.Draw(img)
+    color = QUOTE if any(q in sentence for q in "\"“”") else WHITE
+    for size in (100, 88, 76, 66):
+        f = kfont(FONT_BLACK, size)
+        lines = wrap(d, sentence, f, W - 200)
+        if len(lines) <= 3:
+            break
+    lh = int(f.size * 1.42)
+    y = (830 - lh * len(lines)) // 2 - 10
+    for ln in lines:
+        tw = d.textlength(ln, font=f)
+        d.text(((W - tw) / 2, y), ln, font=f, fill=color)
+        y += lh
+    img.save(out, compress_level=1)
+
+
+def end_frame(base, out):
+    img = base.copy()
+    d = ImageDraw.Draw(img)
+    f = kfont(FONT_BLACK, 92)
+    for i, (t, c) in enumerate((("오늘도 함께해 주셔서", WHITE), ("고맙습니다", QUOTE))):
+        tw = d.textlength(t, font=f)
+        d.text(((W - tw) / 2, 250 + i * 140), t, font=f, fill=c)
+    fs = kfont(FONT_BOLD, 50)
+    t = "구독과 좋아요로 인생속내를 응원해 주세요"
+    d.text(((W - d.textlength(t, font=fs)) / 2, 600), t, font=fs, fill=GOLD)
+    img.save(out, compress_level=1)
+
+
+THUMB_COLORS = [(170, 20, 30), (20, 20, 20), (20, 50, 160), (20, 105, 50), (170, 20, 30)]
+
+
+def thumbnail(lines, out):
+    """흰 바탕 굵은 글씨 5줄 (줄마다 색), 오른쪽 아래 작은 로고."""
+    TW, TH = 1280, 720
+    img = Image.new("RGB", (TW, TH), (253, 251, 246))
+    d = ImageDraw.Draw(img)
+    lines = [x for x in lines if x.strip()][:5]
+    n = max(1, len(lines))
+    slot = (TH - 40) / n
+    size = int(slot * 0.82)
+    for ln in lines:  # 가장 긴 줄이 폭에 맞을 때까지 줄임 (모든 줄 같은 크기)
+        while size > 40 and d.textlength(ln, font=kfont(FONT_BLACK, size)) > TW - 60:
+            size -= 2
+    f = kfont(FONT_BLACK, size)
+    y = 20 + (slot - size * 1.15) / 2
+    for i, ln in enumerate(lines):
+        tw = d.textlength(ln, font=f)
+        d.text(((TW - tw) / 2, y), ln, font=f, fill=THUMB_COLORS[i % len(THUMB_COLORS)])
+        y += slot
+    try:
+        ic = Image.open(ICON).convert("RGB").resize((96, 96), Image.LANCZOS)
+        mask = Image.new("L", (96, 96), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, 95, 95], fill=255)
+        img.paste(ic, (TW - 108, TH - 108), mask)
+    except Exception:  # noqa: BLE001
+        pass
+    img.save(out, quality=92)
+
+
+# ---------------------------------------------------------------- 소리
+
+def to_wav(src, dst):
+    ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", dst])
+
+
+def build(script, out_path):
+    shutil.rmtree(WORK, ignore_errors=True)
+    os.makedirs(WORK, exist_ok=True)
+    # 1) 문장 목록: (문장, 뒤에 쉴 초, 목차 시작 표시)
+    items = []
+    hook = [x for x in script.get("hook", []) if x.strip()]
+    for s in hook:
+        items.append([s, SENT_PAD, None])
+    for s in (GREETING, SUB_OPEN):
+        items.append([s, SENT_PAD, None])
+    if items:
+        items[-1][1] = PART_PAD
+    for p in script["parts"]:
+        sents = [x.strip() for x in p["sentences"] if x.strip()]
+        for k, s in enumerate(sents):
+            items.append([s, PART_PAD if k == len(sents) - 1 else SENT_PAD, p["title"] if k == 0 else None])
+    outro = [x for x in script.get("outro", []) if x.strip()]
+    if not any("구독" in x for x in outro):
+        outro.append(SUB_LINE)
+    for s in outro:
+        items.append([s, SENT_PAD, None])
+    print(f"[대본] 문장 {len(items)}개, 글자 {sum(len(i[0]) for i in items):,}자")
+
+    # 2) 음성 (문장마다) → wav
+    def speak(i):
+        mp3 = os.path.join(WORK, f"a{i:04d}.mp3")
+        wav = os.path.join(WORK, f"a{i:04d}.wav")
+        ms.tts(items[i][0], VOICE, mp3)
+        to_wav(mp3, wav)
+        return wav
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        wavs = list(ex.map(speak, range(len(items))))
+    print(f"[음성] {len(wavs)}개 {time.time() - t0:.0f}초")
+
+    # 3) 이어 붙이기 (샘플 단위로 정확한 시간표)
+    rate = 24000
+    audio = os.path.join(WORK, "voice.wav")
+    times, marks, t = [], [], 0.0
+    with wave.open(audio, "wb") as wo:
+        wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
+        for (text, pad, mark), wv in zip(items, wavs):
+            with wave.open(wv, "rb") as wi:
+                frames = wi.readframes(wi.getnframes())
+            n = len(frames) // 2
+            if mark:
+                marks.append((t, mark))
+            wo.writeframes(frames)
+            wo.writeframes(b"\x00\x00" * int(pad * rate))
+            dur = (n + int(pad * rate)) / rate
+            times.append(dur)
+            t += dur
+        wo.writeframes(b"\x00\x00" * int(END_SECS * rate))
+    total = t + END_SECS
+    print(f"[소리] {total / 60:.1f}분")
+
+    # 4) 화면: 문장마다 그림 한 장, 보여 줄 시간만큼
+    base = base_frame(script["title"])
+    lst = os.path.join(WORK, "frames.txt")
+    def draw(i):
+        png = os.path.join(WORK, f"f{i:04d}.png")
+        text_frame(base, items[i][0], png)
+        return png
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        pngs = list(ex.map(draw, range(len(items))))
+    endp = os.path.join(WORK, "end.png")
+    end_frame(base, endp)
+    with open(lst, "w") as f:
+        for png, dur in zip(pngs, times):
+            f.write(f"file '{png}'\nduration {dur:.4f}\n")
+        f.write(f"file '{endp}'\nduration {END_SECS:.4f}\nfile '{endp}'\n")
+    t0 = time.time()
+    ms.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
+            "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
+            "-crf", "28", "-g", str(FPS * 10), "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+            "-t", f"{total:.2f}", "-movflags", "+faststart", out_path])
+    print(f"[영상] {time.time() - t0:.0f}초, {os.path.getsize(out_path) / 1e6:.0f}MB")
+    ms.master_audio(out_path)
+    thumb = os.path.join(WORK, "thumb.jpg")
+    thumbnail(script.get("thumb_lines") or [script["title"]], thumb)
+    return ms.duration(out_path), marks, thumb, pngs
+
+
+def stamp(sec):
+    sec = int(sec)
+    return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60}:{sec % 60:02d}"
+
+
+def description(script, marks):
+    lines = [script.get("description", "").strip(), "", "📌 목차", "0:00 시작"]
+    lines += [f"{stamp(t)} {title}" for t, title in marks]
+    lines += ["", SUB_TEXT, "", NOTICE]
+    tags = " ".join("#" + x.lstrip("#").replace(" ", "") for x in script.get("tags", [])[:12])
+    if tags:
+        lines += ["", tags]
+    return "\n".join(lines).strip()
+
+
+def comment(script):
+    body = (script.get("comment") or "").strip()
+    return body + "\n\n" + SUB_TEXT
+
+
+def set_thumbnail(vid, path):
+    tok = ms.yt_access_token()
+    with open(path, "rb") as f:
+        r = ms.requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                             headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, data=f, timeout=60)
+    if r.status_code >= 300:
+        raise RuntimeError(f"썸네일 실패 {r.status_code}: {r.text[:200]}")
+
+
+def log(entry):
+    data = json.load(open(LOG, encoding="utf-8")) if os.path.exists(LOG) else []
+    data.append(entry)
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    json.dump(data[-300:], open(LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def save_preview(name, video, thumb, pngs, desc):
+    """미리보기: 썸네일 + 화면 4장 + 앞부분 3분 영상 + 설명란 (전체 영상은 Actions 보관함)."""
+    os.makedirs(PREVIEW, exist_ok=True)
+    shutil.copy(thumb, os.path.join(PREVIEW, f"{name}-thumb.jpg"))
+    for k, i in enumerate([0, len(pngs) // 3, len(pngs) * 2 // 3, len(pngs) - 1]):
+        Image.open(pngs[i]).convert("RGB").resize((960, 540), Image.LANCZOS).save(
+            os.path.join(PREVIEW, f"{name}-screen{k + 1}.jpg"), quality=85)
+    ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-t", "180", "-c", "copy",
+            os.path.join(PREVIEW, f"{name}-first3min.mp4")])
+    open(os.path.join(PREVIEW, f"{name}-description.txt"), "w", encoding="utf-8").write(desc)
+
+
+def main():
+    os.makedirs(DONE, exist_ok=True)
+    os.makedirs(OUT, exist_ok=True)
+    files = sorted(glob.glob(os.path.join(QUEUE, "*.json")))
+    if not files:
+        print("대기 중인 사연 대본 없음")
+        return 0
+    failed = 0
+    for path in files[:1]:  # 한 번에 한 편
+        name = os.path.splitext(os.path.basename(path))[0]
+        entry = {"file": os.path.basename(path), "at": time.strftime("%Y-%m-%d %H:%M")}
+        try:
+            script = json.load(open(path, encoding="utf-8"))
+            entry["title"] = script["title"]
+            video = os.path.join(OUT, f"{name}.mp4")
+            secs, marks, thumb, pngs = build(script, video)
+            entry["seconds"] = round(secs, 1)
+            desc = description(script, marks)
+            print(f"[완성] {name}: {secs / 60:.1f}분, 목차 {len(marks)}개")
+            if os.environ.get("DRY_RUN") == "1":
+                save_preview(name, video, thumb, pngs, desc)
+                print(desc)
+                continue
+            vid, privacy = ms.yt_upload(video, script["title"], desc, script.get("tags", []), shorts=False)
+            entry.update(video_id=vid, url=f"https://youtu.be/{vid}", privacy=privacy)
+            print(f"[유튜브] 업로드 완료 ({privacy}): https://youtu.be/{vid}")
+            try:
+                set_thumbnail(vid, thumb)
+            except Exception as e:  # noqa: BLE001
+                entry["thumb_error"] = str(e)[:200]
+                print(f"[썸네일] {e}")
+            if privacy == "public":
+                try:
+                    ms.yt_comment(vid, comment(script))
+                except Exception as e:  # noqa: BLE001
+                    print(f"[댓글] {e}")
+            shutil.move(path, os.path.join(DONE, os.path.basename(path)))
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            entry["error"] = str(e)[:400]
+            print(f"[실패] {name}: {e}")
+        log(entry)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
