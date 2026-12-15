@@ -228,7 +228,7 @@ GEMINI_MODELS = ("gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini
 GEMINI_STYLE = ("다음 글을 예순 후반의 한국 여성이 라디오에서 자기 인생 이야기를 들려주듯 읽어 주세요. "
                 "차분하고 따뜻하게, 조금 느리게, 한 줄이 끝날 때마다 자연스럽게 잠깐 쉬면서 읽어 주세요. "
                 "따옴표 안의 말은 그 사람 말투를 살려서 읽고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
-CHUNK_CHARS = 900   # 한 번에 읽힐 글자 수 (약 3분)
+CHUNK_CHARS = 1800  # 한 번에 읽힐 글자 수 (약 5분, 요청 수를 줄이려고 — 한 번에 최대 약 8분까지 가능)
 
 
 class QuotaError(RuntimeError):
@@ -238,7 +238,8 @@ class QuotaError(RuntimeError):
 def gemini_tts(text, voice, dst):
     """글 한 덩어리 → 24kHz wav. 하루 한도가 끝나면 QuotaError."""
     import base64
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    # 목소리 전용 유료 키가 있으면 그걸 쓴다 (블로그 글쓰기 무료 키와 따로, 2026-12-15)
+    key = (os.environ.get("GEMINI_TTS_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY 없음")
     body = {"contents": [{"parts": [{"text": GEMINI_STYLE + "\n\n" + text}]}],
