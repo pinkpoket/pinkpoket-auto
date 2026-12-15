@@ -1,0 +1,34 @@
+name: soknae-check
+
+on:
+  # 인생속내 유튜브 연결(토큰) 확인 — soknae/data/check_request.txt 를 올리면 실행 (2026-12-15)
+  push:
+    branches: [main]
+    paths: ["soknae/data/check_request.txt"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: 연결 확인
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.SOKNAE_YOUTUBE_REFRESH_TOKEN }}
+        run: python -u soknae/check_token.py
+      - name: 저장
+        if: always()
+        run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add soknae/data/token_check.json
+          git diff --cached --quiet && exit 0
+          git commit -m "인생속내 연결 확인 결과"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
