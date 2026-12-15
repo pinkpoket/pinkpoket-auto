@@ -1362,5 +1362,18 @@
   "url": "https://youtube.com/shorts/xUgEbDDMdSc",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261215-1221.json",
+  "at": "2026-12-15 03:22",
+  "title": "말 한마디로 어디서나 대접받는 어른의 말버릇 10가지",
+  "voice": "ko-KR-InJoonNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "FCGZ6tgKOXQ",
+  "url": "https://youtube.com/shorts/FCGZ6tgKOXQ",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
