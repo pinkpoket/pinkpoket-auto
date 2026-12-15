@@ -1,0 +1,79 @@
+name: soknae-make
+
+on:
+  # 인생속내 사연 오디오북: soknae/queue/ 에 대본이 올라오면 제작 + 업로드,
+  # soknae/preview/ 에 올리면 업로드 없이 미리보기만 (썸네일·화면·앞 3분 → soknae/data/preview/, 전체 영상은 Actions 보관함 3일)
+  push:
+    branches: [main]
+    paths: ["soknae/queue/**", "soknae/preview/**"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: soknae-make
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CHANNEL: soknae
+    steps:
+      - uses: actions/checkout@v4
+      - name: 최신 main 으로
+        run: git fetch -q origin main && git reset -q --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 도구 설치 (무료)
+        timeout-minutes: 15
+        run: |
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=120"
+          export DEBIAN_FRONTEND=noninteractive
+          for i in 1 2 3; do
+            timeout 240 sudo -E apt-get $APT update -q && \
+            timeout 400 sudo -E apt-get $APT install -y -q ffmpeg fonts-noto-cjk fonts-noto-cjk-extra > /tmp/apt.log 2>&1 && break
+            tail -20 /tmp/apt.log || true; sleep 10
+          done
+          pip install -q edge-tts==7.3.1 requests pillow
+      - name: 미리보기인지 확인
+        id: m
+        run: |
+          if ls soknae/preview/*.json >/dev/null 2>&1; then echo "preview=1" >> $GITHUB_OUTPUT; else echo "preview=0" >> $GITHUB_OUTPUT; fi
+      - name: 미리보기 만들기 (업로드 안 함)
+        if: steps.m.outputs.preview == '1'
+        env:
+          DRY_RUN: "1"
+          STORY_QUEUE: soknae/preview
+          PREVIEW_DIR: soknae/data/preview
+        run: python -u soknae/make_story.py
+      - name: 만들기 + 인생속내 채널 업로드
+        if: steps.m.outputs.preview == '0'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.SOKNAE_YOUTUBE_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: "UCtGsooIDqaaBxr8mEaM_gzQ"
+          YT_PRIVACY: ${{ vars.SOKNAE_PRIVACY || 'private' }}
+        run: python -u soknae/make_story.py
+      - name: 전체 영상 보관 (3일)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soknae-video
+          path: soknae/_out/*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: 기록 저장
+        if: always()
+        run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          if [ "${{ steps.m.outputs.preview }}" = "1" ]; then mkdir -p soknae/preview_done && git mv -k soknae/preview/*.json soknae/preview_done/ 2>/dev/null || true; fi
+          git add -A soknae/data soknae/queue soknae/done soknae/preview soknae/preview_done 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "인생속내 제작 기록"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done

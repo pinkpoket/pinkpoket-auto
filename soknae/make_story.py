@@ -156,7 +156,7 @@ def thumbnail(lines, out):
     slot = (TH - 40) / n
     size = int(slot * 0.82)
     for ln in lines:  # 가장 긴 줄이 폭에 맞을 때까지 줄임 (모든 줄 같은 크기)
-        while size > 40 and d.textlength(ln, font=kfont(FONT_BLACK, size)) > TW - 60:
+        while size > 40 and d.textlength(ln, font=kfont(FONT_BLACK, size)) > TW - 190:
             size -= 2
     f = kfont(FONT_BLACK, size)
     y = 20 + (slot - size * 1.15) / 2
@@ -165,10 +165,10 @@ def thumbnail(lines, out):
         d.text(((TW - tw) / 2, y), ln, font=f, fill=THUMB_COLORS[i % len(THUMB_COLORS)])
         y += slot
     try:
-        ic = Image.open(ICON).convert("RGB").resize((96, 96), Image.LANCZOS)
-        mask = Image.new("L", (96, 96), 0)
-        ImageDraw.Draw(mask).ellipse([0, 0, 95, 95], fill=255)
-        img.paste(ic, (TW - 108, TH - 108), mask)
+        ic = Image.open(ICON).convert("RGB").resize((84, 84), Image.LANCZOS)
+        mask = Image.new("L", (84, 84), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, 83, 83], fill=255)
+        img.paste(ic, (TW - 94, 10), mask)
     except Exception:  # noqa: BLE001
         pass
     img.save(out, quality=92)
