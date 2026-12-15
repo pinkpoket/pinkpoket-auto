@@ -1,0 +1,28 @@
+name: fetch-frames
+
+on:
+  # 영상 화면 확인용: analysis/frames/request.txt 의 영상 ID 마다 유튜브 자동 장면 사진(25·50·75%)을 받아 저장 (2026-12-15)
+  push:
+    branches: [main]
+    paths: ["analysis/frames/request.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for id in $(cat analysis/frames/request.txt); do
+            for n in hq1 hq2 hq3 maxresdefault; do curl -sf -o "analysis/frames/$id-$n.jpg" "https://i.ytimg.com/vi/$id/$n.jpg" || true; done
+          done
+          ls -la analysis/frames
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add analysis/frames
+          git diff --cached --quiet && exit 0
+          git commit -m "영상 장면 사진"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
