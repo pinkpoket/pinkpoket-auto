@@ -904,5 +904,31 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261215-0647.json",
+  "at": "2026-12-15 02:55",
+  "title": "1호선 운행 중단부터 정년 65세 연구까지, 오늘 출근길 꼭 확인할 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 31.9,
+  "ai_images": 0,
+  "video_id": "guJJidc2OAM",
+  "url": "https://youtube.com/shorts/guJJidc2OAM",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
+ },
+ {
+  "file": "20261215-1153.json",
+  "at": "2026-12-15 02:55",
+  "title": "신한은행 소상공인 고금리 대출 이자환급 확대, 지원 대상과 확인사항 정리",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.5,
+  "ai_images": 0,
+  "video_id": "dyiCIaXmmTc",
+  "url": "https://youtube.com/shorts/dyiCIaXmmTc",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
