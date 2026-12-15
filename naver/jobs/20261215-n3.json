@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A clean small white tiled bathroom in a studio apartment with a plain ceiling exhaust fan, a folded white towel on a rack, bright soft daylight, fresh and airy, wide shot",
+   "stock": "clean bathroom"
+  },
+  {
+   "prompt": "Close-up of a plain white square ceiling exhaust fan grille set in a white bathroom ceiling, soft light, sharp detail, minimal, plain, no logo",
+   "stock": "bathroom fan"
+  },
+  {
+   "prompt": "Top-down view of a dry cotton bath mat and neatly rolled white towels on a small wooden stool on light gray bathroom tiles, soft light, plain, unlabeled",
+   "stock": "bath towels"
+  }
+ ],
+ "coupang_keywords": []
+}
