@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a cozy small hotel room with a single warm bedside lamp and a neatly made white bed, snow falling outside the window, evening, wide interior view",
+   "stock": "cozy hotel room winter"
+  },
+  {
+   "prompt": "a white wall radiator beneath a frosted window in a clean bright room, soft winter morning light, close-up",
+   "stock": "radiator window winter"
+  },
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright on a wooden floor beside a neatly made bed, warm lamp light, snowy evening outside the window",
+   "stock": "suitcase hotel room"
+  }
+ ],
+ "coupang_keywords": []
+}
