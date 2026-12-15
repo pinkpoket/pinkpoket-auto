@@ -1389,5 +1389,19 @@
   "url": "https://youtube.com/shorts/r4gr-K0nsAc",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261216-0721.json",
+  "at": "2026-12-15 22:22",
+  "title": "너밖에 없다는 말이 오히려 자식을 멀어지게 합니다",
+  "voice": "ko-KR-InJoonNeural",
+  "caption": "highlight",
+  "sub_cta": true,
+  "seconds": 49.1,
+  "ai_images": 4,
+  "video_id": "USnH5HXE1N0",
+  "url": "https://youtube.com/shorts/USnH5HXE1N0",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
