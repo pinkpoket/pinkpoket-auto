@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide frozen river valley covered in fresh snow surrounded by low forested mountains on a clear bright winter morning, wide landscape view",
+   "stock": "frozen river winter"
+  },
+  {
+   "prompt": "long icicles hanging from a wooden roof eave glittering in bright winter sunlight, blue sky behind, close-up",
+   "stock": "icicles sunlight"
+  },
+  {
+   "prompt": "a steel thermos and two ceramic mugs on a wooden picnic table under a snow-covered wooden pavilion roof, frozen river softly blurred behind, winter afternoon",
+   "stock": "winter thermos pavilion"
+  }
+ ],
+ "coupang_keywords": []
+}

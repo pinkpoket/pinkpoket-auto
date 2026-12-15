@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a cozy hotel room at night with warm bedside lamp light and a large window showing gently falling snow outside, wide interior view",
+   "stock": "cozy hotel room snow"
+  },
+  {
+   "prompt": "steam rising from a white bathtub filled with hot water in a bright clean bathroom, soft winter morning light through a frosted window, close-up",
+   "stock": "hot bath steam"
+  },
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a neatly made bed in a warm-lit room, snowy rooftops visible through the window, evening",
+   "stock": "suitcase hotel bed"
+  }
+ ],
+ "coupang_keywords": []
+}
