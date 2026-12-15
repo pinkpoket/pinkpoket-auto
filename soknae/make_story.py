@@ -198,6 +198,151 @@ def to_wav(src, dst):
     ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", dst])
 
 
+def edge_voice(items, audio, rate, voice):
+    """무료 edge-tts: 문장마다 따로 만들어 샘플 단위로 이어 붙인다 (정확한 시간표)."""
+    def speak(i):
+        mp3 = os.path.join(WORK, f"a{i:04d}.mp3")
+        wav = os.path.join(WORK, f"a{i:04d}.wav")
+        ms.tts(items[i][0], voice, mp3)
+        to_wav(mp3, wav)
+        return wav
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        wavs = list(ex.map(speak, range(len(items))))
+    print(f"[음성] edge {len(wavs)}개 {time.time() - t0:.0f}초")
+    times = []
+    with wave.open(audio, "wb") as wo:
+        wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
+        for it, wv in zip(items, wavs):
+            with wave.open(wv, "rb") as wi:
+                frames = wi.readframes(wi.getnframes())
+            wo.writeframes(frames)
+            wo.writeframes(b"\x00\x00" * int(it[1] * rate))
+            times.append((len(frames) // 2 + int(it[1] * rate)) / rate)
+        wo.writeframes(b"\x00\x00" * int(END_SECS * rate))
+    return times
+
+
+# ---------------------------------------------------------------- 제미나이 목소리 (2026-12-15 핑포 선택: 7번 Gacrux 성숙)
+GEMINI_MODELS = ("gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-2.5-pro-preview-tts")
+GEMINI_STYLE = ("다음 글을 예순 후반의 한국 여성이 라디오에서 자기 인생 이야기를 들려주듯 읽어 주세요. "
+                "차분하고 따뜻하게, 조금 느리게, 한 줄이 끝날 때마다 자연스럽게 잠깐 쉬면서 읽어 주세요. "
+                "따옴표 안의 말은 그 사람 말투를 살려서 읽고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
+CHUNK_CHARS = 900   # 한 번에 읽힐 글자 수 (약 3분)
+
+
+class QuotaError(RuntimeError):
+    pass
+
+
+def gemini_tts(text, voice, dst):
+    """글 한 덩어리 → 24kHz wav. 하루 한도가 끝나면 QuotaError."""
+    import base64
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY 없음")
+    body = {"contents": [{"parts": [{"text": GEMINI_STYLE + "\n\n" + text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    last = ""
+    for attempt in range(8):
+        for model in GEMINI_MODELS:
+            try:
+                r = ms.requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                                     json=body, timeout=300)
+            except Exception as e:  # noqa: BLE001
+                last = str(e); continue
+            if r.status_code == 404:
+                continue
+            if r.status_code == 429:
+                last = r.text[:300]
+                if "PerDay" in r.text or "per day" in r.text.lower():
+                    raise QuotaError(f"제미나이 하루 한도: {last}")
+                break  # 분당 한도 → 잠시 쉬고 다시
+            try:
+                part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                pcm = base64.b64decode(part["data"])
+                with wave.open(dst, "wb") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+                return dst
+            except Exception:  # noqa: BLE001
+                last = f"{r.status_code} {r.text[:300]}"
+        time.sleep(35)
+    raise RuntimeError(f"제미나이 음성 실패: {last}")
+
+
+def silences(wav):
+    """(시작, 끝) 조용한 구간들."""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "silencedetect=noise=-38dB:d=0.22", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    out, st = [], None
+    for ln in p.stderr.splitlines():
+        if "silence_start:" in ln:
+            st = float(ln.split("silence_start:")[1].split()[0])
+        elif "silence_end:" in ln and st is not None:
+            out.append((max(0.0, st), float(ln.split("silence_end:")[1].split()[0])))
+            st = None
+    return out
+
+
+def split_times(wav, sents, rate):
+    """덩어리 음성을 문장 n개로 나눌 시간: 가장 긴 쉼 n-1곳 → 모자라면 글자 수 비율."""
+    with wave.open(wav, "rb") as wi:
+        dur = wi.getnframes() / rate
+    n = len(sents)
+    if n == 1:
+        return [dur]
+    sil = [x for x in silences(wav) if 0.3 < (x[0] + x[1]) / 2 < dur - 0.3]
+    cuts = sorted(sorted(sil, key=lambda x: -(x[1] - x[0]))[:n - 1], key=lambda x: x[0])
+    if len(cuts) == n - 1:
+        pts = [(a + b) / 2 for a, b in cuts]
+    else:  # 쉼을 다 못 찾으면 글자 수 비율로
+        tot = sum(len(x) for x in sents)
+        acc, pts = 0, []
+        for x in sents[:-1]:
+            acc += len(x)
+            pts.append(dur * acc / tot)
+    edges = [0.0] + pts + [dur]
+    return [edges[k + 1] - edges[k] for k in range(n)]
+
+
+def gemini_voice(items, audio, rate):
+    voice = ch.P.get("gemini_voice", "Gacrux")
+    # 덩어리 나누기: 목차가 바뀌는 곳에서 끊고, 900자 안팎으로
+    chunks, cur, size = [], [], 0
+    for i, it in enumerate(items):
+        if cur and (it[2] or size + len(it[0]) > CHUNK_CHARS):
+            chunks.append(cur); cur, size = [], 0
+        cur.append(i); size += len(it[0])
+    if cur:
+        chunks.append(cur)
+    t0 = time.time()
+    times = [0.0] * len(items)
+    with wave.open(audio, "wb") as wo:
+        wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
+        for k, idx in enumerate(chunks):
+            wav = os.path.join(WORK, f"g{k:03d}.wav")
+            text = "\n".join(ms.speakable(items[i][0]) for i in idx)
+            gemini_tts(text, voice, wav)
+            # 앞뒤 조용한 부분 다듬기
+            trimmed = wav + ".t.wav"
+            ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ar", str(rate), "-ac", "1", trimmed])
+            parts = split_times(trimmed, [items[i][0] for i in idx], rate)
+            with wave.open(trimmed, "rb") as wi:
+                wo.writeframes(wi.readframes(wi.getnframes()))
+            pad = items[idx[-1]][1]
+            wo.writeframes(b"\x00\x00" * int(pad * rate))
+            for i, d in zip(idx, parts):
+                times[i] = d
+            times[idx[-1]] += pad
+            print(f"[음성] 제미나이 {k + 1}/{len(chunks)} ({sum(parts):.0f}초)")
+        wo.writeframes(b"\x00\x00" * int(END_SECS * rate))
+    print(f"[음성] 제미나이 {len(chunks)}번 요청, {time.time() - t0:.0f}초")
+    return times
+
+
 def build(script, out_path):
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
@@ -222,38 +367,22 @@ def build(script, out_path):
         items.append([s, SENT_PAD, None, "마무리"])
     print(f"[대본] 문장 {len(items)}개, 글자 {sum(len(i[0]) for i in items):,}자")
 
-    # 2) 음성 (문장마다) → wav
-    def speak(i):
-        mp3 = os.path.join(WORK, f"a{i:04d}.mp3")
-        wav = os.path.join(WORK, f"a{i:04d}.wav")
-        ms.tts(items[i][0], script.get("voice") or VOICE, mp3)
-        to_wav(mp3, wav)
-        return wav
-    t0 = time.time()
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        wavs = list(ex.map(speak, range(len(items))))
-    print(f"[음성] {len(wavs)}개 {time.time() - t0:.0f}초")
-
-    # 3) 이어 붙이기 (샘플 단위로 정확한 시간표)
+    # 2)~3) 음성 + 시간표 (문장마다 몇 초 보여 줄지)
     rate = 24000
     audio = os.path.join(WORK, "voice.wav")
-    times, marks, t = [], [], 0.0
-    with wave.open(audio, "wb") as wo:
-        wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
-        for (text, pad, mark, _), wv in zip(items, wavs):
-            with wave.open(wv, "rb") as wi:
-                frames = wi.readframes(wi.getnframes())
-            n = len(frames) // 2
-            if mark:
-                marks.append((t, mark))
-            wo.writeframes(frames)
-            wo.writeframes(b"\x00\x00" * int(pad * rate))
-            dur = (n + int(pad * rate)) / rate
-            times.append(dur)
-            t += dur
-        wo.writeframes(b"\x00\x00" * int(END_SECS * rate))
-    total = t + END_SECS
-    print(f"[소리] {total / 60:.1f}분")
+    engine = script.get("tts_engine") or ch.P.get("tts_engine", "edge")
+    if engine == "gemini":
+        times = gemini_voice(items, audio, rate)
+    else:
+        times = edge_voice(items, audio, rate, script.get("voice") or VOICE)
+    marks, t = [], 0.0
+    for it, dur in zip(items, times):
+        if it[2]:
+            marks.append((t, it[2]))
+        t += dur
+    with wave.open(audio, "rb") as wi:
+        total = wi.getnframes() / rate
+    print(f"[소리] {total / 60:.1f}분 ({engine})")
 
     # 4) 화면: 문장마다 그림 한 장, 보여 줄 시간만큼
     base = base_frame(script["title"])
@@ -369,6 +498,9 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     print(f"[댓글] {e}")
             shutil.move(path, os.path.join(DONE, os.path.basename(path)))
+        except QuotaError as e:
+            entry["error"] = "제미나이 하루 한도 — 대본은 그대로 두고 다음 실행에 다시 만듦: " + str(e)[:200]
+            print(f"[보류] {name}: {e}")
         except Exception as e:  # noqa: BLE001
             failed += 1
             entry["error"] = str(e)[:400]

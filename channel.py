@@ -194,6 +194,8 @@ PROFILES = {
         "comment_fallback": "",
         "yt_category": "24",  # 엔터테인먼트 (달빛라디오와 같은 분류)
         "voice": "ko-KR-SunHiNeural", "tts_rate": "+0%", "tts_pitch": "-2Hz",
+        # 2026-12-15 핑포 선택: 목소리 비교 7번 — 제미나이 Gacrux(성숙한 여자 목소리, 무료 키). 하루 한도면 그날은 미룸
+        "tts_engine": "gemini", "gemini_voice": "Gacrux",
         "senior_audio": True,
         # 팥색·크림 (프로필 사진·배너와 같은 색)
         "colors": {"accent": (140, 31, 43), "bar": (140, 31, 43), "hook_bg": (140, 31, 43),

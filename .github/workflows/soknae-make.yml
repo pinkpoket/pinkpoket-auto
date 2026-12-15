@@ -47,6 +47,7 @@ jobs:
         if: steps.m.outputs.preview == '1'
         env:
           DRY_RUN: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STORY_QUEUE: soknae/preview
           PREVIEW_DIR: soknae/data/preview
         run: python -u soknae/make_story.py
@@ -56,6 +57,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.SOKNAE_YOUTUBE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YT_CHANNEL_ID: "UCtGsooIDqaaBxr8mEaM_gzQ"
           YT_PRIVACY: ${{ vars.SOKNAE_PRIVACY || 'private' }}
         run: python -u soknae/make_story.py
