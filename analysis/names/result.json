@@ -1,1085 +1,648 @@
 [
  {
-  "name": "인생 실타래",
-  "search": [
-   {
-    "title": "인생실타래",
-    "id": "UCmFzQoC1BOynTHH96sEe0oA",
-    "info": [
-     "@인생실타래",
-     "구독자 6.68천명"
-    ]
-   },
-   {
-    "title": "사연실타래",
-    "id": "UC-OqAeqBhhCmiL2gm8R2ilA",
-    "info": [
-     "@사연실타래888",
-     "구독자 497명"
-    ]
-   },
-   {
-    "title": "이야기 실타래",
-    "id": "UClOjOMrpInBZzvNxkHG1b4g",
-    "info": [
-     "@이야기실타래-z8m",
-     "구독자 44명"
-    ]
-   },
-   {
-    "title": "실타래TV",
-    "id": "UCverTzxR-MWdOmo30uDia4w",
-    "info": [
-     "@실타래-TV",
-     "구독자 11명"
-    ]
-   },
-   {
-    "title": "꼬인실타래",
-    "id": "UC4tbwDghUfEN5LnStjsCMtA",
-    "info": [
-     "@꼬인실타래v",
-     "구독자 105명"
-    ]
-   },
-   {
-    "title": "인생해설",
-    "id": "UCLyf8VSjXxqoiEiE5wqCK9w",
-    "info": [
-     "@인생해설",
-     "구독자 5명"
-    ]
-   },
-   {
-    "title": "인생실록",
-    "id": "UChGSUmb715MC5k7Ftgt1Ihg",
-    "info": [
-     "@인생실록-m2f",
-     "구독자 3명"
-    ]
-   },
-   {
-    "title": "운명의실타래",
-    "id": "UC4s-d3JJDDimyo0Y7ZE8CWQ",
-    "info": [
-     "@이콘세상",
-     "구독자 111명"
-    ]
-   },
-   {
-    "title": "실타래_뜨개",
-    "id": "UCePQS38wNr7hqTDJ7TNdyzw",
-    "info": [
-     "@실타래_뜨개로그",
-     "구독자 26명"
-    ]
-   },
-   {
-    "title": "마음의 실타래 - 마실TV",
-    "id": "UC8XRtpCw27kksZAaaDLKq7A",
-    "info": [
-     "@마음의실타래",
-     "구독자 4명"
-    ]
-   }
-  ],
-  "handle": "인생실타래",
+  "name": "인생 한 바퀴",
+  "search": null,
+  "handle": "인생한바퀴",
   "handle_taken": [
-   "인생실타래"
+   "인생한바퀴"
   ]
  },
  {
-  "name": "인생 반짇고리",
+  "name": "인생 이야기꽃",
   "search": [
    {
-    "title": "반짇고리경제학",
-    "id": "UCxUYNsnEwDKsZJaNcjLNfBQ",
+    "title": "인생극장 이야기꽃",
+    "id": "UCr8b7xc7YLt_JLZbFqP_ddQ",
     "info": [
-     "@반짇고리경제학",
-     "구독자 2.49만명"
+     "@인생극장이야기꽃",
+     "@인생극장이야기꽃"
     ]
    },
    {
-    "title": "인생결담",
-    "id": "UCwxkiJl7YzXyHc9NtLJT16w",
+    "title": "인생 이야기꽃",
+    "id": "UCzPKFFJmq26PB1EQ5SlC3vQ",
     "info": [
-     "@인생결담",
-     "구독자 2.45천명"
+     "@lifestoryflower",
+     "구독자 3.28천명"
     ]
    },
    {
-    "title": "인생꽃서랍",
-    "id": "UCVBcHogMCNl-8HLMWxFiiWQ",
+    "title": "달빛 아래 이야기꽃",
+    "id": "UC84kMo29K2KRrOfEaKRRLiQ",
     "info": [
-     "@인생꽃서랍",
-     "구독자 8명"
-    ]
-   },
-   {
-    "title": "시니어최고",
-    "id": "UCby1M7ird5iP4PQB8kX0bIA",
-    "info": [
-     "@historykorean",
-     "구독자 289명"
-    ]
-   },
-   {
-    "title": "인생 후반전-QA",
-    "id": "UC5VqNF0PQqAscJKoVqXRqbg",
-    "info": [
-     "@인생후반전-FTH",
-     "구독자 33명"
-    ]
-   },
-   {
-    "title": "내 인생의반전",
-    "id": "UCSCqLp6eFuoEL4GlMIvoy1g",
-    "info": [
-     "@내인생의반전",
-     "구독자 277명"
-    ]
-   },
-   {
-    "title": "봄날의 인생이야기",
-    "id": "UC3Kb8_AV7_-rBTnG45RnrCQ",
-    "info": [
-     "@BomnalLifeStory",
-     "구독자 343명"
-    ]
-   },
-   {
-    "title": "달무리트로트",
-    "id": "UCKorg6_keCMG2AG5X7IOF1w",
-    "info": [
-     "@dalmooritrot",
-     "구독자 1.02천명"
-    ]
-   },
-   {
-    "title": "마음정거장 : 시니어 인생극장",
-    "id": "UCB1cM2dNTTbuIX2TZ39wbtw",
-    "info": [
-     "@adri_heart_station",
-     "구독자 78명"
-    ]
-   },
-   {
-    "title": "인생의 한 장면",
-    "id": "UCIgtkQkv3xZQyGBomXT12og",
-    "info": [
-     "@인생의한장면-s9s",
-     "구독자 319명"
-    ]
-   }
-  ],
-  "handle": "인생반짇고리",
-  "handle_taken": []
- },
- {
-  "name": "인생 한 토막",
-  "search": [
-   {
-    "title": "인생 한 토막",
-    "id": "UCtemvMLuRtUeMWcZ_eJI6xQ",
-    "info": [
-     "@인생한토막-u3b",
-     "구독자 284명"
-    ]
-   },
-   {
-    "title": "인생한토막",
-    "id": "UCeW8z7qwe2JZNA_rDCdfd6Q",
-    "info": [
-     "@인생한토막",
-     "구독자 194명"
-    ]
-   },
-   {
-    "title": "한토막",
-    "id": "UCLLcc0e1xpVV1qYBjWGZ5mA",
-    "info": [
-     "@오늘한토막",
-     "구독자 44명"
-    ]
-   },
-   {
-    "title": "인생 한소절",
-    "id": "UCqgcdTAxXsaZCIelnk77jRg",
-    "info": [
-     "@인생한소절-e6o",
-     "구독자 1.23천명"
-    ]
-   },
-   {
-    "title": "사연한토막",
-    "id": "UCGD6AN3Ip7Y6Iv0wS3htc-A",
-    "info": [
-     "@사연한토막-short",
-     "구독자 1.58천명"
-    ]
-   },
-   {
-    "title": "인생 뿌시래기",
-    "id": "UC2J9-rjLsYcWT3r-dBr0iLA",
-    "info": [
-     "@인생뿌시래기",
-     "구독자 2명"
-    ]
-   },
-   {
-    "title": "인생도시락",
-    "id": "UCQ60sgyVvDE0lNrJU2V_fug",
-    "info": [
-     "@인생_도시락",
-     "구독자 1.91천명"
-    ]
-   },
-   {
-    "title": "인생 쉼터",
-    "id": "UCuHc-a-Rutlc8r1Nkjr7Tpw",
-    "info": [
-     "@rest_for_life",
-     "구독자 150명"
-    ]
-   },
-   {
-    "title": "지혜 한 수",
-    "id": "UCUUil000TNqY4qa8uVgHCrw",
-    "info": [
-     "@Wise_OneMove",
+     "@달빛아래이야기꽃",
      "구독자 307명"
     ]
    },
    {
-    "title": "인생을 위한 지혜",
-    "id": "UCI6O3qV0ZZAuvJAPOkx9XBQ",
+    "title": "행복한 이야기꽃",
+    "id": "UCThYJFuWV5T00QKyxrfdOuQ",
     "info": [
-     "@인생을위한지혜",
+     "@행복한이야기꽃",
+     "구독자 256명"
+    ]
+   },
+   {
+    "title": "이야기꽃",
+    "id": "UCuvjRkcWfnIVjvfKRJT1Ghw",
+    "info": [
+     "@이야기꽃-u7v",
+     "구독자 114명"
+    ]
+   },
+   {
+    "title": "이야기 꽃피다",
+    "id": "UCdiBXnowWIYEGf_c20Ok2Xg",
+    "info": [
+     "@이야기꽃피다",
+     "구독자 5.09만명"
+    ]
+   },
+   {
+    "title": "이야기꽃 | 마음에 피는 이야기",
+    "id": "UCWkwbJyL15JLmHRhj3vjeFA",
+    "info": [
+     "@goldenstoryu",
+     "구독자 20명"
+    ]
+   },
+   {
+    "title": "이야기꽃 AI",
+    "id": "UCGp-LBiaRUzctlKMtjZZEhQ",
+    "info": [
+     "@이야기꽃AI",
      "구독자 8명"
     ]
+   },
+   {
+    "title": "옛이야기 꽃피다",
+    "id": "UCvzHLyd44MA1WS3UcHk704w",
+    "info": [
+     "@옛이야기꽃피다",
+     "구독자 2.73만명"
+    ]
+   },
+   {
+    "title": "이야기꽃♡꽃길인생 ",
+    "id": "UC0kZdUhtB7yx86P6k2W8qvQ",
+    "info": [
+     "@이야기꽃-꽃길인생",
+     "구독자 11명"
+    ]
    }
   ],
-  "handle": "인생한토막",
+  "handle": "인생이야기꽃",
   "handle_taken": [
-   "인생한토막"
+   "인생이야기꽃"
   ]
  },
  {
-  "name": "인생 사연첩",
+  "name": "인생 사연집",
   "search": [
    {
-    "title": "인생사연첩",
-    "id": "UCdYZU6kBI2OAPKP1Id1tYHA",
+    "title": "인생과 사연집",
+    "id": "UCLH1M9Vx3612WwwLVSrOoRQ",
     "info": [
-     "@인생사연첩S",
-     "구독자 64명"
-    ]
-   },
-   {
-    "title": "오늘의 사연첩",
-    "id": "UCD8rCWPUHzuCr_I6qaeMEnw",
-    "info": [
-     "@오늘의사연첩",
-     "구독자 1.61천명"
-    ]
-   },
-   {
-    "title": "비밀의사연첩",
-    "id": "UCXHCrdPFr6so-Iqy2O8J5sQ",
-    "info": [
-     "@비밀의사연첩",
-     "구독자 853명"
-    ]
-   },
-   {
-    "title": "청야 전설첩",
-    "id": "UCMX-JzMrNpycTrOzXpyC48w",
-    "info": [
-     "@청야-j3r",
-     "구독자 6명"
-    ]
-   },
-   {
-    "title": "사연첩",
-    "id": "UCz1AAyDkETeNjIEKBtH2XIQ",
-    "info": [
-     "@사연첩-r5d",
-     "구독자 367명"
-    ]
-   },
-   {
-    "title": "여우비사연첩",
-    "id": "UCWCOX3_dVlijQpMDRxhSwaw",
-    "info": [
-     "@여우비사연첩",
-     "구독자 43명"
-    ]
-   },
-   {
-    "title": "인생 사연 이야기",
-    "id": "UCWWlhM1vgxcoRBDolu7GIAw",
-    "info": [
-     "@인생사연이야기-w4r",
-     "구독자 9.81만명"
-    ]
-   },
-   {
-    "title": "인생은아름다워",
-    "id": "UCWeS52wV_U4_BXx0j8Hynuw",
-    "info": [
-     "@jkkdjfjlkdgjer-is9rj",
-     "구독자 4명"
-    ]
-   },
-   {
-    "title": "인생야담tv",
-    "id": "UCLO8MEdG-IDsPtqJZqbSRwg",
-    "info": [
-     "@인생야담tv",
-     "구독자 1.86천명"
-    ]
-   },
-   {
-    "title": "Ysrtoy_인생라디오",
-    "id": "UCxpDLmX013bDWeXjoFRbZvA",
-    "info": [
-     "@YSTORYRADIO",
-     "구독자 4명"
-    ]
-   }
-  ],
-  "handle": "인생사연첩",
-  "handle_taken": []
- },
- {
-  "name": "인생 고갯길",
-  "search": [
-   {
-    "title": "인생고개",
-    "id": "UCg6v_OJHh_c5DMXvzfvgVoA",
-    "info": [
-     "@인생고개-d7d",
-     "구독자 9.38천명"
-    ]
-   },
-   {
-    "title": "김부천-인생고개",
-    "id": "UC13CK7-xivH71Juq5Q2ojww",
-    "info": [
-     "@김부천-인생고개",
-     "구독자 527명"
-    ]
-   },
-   {
-    "title": "인생고개너머",
-    "id": "UCs1P_k9V3ErnmcFaRULsJOw",
-    "info": [
-     "@인생고개너머",
-     "구독자 1.58천명"
-    ]
-   },
-   {
-    "title": "인생고개 라디오",
-    "id": "UCzfKORge-KeNkotRcurzS5A",
-    "info": [
-     "@인생고개라디오-v6l",
+     "@lifeandstory-w4j",
      "구독자 1명"
     ]
    },
    {
-    "title": "인생 고개 짤",
-    "id": "UCFBwRjAekz2ILRhcgIg4Rnw",
+    "title": "인생 사연집",
+    "id": "UC3XdgUnmiF_pG11BxskTdKw",
     "info": [
-     "@인생고개-t6j",
-     "구독자 131명"
+     "@nsaengsayeonjip",
+     "구독자 94명"
     ]
    },
    {
-    "title": "인생 이야기 고개",
-    "id": "UC1kVw7Sly8fcNy8sWvddOmA",
+    "title": "인생사연집",
+    "id": "UCrBQFrLkViHKFVQDpffxVJw",
     "info": [
-     "@인생이야기고개",
-     "구독자 17명"
+     "@인생사연집2025",
+     "구독자 4.45천명"
     ]
    },
    {
-    "title": "굽이굽이 인생고개",
-    "id": "UC4kF_4vkQgvWzwiEzCijjUw",
+    "title": "인생사연집",
+    "id": "UCtqlGKCgrTeskG3Z0FUhJTg",
     "info": [
-     "@굽이굽이인생고개",
-     "구독자 1명"
-    ]
-   },
-   {
-    "title": "달그락인생극장",
-    "id": "UCPwrYy1ydCb4toL4csAavQg",
-    "info": [
-     "@달그락인생극장",
-     "구독자 5.46천명"
-    ]
-   },
-   {
-    "title": "언제나청춘 지현TV 신곡 인생고개",
-    "id": "UCu7IIN2TjE4jJoXZoQsc2dw",
-    "info": [
-     "@jihyeonmusic",
-     "구독자 3.68천명"
-    ]
-   },
-   {
-    "title": "인생사보릿고개",
-    "id": "UCeUkd_4Zw0QNU_xdYn_VhZg",
-    "info": [
-     "@인생사보릿고개",
-     "구독자 1.1천명"
-    ]
-   }
-  ],
-  "handle": "인생고갯길",
-  "handle_taken": []
- },
- {
-  "name": "인생 열두 고개",
-  "search": [
-   {
-    "title": "열두 고개",
-    "id": "UCpNMPXzGJ4DuMcc2uelzqEw",
-    "info": [
-     "@열두고개",
-     "구독자 31명"
-    ]
-   },
-   {
-    "title": "인생고개",
-    "id": "UCg6v_OJHh_c5DMXvzfvgVoA",
-    "info": [
-     "@인생고개-d7d",
-     "구독자 9.38천명"
-    ]
-   },
-   {
-    "title": "인생고개너머",
-    "id": "UCs1P_k9V3ErnmcFaRULsJOw",
-    "info": [
-     "@인생고개너머",
-     "구독자 1.58천명"
-    ]
-   },
-   {
-    "title": "인생극장 - 12",
-    "id": "UC2qsqM0Y5jbNaiFffuqrLgw",
-    "info": [
-     "@인생극장-x1e",
-     "구독자 4.7천명"
-    ]
-   },
-   {
-    "title": "인생나날",
-    "id": "UCtHooblia6W73O16zN7jxfw",
-    "info": [
-     "@인생나날",
-     "구독자 13.6만명"
-    ]
-   },
-   {
-    "title": "euiji kang",
-    "id": "UCQ4wSKpzCVL6_3amcsOeSEg",
-    "info": [
-     "@euijikang6366",
-     "구독자 25명"
-    ]
-   },
-   {
-    "title": "인생철학관 만월보살",
-    "id": "UCRn-MdUJS-3RryZl30I3wbg",
-    "info": [
-     "@인생철학관",
-     "구독자 5.45만명"
-    ]
-   },
-   {
-    "title": "개과천선 서인영",
-    "id": "UCAMGWbOnDd9dpAK7BO0Wftw",
-    "info": [
-     "@newcinderella_elly",
-     "구독자 100만명"
-    ]
-   },
-   {
-    "title": "인과응보 이야기",
-    "id": "UC266y9sZY5mbIGRJS6M1cHA",
-    "info": [
-     "@인과응보이야기",
-     "@인과응보이야기"
-    ]
-   },
-   {
-    "title": "인생 이모저모",
-    "id": "UCj6ERgntSwvfGiOc_8RKq1g",
-    "info": [
-     "@인생이모저모-e9y",
-     "구독자 643명"
-    ]
-   }
-  ],
-  "handle": "인생열두고개",
-  "handle_taken": []
- },
- {
-  "name": "인생 사랑채",
-  "search": [
-   {
-    "title": "신장림사랑채노인복지관",
-    "id": "UCs1zT0WgpO0KIGxaaTe_GtA",
-    "info": [
-     "@sjrsilver",
-     "구독자 3.59천명"
-    ]
-   },
-   {
-    "title": "사랑채이야기",
-    "id": "UClUFFKwd50Zm3c9PVQiRb0w",
-    "info": [
-     "@사랑채이야기",
-     "구독자 1명"
-    ]
-   },
-   {
-    "title": "사랑채라디오 縁側ラジオ  ",
-    "id": "UCAm30uVvGg6Q_ED4a2I59NA",
-    "info": [
-     "@storyengawa",
-     "구독자 1.31만명"
-    ]
-   },
-   {
-    "title": "사연사랑채",
-    "id": "UCV50PpQKuajFRvjBx0lWpOQ",
-    "info": [
-     "@사연사랑채-v",
-     "@사연사랑채-v"
-    ]
-   },
-   {
-    "title": "사연사랑채",
-    "id": "UCxM2ccjGFBH-YHDTTWlbc5w",
-    "info": [
-     "@사연-사랑채",
-     "구독자 2.69천명"
-    ]
-   },
-   {
-    "title": "조선사랑채 흠선사주명리",
-    "id": "UClgqCDxdNs00vfC2-wmkEQQ",
-    "info": [
-     "@조선사랑채사주명리",
-     "구독자 1.51천명"
-    ]
-   },
-   {
-    "title": "오늘도 사랑채",
-    "id": "UC5eLa2dwgDjI1AiAkPnl75A",
-    "info": [
-     "@오늘도사랑채",
-     "구독자 56명"
-    ]
-   },
-   {
-    "title": "달빛 사랑채 야담",
-    "id": "UCezxqw9PfJ1QJG9AYc-A98g",
-    "info": [
-     "@Moonlight_Yadam_1",
-     "@Moonlight_Yadam_1"
-    ]
-   },
-   {
-    "title": "달빛사랑채",
-    "id": "UCHAVZkLROogiadYwzHHcO-A",
-    "info": [
-     "@정용식-q7p",
-     "구독자 86명"
-    ]
-   },
-   {
-    "title": "이야기 사랑채",
-    "id": "UCaJL78c20lpXshRnv5mOlEg",
-    "info": [
-     "@k_story_room",
-     "구독자 230명"
-    ]
-   }
-  ],
-  "handle": "인생사랑채",
-  "handle_taken": []
- },
- {
-  "name": "인생 골목길",
-  "search": [
-   {
-    "title": "인생의골목길",
-    "id": "UC6FKdvbeK3_Xxg0O-o9aRMQ",
-    "info": [
-     "@인생의골목길",
-     "구독자 425명"
-    ]
-   },
-   {
-    "title": "빵빵이의 일상",
-    "id": "UCI2T1_bAtgnKKzfhw3Qib9w",
-    "info": [
-     "@b2ang",
-     "구독자 253만명"
-    ]
-   },
-   {
-    "title": "골목길 인생사연",
-    "id": "UCx1jIPYtzgoW1bM1Dek1rFQ",
-    "info": [
-     "@골목길인생4연",
-     "구독자 1.4천명"
-    ]
-   },
-   {
-    "title": "사회인 게임클럽",
-    "id": "UCEcRvF_6IRSux8FO-ogFZug",
-    "info": [
-     "@SHIGAMECLUB",
-     "구독자 7.24만명"
-    ]
-   },
-   {
-    "title": "우리네 인생 이야기",
-    "id": "UCCMqMi95CHq5n0khlk8AT_A",
-    "info": [
-     "@그때그시절우리네",
-     "구독자 1.98천명"
-    ]
-   },
-   {
-    "title": "골목길 인생극장",
-    "id": "UCHtnPCT7A89oc0__WRmgxGQ",
-    "info": [
-     "@골목길-i4x",
-     "구독자 65명"
-    ]
-   },
-   {
-    "title": "인생골목",
-    "id": "UC14ABKfaywb72D_xs4e6BpQ",
-    "info": [
-     "@인생골목TV",
-     "구독자 10명"
-    ]
-   },
-   {
-    "title": "노래와인생",
-    "id": "UClAT6dPUB80N9JN2hon_ZQw",
-    "info": [
-     "@lifelifemusic",
-     "@lifelifemusic"
-    ]
-   },
-   {
-    "title": "stay",
-    "id": "UCla-W8C9Y4hBvZXqPAp28ZA",
-    "info": [
-     "@셔니-n9v",
-     "@셔니-n9v"
-    ]
-   },
-   {
-    "title": "스타수다타임",
-    "id": "UCLqjheCAFtvC7FfzROoUd6g",
-    "info": [
-     "@스타수다타임",
-     "구독자 202명"
-    ]
-   }
-  ],
-  "handle": "인생골목길",
-  "handle_taken": []
- },
- {
-  "name": "인생 마당",
-  "search": [
-   {
-    "title": "인생마당",
-    "id": "UC1Twjq-u4vn8fW-cmVc0yHQ",
-    "info": [
-     "@인생마당-r3r",
-     "구독자 217명"
-    ]
-   },
-   {
-    "title": "인생마당!!",
-    "id": "UCudnvRCKw2AhCkRfYw_D5fA",
-    "info": [
-     "@엄마아부지놀러오세요",
-     "@엄마아부지놀러오세요"
-    ]
-   },
-   {
-    "title": "한국음악마당",
-    "id": "UCVx3zH9x23e2xvt1zKF7qKQ",
-    "info": [
-     "@한국음악마당",
-     "구독자 3.95만명"
-    ]
-   },
-   {
-    "title": "인생마당",
-    "id": "UCl2aHUgCd0hTNossN9DxPFg",
-    "info": [
-     "@4qkgmyqia",
-     "구독자 1.25천명"
-    ]
-   },
-   {
-    "title": "박마담 parkmadam 뻔한인생주막 ",
-    "id": "UCsZciD5J7zXGBfpqHebz_eA",
-    "info": [
-     "@parkmadam337",
-     "구독자 1.17만명"
-    ]
-   },
-   {
-    "title": "인생마당",
-    "id": "UChXvh3UGqnfJzyRF4IuwJzA",
-    "info": [
-     "@lifeyard0",
-     "구독자 4명"
-    ]
-   },
-   {
-    "title": "인생마당",
-    "id": "UCv5rs1DXYkZDLzHaGKx0C6g",
-    "info": [
-     "@인생마당-n9n",
-     "구독자 513명"
-    ]
-   },
-   {
-    "title": "인생사연",
-    "id": "UCT2S9OFvyF4rMZZQeNcIu3Q",
-    "info": [
-     "@life4yeon",
-     "구독자 24.2만명"
-    ]
-   },
-   {
-    "title": "인생풍경",
-    "id": "UCKCN9FEc3M225mFPlGiOteQ",
-    "info": [
-     "@인생풍경",
-     "구독자 13.8만명"
-    ]
-   },
-   {
-    "title": "인생마당",
-    "id": "UCl1JOZvMCD9WaC5odFMXQYw",
-    "info": [
-     "@인생마당",
-     "구독자 12.5만명"
-    ]
-   }
-  ],
-  "handle": "인생마당",
-  "handle_taken": [
-   "인생마당"
-  ]
- },
- {
-  "name": "인생 찻잔",
-  "search": [
-   {
-    "title": "인생찻잔",
-    "id": "UC0d1Efx56OKWYj414_fLNhg",
-    "info": [
-     "@사연이야기-q7n",
-     "구독자 5.35천명"
-    ]
-   },
-   {
-    "title": "찻잔 속 인생극장",
-    "id": "UCLm6GHBBix-5i1IyeVgKwoQ",
-    "info": [
-     "@찻잔속인생극장",
-     "구독자 10명"
-    ]
-   },
-   {
-    "title": "인생의찻잔!",
-    "id": "UCUVldyNQA-MPrRERQQAn38w",
-    "info": [
-     "@인생의찻잔",
-     "구독자 34명"
-    ]
-   },
-   {
-    "title": "노철학자의 찻잔",
-    "id": "UCDsE5mXpHRT8hzt44E83i0w",
-    "info": [
-     "@노철학자의찻잔",
-     "구독자 1명"
-    ]
-   },
-   {
-    "title": "찻잔 속 인생",
-    "id": "UCWHn0lyOQ0d9oa335eAKhUw",
-    "info": [
-     "@찻잔속인생",
-     "@찻잔속인생"
-    ]
-   },
-   {
-    "title": "세월의 찻잔",
-    "id": "UCiTRgh0mY7pqJkWZcERuSuw",
-    "info": [
-     "@세월의찻잔",
-     "구독자 25명"
-    ]
-   },
-   {
-    "title": "hongkwan park",
-    "id": "UCI9KwHnNzWpL_o03fSCfbGw",
-    "info": [
-     "@hongkwanpark",
-     "구독자 4명"
-    ]
-   },
-   {
-    "title": "인생의 오후",
-    "id": "UCxvRf0sRs9_O-EzA-_3crGA",
-    "info": [
-     "@오후의찻잔-pizzly",
-     "구독자 1명"
-    ]
-   },
-   {
-    "title": "찻잔옆의생각",
-    "id": "UCPZbWinyaseLhnE8aRUzUww",
-    "info": [
-     "@찻잔옆의생각",
-     "@찻잔옆의생각"
-    ]
-   },
-   {
-    "title": "은빛찻잔",
-    "id": "UCLfzoEj4HhTLWQeG-vcMxLA",
-    "info": [
-     "@은빛찻잔",
-     "구독자 291명"
-    ]
-   }
-  ],
-  "handle": "인생찻잔",
-  "handle_taken": [
-   "인생찻잔"
-  ]
- },
- {
-  "name": "인생 등불",
-  "search": [
-   {
-    "title": "말씀의 등불",
-    "id": "UCr_g7sS1TD4TH5PVdOCyDjw",
-    "info": [
-     "@LampoftheWord",
-     "구독자 6.35만명"
-    ]
-   },
-   {
-    "title": "현인의등불",
-    "id": "UCi1QIcN6ZaXNUmH3_3OUtww",
-    "info": [
-     "@현인의등불",
-     "구독자 4.12만명"
-    ]
-   },
-   {
-    "title": "인생의 등불",
-    "id": "UCXHeasa8rL0rShnFOMLGKDw",
-    "info": [
-     "@인생의등불-1",
-     "@인생의등불-1"
-    ]
-   },
-   {
-    "title": "삶의 등불",
-    "id": "UCxIEzCIov-bVMyyu-4FcVNA",
-    "info": [
-     "@gungang2",
-     "구독자 1.09만명"
-    ]
-   },
-   {
-    "title": "인생의 등불 TV",
-    "id": "UCbayXxfI-A3PgB0VDjDfhpQ",
-    "info": [
-     "@lifelight_kr88",
-     "구독자 32명"
-    ]
-   },
-   {
-    "title": "인생의 등불",
-    "id": "UCPIg-agKBzLsufbKNEU-C4Q",
-    "info": [
-     "@beacon_of_life",
-     "구독자 378명"
-    ]
-   },
-   {
-    "title": "인생의 등불 ",
-    "id": "UCpEkfneHxYmNaRJrhaMLS6Q",
-    "info": [
-     "@light-50000",
-     "구독자 5.36천명"
-    ]
-   },
-   {
-    "title": "인생의 등불",
-    "id": "UCzX1Wy8q9fUPBIKowdCI32A",
-    "info": [
-     "@lightoflife120",
-     "구독자 4명"
-    ]
-   },
-   {
-    "title": "인생의 등불",
-    "id": "UChAUmvOEXER9vxHLMsQqbwQ",
-    "info": [
-     "@인생의등불-16",
-     "구독자 9명"
-    ]
-   },
-   {
-    "title": "인생의 등불",
-    "id": "UCajtgrHZj5KuB84Id60-bNw",
-    "info": [
-     "@인생의등불t",
-     "구독자 6명"
-    ]
-   }
-  ],
-  "handle": "인생등불",
-  "handle_taken": [
-   "인생등불"
-  ]
- },
- {
-  "name": "인생 일기장",
-  "search": [
-   {
-    "title": "인생 일기장",
-    "id": "UCSe6GIa4Wn_rWfqtJ89sbQw",
-    "info": [
-     "@인생일기장-n2h",
-     "구독자 7.4천명"
-    ]
-   },
-   {
-    "title": "인생 일기장",
-    "id": "UCIzOFprnBVaWT3W5hkjrMzg",
-    "info": [
-     "@인생_일기장00",
-     "구독자 6.59천명"
-    ]
-   },
-   {
-    "title": "인생일기장",
-    "id": "UCa2rlead3b5p8WGgrNVWEsA",
-    "info": [
-     "@인생일기장-f8p",
-     "@인생일기장-f8p"
-    ]
-   },
-   {
-    "title": "지우_ 인생일기장",
-    "id": "UCidR7mjgRFoTfIkciaXoTIQ",
-    "info": [
-     "@daisy_xxiu_",
-     "구독자 166명"
-    ]
-   },
-   {
-    "title": "인생 일기장",
-    "id": "UCJ27do2vD6h76CoJ1jteiSA",
-    "info": [
-     "@인생일기장kr",
-     "@인생일기장kr"
-    ]
-   },
-   {
-    "title": "인생일기장",
-    "id": "UCxcD9Hf8VIepvOrS8Swp_ow",
-    "info": [
-     "@Yololifenote",
-     "@Yololifenote"
-    ]
-   },
-   {
-    "title": "인생일기장",
-    "id": "UCSFxK7foAXMyRlxGTBaVUzQ",
-    "info": [
-     "@diary_lifestory",
+     "@인생사연집232",
      "구독자 7명"
     ]
    },
    {
-    "title": "인생 일기장",
-    "id": "UCH4vGhtm46m44LSxs34ogNA",
+    "title": "인생사연집",
+    "id": "UCIUgmSpWjV0_lV-cujiuAOQ",
     "info": [
-     "@인생_일기장",
-     "구독자 3.65천명"
+     "@인생사연집-g2b",
+     "구독자 5.34천명"
     ]
    },
    {
-    "title": "공식 김여까 영상 일기장",
-    "id": "UCorpBtbhuo3baEpQFSU5idQ",
+    "title": "인생사연집",
+    "id": "UCkIm2K1MPnDePsF9JEheGYA",
     "info": [
-     "@공식일기장",
-     "구독자 7.38천명"
+     "@인생사연집-f7t",
+     "구독자 1.01만명"
     ]
    },
    {
-    "title": "인생일기장",
-    "id": "UCyjpOXxC4YdoQe5Owl1djVw",
+    "title": "인생사연집",
+    "id": "UC9UhA6ZBMJqkqoVHUoGtNVw",
     "info": [
-     "@인생일기장-o4j",
-     "구독자 1명"
+     "@인생사연집-v6d",
+     "@인생사연집-v6d"
+    ]
+   },
+   {
+    "title": "인생사연집",
+    "id": "UCHCbqtfsLDE5Kxhpk4954Qg",
+    "info": [
+     "@reallife6-6",
+     "구독자 4명"
+    ]
+   },
+   {
+    "title": "인생사연집",
+    "id": "UCSQ6xrkvDtHlwulmm8_2h_w",
+    "info": [
+     "@인생사연집-g4e",
+     "구독자 49명"
+    ]
+   },
+   {
+    "title": "인생사연집",
+    "id": "UCBSojYU4zFywydMzEmW-znA",
+    "info": [
+     "@인생사연집-w9g",
+     "구독자 1.22천명"
     ]
    }
   ],
-  "handle": "인생일기장",
+  "handle": "인생사연집",
   "handle_taken": [
-   "인생일기장"
+   "인생사연집"
   ]
  },
  {
-  "name": "인생 장터",
+  "name": "인생 이야기방",
   "search": [
    {
-    "title": "인생장터",
-    "id": "UC4NAMSdoLqzl8JIIO1rbn2A",
+    "title": "인생이야기방",
+    "id": "UCnTMO_LBB4o2K26uyddemPQ",
     "info": [
-     "@LifeMarket_AI",
-     "구독자 785명"
+     "@인생이야기방-k5k",
+     "@인생이야기방-k5k"
     ]
    },
    {
-    "title": "인생대첩",
-    "id": "UCt077dOvu2mLQN7lFTZLOOg",
+    "title": "인생 이야기방",
+    "id": "UCH0qRhDmNs8cxV_EiqXExOw",
     "info": [
-     "@인생대첩y",
-     "구독자 2.29만명"
+     "@인생이야기방-k8h",
+     "구독자 2.66천명"
     ]
    },
    {
-    "title": "뉴스장터",
-    "id": "UCCHDXeSnxeqnttqeoCQ2G3A",
+    "title": "인생 이야기방",
+    "id": "UC3RYdA1yG-7yj_PYOHonl8g",
     "info": [
-     "@뉴스장터",
-     "구독자 44.9만명"
+     "@ChuChiKhiem",
+     "@ChuChiKhiem"
+    ]
+   },
+   {
+    "title": "인생 이야기방",
+    "id": "UCrsI3G3zE88gDWpwGZG9lBQ",
+    "info": [
+     "@محمدباقرشیخزاده-ب8ز",
+     "구독자 1명"
+    ]
+   },
+   {
+    "title": "인생 이야기방",
+    "id": "UCa0eKZC04Rkyq2aSqpMxDQA",
+    "info": [
+     "@인생이야기방-h2r",
+     "구독자 916명"
+    ]
+   },
+   {
+    "title": "인생이야기방",
+    "id": "UC8LQcPzZhXWAud86_H8KWhw",
+    "info": [
+     "@인생이야기방-j9v",
+     "구독자 1.81천명"
+    ]
+   },
+   {
+    "title": "청풍 인생이야기",
+    "id": "UCzYmbtRnPS1n6QoAWeyDXPA",
+    "info": [
+     "@청풍_인생이야기",
+     "구독자 1.17천명"
+    ]
+   },
+   {
+    "title": "인생이야기방",
+    "id": "UCFqNfxraKLQ--c-nYMSCCaA",
+    "info": [
+     "@인생이야기방-b9b",
+     "구독자 6.39천명"
+    ]
+   },
+   {
+    "title": "인생이야기방",
+    "id": "UCQSehxSfKR6puRUPQYuQuqA",
+    "info": [
+     "@인생이야기방-b5u",
+     "구독자 28명"
+    ]
+   },
+   {
+    "title": "인생이야기방",
+    "id": "UCEf8JXcbocZrH8BZziWo_tw",
+    "info": [
+     "@인생이야기방-l6t",
+     "구독자 322명"
+    ]
+   }
+  ],
+  "handle": "인생이야기방",
+  "handle_taken": [
+   "인생이야기방"
+  ]
+ },
+ {
+  "name": "인생 사연 열차",
+  "search": [
+   {
+    "title": "인생열차",
+    "id": "UCmWWicS3yh_HMNYucGa8wVg",
+    "info": [
+     "@인생열차",
+     "구독자 99명"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UClFhuoqU73BnUqExQ05RRDw",
+    "info": [
+     "@인생열차채널",
+     "구독자 100명"
+    ]
+   },
+   {
+    "title": "사연인생열차",
+    "id": "UCoNvcMmaJTCyV2NEVsi5ODQ",
+    "info": [
+     "@사연인생열차2",
+     "구독자 22명"
+    ]
+   },
+   {
+    "title": "사연실은 인생열차",
+    "id": "UC9PX5CMqSaDxUY1cGXr5e9g",
+    "info": [
+     "@사연실은인생열차",
+     "구독자 4.67천명"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UCkKDAsTg7Xbw-iMt2ii3W3g",
+    "info": [
+     "@울고웃는인생열차",
+     "구독자 804명"
+    ]
+   },
+   {
+    "title": "사연완행열차",
+    "id": "UCy1hdA4N5REZAPd0NrFtpEQ",
+    "info": [
+     "@사연완행열차",
+     "구독자 1.57천명"
+    ]
+   },
+   {
+    "title": "행숙이의 사연열차",
+    "id": "UCV9zcEqgXL3sXqVdUdNYqJg",
+    "info": [
+     "@행숙이의사연열차",
+     "구독자 34명"
+    ]
+   },
+   {
+    "title": "인생열차TV",
+    "id": "UCn4yMTrKNWh15rgvLZknhSA",
+    "info": [
+     "@인생열차TV",
+     "구독자 1명"
+    ]
+   },
+   {
+    "title": "인생열차7080",
+    "id": "UCBkdm_oV-6YXamSnkifLITg",
+    "info": [
+     "@7080bravo",
+     "구독자 2명"
+    ]
+   },
+   {
+    "title": "사연발 썰국열차",
+    "id": "UCNLhPt8-Y1jp0GAoQ-YncTQ",
+    "info": [
+     "@사연발_썰국열차",
+     "구독자 1.24천명"
+    ]
+   }
+  ],
+  "handle": "인생사연열차",
+  "handle_taken": []
+ },
+ {
+  "name": "인생 이야기 열차",
+  "search": [
+   {
+    "title": "인생열차",
+    "id": "UClFhuoqU73BnUqExQ05RRDw",
+    "info": [
+     "@인생열차채널",
+     "구독자 100명"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UCfOTvx-uf_n29KeA7gl0jCg",
+    "info": [
+     "@인생열차-t6y",
+     "구독자 108명"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UCZiISvlOn8UJEdRYOy51K2Q",
+    "info": [
+     "@chichipopo25",
+     "@chichipopo25"
+    ]
+   },
+   {
+    "title": "은빛인생열차",
+    "id": "UCvDQbJcq_cVkI2u3ZFglmCQ",
+    "info": [
+     "@은빛인생열차-x4x",
+     "구독자 6.83천명"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UCmWWicS3yh_HMNYucGa8wVg",
+    "info": [
+     "@인생열차",
+     "구독자 99명"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UCkKDAsTg7Xbw-iMt2ii3W3g",
+    "info": [
+     "@울고웃는인생열차",
+     "구독자 804명"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UC6FFrDf6rprHS-9RW8t8t3A",
+    "info": [
+     "@인생열차-z4g",
+     "구독자 4명"
+    ]
+   },
+   {
+    "title": "인생열차TV",
+    "id": "UCn4yMTrKNWh15rgvLZknhSA",
+    "info": [
+     "@인생열차TV",
+     "구독자 1명"
+    ]
+   },
+   {
+    "title": "인생 트로트 열차",
+    "id": "UC3Bnbdxcfz4Lkxp0E2-pOlw",
+    "info": [
+     "@LifeTrotTrain",
+     "구독자 31명"
+    ]
+   },
+   {
+    "title": "황혼 열차",
+    "id": "UCGUnIOPhu3G1-p6-ydTD7aw",
+    "info": [
+     "@황혼열차-x3j",
+     "구독자 96명"
+    ]
+   }
+  ],
+  "handle": "인생이야기열차",
+  "handle_taken": []
+ },
+ {
+  "name": "인생 기차",
+  "search": [
+   {
+    "title": "헬피엔딩",
+    "id": "UCOPefpdS0zwJJWQEqq569LA",
+    "info": [
+     "@헬피엔딩-b6s",
+     "구독자 7.26만명"
+    ]
+   },
+   {
+    "title": "인생 기차!",
+    "id": "UCNqbnCcdB-RCu60c1khuckw",
+    "info": [
+     "@2062-m1b",
+     "구독자 3명"
+    ]
+   },
+   {
+    "title": "인생기차",
+    "id": "UCRSCL2lFJIF3DjsTfQyZS7g",
+    "info": [
+     "@인생기차",
+     "@인생기차"
+    ]
+   },
+   {
+    "title": "인생열차",
+    "id": "UCkKDAsTg7Xbw-iMt2ii3W3g",
+    "info": [
+     "@울고웃는인생열차",
+     "구독자 804명"
+    ]
+   },
+   {
+    "title": "인생은기차여행",
+    "id": "UC1i-IX5VBrYL8Sn1K6myz5w",
+    "info": [
+     "@인생은기차여행",
+     "@인생은기차여행"
+    ]
+   },
+   {
+    "title": "인생사연기차",
+    "id": "UCyuLtLIiejPxirz7rQfL1iw",
+    "info": [
+     "@인생사연기차",
+     "구독자 25명"
+    ]
+   },
+   {
+    "title": "인생스토리",
+    "id": "UCYVQ4DHBMhHFa3cDHC9YUrw",
+    "info": [
+     "@인생스토리",
+     "구독자 16.9만명"
+    ]
+   },
+   {
+    "title": "버스기차여행TV",
+    "id": "UCxryc1zN9AKvj4RLspgz6Ug",
+    "info": [
+     "@랜덤인생TV",
+     "구독자 1.41천명"
+    ]
+   },
+   {
+    "title": "DJ강풍의밤기차TV",
+    "id": "UCmv4Yc8qD16Jk5VWEdYTO3Q",
+    "info": [
+     "@DJ강풍의밤기차TV",
+     "구독자 694명"
+    ]
+   },
+   {
+    "title": "인생 화첩",
+    "id": "UCforTkxJIIgJ7TBh01cGoAg",
+    "info": [
+     "@인생화첩-p",
+     "구독자 154명"
+    ]
+   }
+  ],
+  "handle": "인생기차",
+  "handle_taken": [
+   "인생기차"
+  ]
+ },
+ {
+  "name": "인생 사연 정거장",
+  "search": [
+   {
+    "title": "인생사연정거장",
+    "id": "UCbDtRyVdHMwwc05ulf18RMg",
+    "info": [
+     "@인생사연정거장2",
+     "@인생사연정거장2"
+    ]
+   },
+   {
+    "title": "인생사연정거장",
+    "id": "UCDRLeC53nZvEhTTDTcshH2g",
+    "info": [
+     "@인생사연정거장-KR",
+     "@인생사연정거장-KR"
+    ]
+   },
+   {
+    "title": "사연정거장",
+    "id": "UCsYsfL5AO2Ea2_IRRbjtwSQ",
+    "info": [
+     "@사연정거장0820",
+     "구독자 1.1만명"
+    ]
+   },
+   {
+    "title": "노년의 인생정거장",
+    "id": "UCjylXFPrGXHsDQky8_RwGLg",
+    "info": [
+     "@노년의인생정거장",
+     "구독자 1.53천명"
+    ]
+   },
+   {
+    "title": "노을빛정거장",
+    "id": "UCi6Ya91zbXeziFRHHMtjlBg",
+    "info": [
+     "@노을빛정거장",
+     "구독자 3.89만명"
+    ]
+   },
+   {
+    "title": "인생 정거장",
+    "id": "UCVjfK95wKicytOJl2E_0BcA",
+    "info": [
+     "@인생정거장1",
+     "구독자 5.21천명"
+    ]
+   },
+   {
+    "title": "인생정거장",
+    "id": "UC1J-YtlEGeUHvNLsZ-J5t1Q",
+    "info": [
+     "@인생정거장-l4k",
+     "구독자 10명"
+    ]
+   },
+   {
+    "title": "인생정거장",
+    "id": "UCRe-m02_ZVcpZeuNW0C-9xw",
+    "info": [
+     "@인생정거장-g3v",
+     "구독자 5명"
+    ]
+   },
+   {
+    "title": "인생 정거장 라디오",
+    "id": "UCbIYmfkYiDc0MQyXfkULLcA",
+    "info": [
+     "@인생정거장라디오",
+     "구독자 3명"
+    ]
+   },
+   {
+    "title": "사연정거장",
+    "id": "UCBzWJqTAirNkSur1rxYcerg",
+    "info": [
+     "@사연정거장-w9n",
+     "구독자 126명"
+    ]
+   }
+  ],
+  "handle": "인생사연정거장",
+  "handle_taken": [
+   "인생사연정거장"
+  ]
+ },
+ {
+  "name": "인생 버스",
+  "search": [
+   {
+    "title": "인생스토리",
+    "id": "UCYVQ4DHBMhHFa3cDHC9YUrw",
+    "info": [
+     "@인생스토리",
+     "구독자 16.9만명"
+    ]
+   },
+   {
+    "title": "인생버스",
+    "id": "UC__AZM2ylUB-SCwLTmXbrIA",
+    "info": [
+     "@인생버스",
+     "구독자 262명"
     ]
    },
    {
@@ -1091,144 +654,415 @@
     ]
    },
    {
-    "title": "배하나tv인생꽃목요장터p6토p8시",
-    "id": "UCW3zVEk9ApuwoULgtJ6ZVeg",
+    "title": "인생버스",
+    "id": "UCv-P0eWjCQewnGhSjupPQCw",
     "info": [
-     "@tv배하나인생꽃tv목6토8",
-     "구독자 6.65천명"
+     "@인생버스-u5r",
+     "구독자 13명"
     ]
    },
    {
-    "title": "인생부동산",
-    "id": "UCLQg9zEkn2n9UHVqJdis-OA",
+    "title": "9988 인생버스 ",
+    "id": "UC43-6tQgeaN8SzVv1FY_uag",
     "info": [
-     "@realestate_insaeng",
-     "구독자 26.4만명"
+     "@9988인생버스",
+     "@9988인생버스"
     ]
    },
    {
-    "title": "인생정보 장터",
-    "id": "UCnfKgzsHhTgw7Um_3hEnsvw",
+    "title": "인생84",
+    "id": "UC1Rz7a_DWtsE9cQwSyElE0Q",
     "info": [
-     "@인생market",
-     "구독자 4명"
+     "@geean84",
+     "구독자 176만명"
     ]
    },
    {
-    "title": "공감장터",
-    "id": "UCM4-UwlRY3AGlOxUEmfG4GA",
+    "title": "버스에 인생을 싣고",
+    "id": "UCqjkR8RFmoHgOCM8IgkPc0Q",
     "info": [
-     "@공감장터",
-     "구독자 4.51천명"
+     "@버스에인생을싣고",
+     "구독자 6명"
     ]
    },
    {
-    "title": "소리장터",
-    "id": "UCAQnchB0UVaLaeqgsbCkiyA",
+    "title": "오이버스 OIVERSE",
+    "id": "UCJXVqqjS7lxqa26KUj3ZZ7g",
     "info": [
-     "@소리장터",
-     "구독자 255명"
+     "@오이버스_oiverse",
+     "구독자 8.09천명"
     ]
    },
    {
-    "title": "사나이 장터",
-    "id": "UCmWA8iQypq1T9TYERwN06Vg",
+    "title": "인생,노을,버스,퇴근",
+    "id": "UCfH4bMDi1DpdYTsWa6iSbqQ",
     "info": [
-     "@사나이장터",
-     "구독자 1명"
+     "@진영박-y7x",
+     "@진영박-y7x"
+    ]
+   },
+   {
+    "title": "정오균 버스드롸이블(인생 & 재테크)",
+    "id": "UCJq0w2MogDLwM9qmZzgjLsQ",
+    "info": [
+     "@busdriver1978",
+     "구독자 899명"
     ]
    }
   ],
-  "handle": "인생장터",
+  "handle": "인생버스",
   "handle_taken": [
-   "인생장터"
+   "인생버스"
   ]
  },
  {
-  "name": "인생 아리랑",
+  "name": "인생 사연 택배",
   "search": [
    {
-    "title": "인생 아리랑",
-    "id": "UCwLU4A23Oyeu5-HZtJUQAAw",
+    "title": "인생사연",
+    "id": "UCT2S9OFvyF4rMZZQeNcIu3Q",
     "info": [
-     "@인생이야기-u8z",
-     "구독자 5명"
+     "@life4yeon",
+     "구독자 24.2만명"
     ]
    },
    {
-    "title": "가수조성자TV화.8시 덕적도 아리랑.인생아리랑 ",
-    "id": "UCzQ-2ePY3dxv_KncvT2W95w",
+    "title": "사연택배",
+    "id": "UCfWJByjsSVx3cwOmyT8YydA",
     "info": [
-     "@가수조성자TV화8시919",
-     "구독자 1.03만명"
+     "@사연택배",
+     "구독자 2.24천명"
     ]
    },
    {
-    "title": "아리랑인생",
-    "id": "UCmOCWO5pad0mRqIIuDXRAoA",
+    "title": "김영자의 인생사연",
+    "id": "UCsycPBkPnNx3Q3yPjzKDQwg",
     "info": [
-     "@아리랑인생-u9h",
-     "구독자 1.69천명"
+     "@youngja_story",
+     "구독자 23명"
     ]
    },
    {
-    "title": "김홍재소리TV🩵인생아리랑.청춘가",
-    "id": "UCQAyGwcvqX8PhHBim4bOtLQ",
+    "title": "인생나무",
+    "id": "UCvfv8Pa0b_ZjPIQFpwz5P4g",
     "info": [
-     "@김홍재소리TV",
-     "구독자 92명"
+     "@인생나무럭",
+     "구독자 187명"
     ]
    },
    {
-    "title": "우서라 (인생 아리랑)",
-    "id": "UCsWITc8dETkQGmmK3IpfZow",
+    "title": "인생사연후반전",
+    "id": "UCI1MbcljATihmhzqQd2HDbg",
     "info": [
-     "@우서라승승장구",
-     "구독자 55명"
+     "@인생사연후반전",
+     "구독자 53명"
     ]
    },
    {
-    "title": "💎김근배💎조성자(화7시라이브)인생아리랑",
-    "id": "UCY1Lubkx2T667I9G0VdeUyg",
+    "title": "인생사연24시",
+    "id": "UCqs9b-z4XKD6-m6KnHIzOoA",
     "info": [
-     "@김근배.조성자TV화7시",
-     "구독자 256명"
+     "@인생사연24시",
+     "구독자 1.23만명"
     ]
    },
    {
-    "title": "아리랑 인생사연",
-    "id": "UCSPdSpaLu8l7RX8TcR0aO0Q",
+    "title": "마음속 인생사연",
+    "id": "UCcoG9VIgnbEiCf5LQnc8dSg",
     "info": [
-     "@아리랑인생사연-x5f",
-     "@아리랑인생사연-x5f"
+     "@정보의샘-t1m",
+     "구독자 9.85만명"
     ]
    },
    {
-    "title": "아리랑국제결혼TV",
-    "id": "UCZsVN_CMZFXQCyp4TlKuJ3A",
+    "title": "인생우체통",
+    "id": "UCVRv2R_TO0hqgBv4mAZ8Lyw",
     "info": [
-     "@아리랑국제결혼",
-     "구독자 2.49만명"
+     "@우리의인생우체통",
+     "구독자 1.13만명"
     ]
    },
    {
-    "title": "♡아리랑 인생♡",
-    "id": "UCTM4RW3mtzHGoQCtDM_9ivQ",
+    "title": "인생야기",
+    "id": "UCOlQ-IWfmBcy-0C9FNKZ81g",
     "info": [
-     "@아리랑인생",
-     "@아리랑인생"
+     "@인생야기",
+     "구독자 3.35천명"
     ]
    },
    {
-    "title": "인생가락",
-    "id": "UCPskSylOuuqFFm_pGhaUxKQ",
+    "title": "인생사연뜰",
+    "id": "UCAeKTeWJ9bM7XBdtKesa6jA",
     "info": [
-     "@인생가락original",
-     "구독자 632명"
+     "@인생사연뜰",
+     "구독자 9명"
     ]
    }
   ],
-  "handle": "인생아리랑",
+  "handle": "인생사연택배",
+  "handle_taken": []
+ },
+ {
+  "name": "인생 사연 가방",
+  "search": [
+   {
+    "title": "사랑방인생사연",
+    "id": "UCYIhR8llkK60MjgKTDmk6oQ",
+    "info": [
+     "@사랑방인생사연",
+     "구독자 6.92천명"
+    ]
+   },
+   {
+    "title": "사연 가방",
+    "id": "UCCaZP1FqW_UnyieZWm5wHNw",
+    "info": [
+     "@사연가방",
+     "구독자 1.31만명"
+    ]
+   },
+   {
+    "title": "오늘의인생사연",
+    "id": "UCIp7z7Ta6rhaCTBBfEhXEhQ",
+    "info": [
+     "@오늘의인생사연-n7m",
+     "구독자 1.91천명"
+    ]
+   },
+   {
+    "title": "꽃길같은인생",
+    "id": "UC5cv4EovfOw9WYCFMl02Q0g",
+    "info": [
+     "@꽃길같은인생",
+     "구독자 3.56천명"
+    ]
+   },
+   {
+    "title": "인생역전",
+    "id": "UC8JnMfy5NfoYc-iRXCwryiw",
+    "info": [
+     "@인생역전-m9g",
+     "@인생역전-m9g"
+    ]
+   },
+   {
+    "title": "시니어 인생 사연관",
+    "id": "UCxi3hrKLBnCvL1TXEH4u_vA",
+    "info": [
+     "@시니어인생사연관",
+     "구독자 6명"
+    ]
+   },
+   {
+    "title": "라디오 인생극장",
+    "id": "UCpjrh8oIyRoE7e_43mGi4kw",
+    "info": [
+     "@라디오인생극장-q9j",
+     "구독자 1.2천명"
+    ]
+   },
+   {
+    "title": "인생찐사연",
+    "id": "UCRp67ZcTguGqpkXpwjqawkw",
+    "info": [
+     "@인생찐사연1-1",
+     "구독자 6.69천명"
+    ]
+   },
+   {
+    "title": "인생사연 한트럭",
+    "id": "UCvALjBSCLkF3p3ZIEMOGg_A",
+    "info": [
+     "@인생사연한트럭",
+     "구독자 5.9천명"
+    ]
+   },
+   {
+    "title": "주름에 고인 사연",
+    "id": "UCMjhm33PH2Alyfw_KtNjCAA",
+    "info": [
+     "@주름에고인사연-k4c",
+     "구독자 301명"
+    ]
+   }
+  ],
+  "handle": "인생사연가방",
+  "handle_taken": []
+ },
+ {
+  "name": "인생 밥상",
+  "search": [
+   {
+    "title": "밥상인생",
+    "id": "UCnHk_l4GdUYLmpU4rweezng",
+    "info": [
+     "@user-babsang",
+     "구독자 4.19천명"
+    ]
+   },
+   {
+    "title": "오밥상 Oh! dining table",
+    "id": "UCqiKFK2EIQYEBfm6LjvSPSw",
+    "info": [
+     "@oh_diningtable",
+     "구독자 4.09만명"
+    ]
+   },
+   {
+    "title": "오여사 인생밥상",
+    "id": "UCIlyKvT8NgyPOuLGIO8l-mA",
+    "info": [
+     "@오여사인생밥상",
+     "@오여사인생밥상"
+    ]
+   },
+   {
+    "title": "인생밥상",
+    "id": "UC18U7UpcB_w3oJn7KQ3M_dA",
+    "info": [
+     "@인생밥상",
+     "구독자 150명"
+    ]
+   },
+   {
+    "title": "바다청년의인생밥상",
+    "id": "UCHqpIl6KpUA5YnFDbRW3UjQ",
+    "info": [
+     "@바다청년의인생밥상",
+     "구독자 118명"
+    ]
+   },
+   {
+    "title": "인생밥상 이야기",
+    "id": "UCgryu25Mobg2ffFnZqvb7kw",
+    "info": [
+     "@인생밥상이야기",
+     "구독자 9.7천명"
+    ]
+   },
+   {
+    "title": "건강한 인생밥상 스타일",
+    "id": "UCxt9uody7U0mAjKA2PMY0dg",
+    "info": [
+     "@건강한인생밥상스타일",
+     "구독자 113명"
+    ]
+   },
+   {
+    "title": "인생후반 10분 살림밥상",
+    "id": "UC3FCVDViD1_wErOZCI4uzBg",
+    "info": [
+     "@인생후반밥상",
+     "구독자 782명"
+    ]
+   },
+   {
+    "title": "찌니의 밥상 jini’s table",
+    "id": "UCLGzHjDLvxZ9RQqzdG6Dy7w",
+    "info": [
+     "@yummy-gd8kb",
+     "구독자 2.62만명"
+    ]
+   },
+   {
+    "title": "문성희의 평화가 깃든 밥상 | Peaceful Table",
+    "id": "UCeMIuPgMWXgwYvGTqdo4z_w",
+    "info": [
+     "@문성희평화가깃든밥상",
+     "구독자 3.79천명"
+    ]
+   }
+  ],
+  "handle": "인생밥상",
+  "handle_taken": [
+   "인생밥상"
+  ]
+ },
+ {
+  "name": "인생 사연 밥상",
+  "search": [
+   {
+    "title": "오여사 인생밥상",
+    "id": "UCIlyKvT8NgyPOuLGIO8l-mA",
+    "info": [
+     "@오여사인생밥상",
+     "@오여사인생밥상"
+    ]
+   },
+   {
+    "title": "사연밥상",
+    "id": "UCsmOIemsq8_uJk17PPog1YQ",
+    "info": [
+     "@사연밥상채널",
+     "구독자 3.63천명"
+    ]
+   },
+   {
+    "title": "하늘빛인생사연",
+    "id": "UCDlCRlQxFEMl87wamUc_tgA",
+    "info": [
+     "@하늘빛인생사연",
+     "구독자 3.12만명"
+    ]
+   },
+   {
+    "title": "인생사연이밥",
+    "id": "UCOlgXdBPK_tW84qrCjz8rRQ",
+    "info": [
+     "@인생사연이밥",
+     "구독자 14명"
+    ]
+   },
+   {
+    "title": "결혼인생사연",
+    "id": "UCPkdfzUpsmbDRAsqZgHsTCw",
+    "info": [
+     "@결혼인생사연",
+     "구독자 437명"
+    ]
+   },
+   {
+    "title": "두레밥상 인생이야기",
+    "id": "UC6Gu8USKv_whJlnC3XRI8CQ",
+    "info": [
+     "@두레밥상인생이야기",
+     "구독자 45명"
+    ]
+   },
+   {
+    "title": "시니어 인생사연tv",
+    "id": "UCiH3GuN3m97ewAkhkwLBYRw",
+    "info": [
+     "@Seniorlifestorytv",
+     "구독자 6명"
+    ]
+   },
+   {
+    "title": "부뚜막사연 | 따스한오늘 시니어 인생이야기",
+    "id": "UCAQbGUXATIW3KJWSLbwR1dg",
+    "info": [
+     "@buttumak_sayun",
+     "구독자 5.05천명"
+    ]
+   },
+   {
+    "title": "밥상위의 비밀이야기",
+    "id": "UCbwWUw6XsPMuUlmJcdEfRhA",
+    "info": [
+     "@밥상비밀",
+     "구독자 27명"
+    ]
+   },
+   {
+    "title": "막장시니어",
+    "id": "UClKYo9-O9cbi4bXmDXeTIHA",
+    "info": [
+     "@makjangsenior",
+     "@makjangsenior"
+    ]
+   }
+  ],
+  "handle": "인생사연밥상",
   "handle_taken": []
  },
  {
@@ -1267,14 +1101,6 @@
     ]
    },
    {
-    "title": "연순이",
-    "id": "UCG-Gm55YXtkChdtn3acx_Fw",
-    "info": [
-     "@연순e",
-     "구독자 98명"
-    ]
-   },
-   {
     "title": "해피플라워",
     "id": "UCikVb4L0ZFVnQuTSkbt0GtA",
     "info": [
@@ -1307,6 +1133,14 @@
     ]
    },
    {
+    "title": "꽃수레 플라워스토리",
+    "id": "UCb8oiVDPTKiW9AIOQsnpziw",
+    "info": [
+     "@꽃수레플라워스토리",
+     "구독자 540명"
+    ]
+   },
+   {
     "title": "NaraBloom 꽃피어나라",
     "id": "UCSDuOS3tvDJDtzwRM0UnX_A",
     "info": [
@@ -1316,180 +1150,6 @@
    }
   ],
   "handle": "인생꽃바구니",
-  "handle_taken": []
- },
- {
-  "name": "인생 보자기",
-  "search": [
-   {
-    "title": "인생사연 이야기보자기",
-    "id": "UC-OT2zoIn8sz1weanpVgqew",
-    "info": [
-     "@인생사연이야기보자기",
-     "@인생사연이야기보자기"
-    ]
-   },
-   {
-    "title": "야담보자기",
-    "id": "UCZIY3V9K29D8OKXzf3GZrOw",
-    "info": [
-     "@yadambozagi",
-     "구독자 1.83천명"
-    ]
-   },
-   {
-    "title": "비단보자기",
-    "id": "UCrxeImb5Ou8YWI_qqftSJtQ",
-    "info": [
-     "@BedanStory",
-     "구독자 87명"
-    ]
-   },
-   {
-    "title": "황금보자기",
-    "id": "UC0MeLWtWvFg9svzUwMp0PdA",
-    "info": [
-     "@황금보자기GOLD",
-     "구독자 15명"
-    ]
-   },
-   {
-    "title": "이야기보자기",
-    "id": "UCgCZwpbeVZeqZMscQ3QfNbg",
-    "info": [
-     "@이야기보자기",
-     "구독자 2.55천명"
-    ]
-   },
-   {
-    "title": "인생수첩",
-    "id": "UCv0wP1ZTtr5pT0-WqXCN-Bw",
-    "info": [
-     "@인생수첩-story",
-     "구독자 2.11천명"
-    ]
-   },
-   {
-    "title": "사연보자기",
-    "id": "UCSFZ4gHNmgDPn4NnlRwusrA",
-    "info": [
-     "@KoreanLifeStory-sh",
-     "구독자 6명"
-    ]
-   },
-   {
-    "title": "인생파란",
-    "id": "UCLaehxBoJGVvyPzz5Tkkb7A",
-    "info": [
-     "@인생파란_1",
-     "구독자 1.68만명"
-    ]
-   },
-   {
-    "title": "인생내것",
-    "id": "UC9PQFPp-JI4Klny41arO7dg",
-    "info": [
-     "@인생내것11",
-     "구독자 3명"
-    ]
-   },
-   {
-    "title": "인생보리",
-    "id": "UCJGcaMGwcGp1_Vees-_mQ9g",
-    "info": [
-     "@인생보리",
-     "구독자 187명"
-    ]
-   }
-  ],
-  "handle": "인생보자기",
-  "handle_taken": []
- },
- {
-  "name": "인생 툇마루",
-  "search": [
-   {
-    "title": "인생 툇마루",
-    "id": "UCT9CqBFDiXCatMvKZ8Gbt7Q",
-    "info": [
-     "@살림치트키tv",
-     "구독자 1.01만명"
-    ]
-   },
-   {
-    "title": "인생의 툇마루",
-    "id": "UC6z6TAVp9OCwISjw5K7DV5g",
-    "info": [
-     "@인생의툇마루",
-     "@인생의툇마루"
-    ]
-   },
-   {
-    "title": "툇마루 인생담",
-    "id": "UCFfSGHMNpFikMXwoE_r4Ggg",
-    "info": [
-     "@toenmarutales",
-     "구독자 209명"
-    ]
-   },
-   {
-    "title": "툇마루",
-    "id": "UCpn-x_bG87Rd9Vb784s790A",
-    "info": [
-     "@툇마루-t5p",
-     "구독자 2.73천명"
-    ]
-   },
-   {
-    "title": "툇마루",
-    "id": "UCcZHite0xNsWeGIDKSggdmQ",
-    "info": [
-     "@toetmaru",
-     "@toetmaru"
-    ]
-   },
-   {
-    "title": "툇마루 철학",
-    "id": "UCzohhUVOn9S9HcRpwwGO_CQ",
-    "info": [
-     "@툇마루철학",
-     "구독자 116명"
-    ]
-   },
-   {
-    "title": "우리툇마루",
-    "id": "UCtaLV0glRwTOgq47ser-fVA",
-    "info": [
-     "@우리툇마루",
-     "구독자 270명"
-    ]
-   },
-   {
-    "title": "툇마루 서재",
-    "id": "UCdhoJdbOYHhMTJ-7mZ3E7Bg",
-    "info": [
-     "@Toenmaru_Seojae",
-     "구독자 4명"
-    ]
-   },
-   {
-    "title": "마음 툇마루",
-    "id": "UCsfmEr3mazP7kpNU-f_Dm3w",
-    "info": [
-     "@마음툇마루",
-     "구독자 4명"
-    ]
-   },
-   {
-    "title": "마음의 툇마루",
-    "id": "UC5F3jS5CH3My5Zr5dMWnKHQ",
-    "info": [
-     "@Mind_Toetmaru",
-     "구독자 1명"
-    ]
-   }
-  ],
-  "handle": "인생툇마루",
   "handle_taken": []
  },
  {
@@ -1520,14 +1180,6 @@
     ]
    },
    {
-    "title": "시니어 지혜 라디오",
-    "id": "UCbMbcR8NMTv5k9Pg3bWcflg",
-    "info": [
-     "@시니어지혜라디오",
-     "구독자 1명"
-    ]
-   },
-   {
     "title": "인생다정",
     "id": "UCha9_GUkVpX4mElU3f2_roA",
     "info": [
@@ -1541,6 +1193,14 @@
     "info": [
      "@그날의시니어",
      "@그날의시니어"
+    ]
+   },
+   {
+    "title": "시니어 지혜 라디오",
+    "id": "UCbMbcR8NMTv5k9Pg3bWcflg",
+    "info": [
+     "@시니어지혜라디오",
+     "구독자 1명"
     ]
    },
    {
@@ -1560,23 +1220,288 @@
     ]
    },
    {
-    "title": "굽이굽이 인생사 사연방",
-    "id": "UCNM8_3Xiwg2AVuAvzt9iF-g",
-    "info": [
-     "@gubigubi_story",
-     "구독자 2명"
-    ]
-   },
-   {
     "title": "구름인생지혜",
     "id": "UCFifPmU_zP9tihZZ-pLzbeQ",
     "info": [
      "@구름인생지혜",
      "구독자 18명"
     ]
+   },
+   {
+    "title": "굽이굽이 인생사 사연방",
+    "id": "UCNM8_3Xiwg2AVuAvzt9iF-g",
+    "info": [
+     "@gubigubi_story",
+     "구독자 2명"
+    ]
    }
   ],
   "handle": "인생굽이라디오",
+  "handle_taken": []
+ },
+ {
+  "name": "인생 사연 소풍",
+  "search": [
+   {
+    "title": "인생소풍이야기",
+    "id": "UCz1u77cNymxErSWiMcjlWGA",
+    "info": [
+     "@인생소풍이야기",
+     "구독자 613명"
+    ]
+   },
+   {
+    "title": "인생소풍",
+    "id": "UCuKx4xeOLksXzAdGcnJYUQg",
+    "info": [
+     "@인생소풍-f6o",
+     "구독자 5명"
+    ]
+   },
+   {
+    "title": "소풍인생 - 노후 지혜와 사연 이야기",
+    "id": "UCacEGsOAWhv1XloLeJSYgvA",
+    "info": [
+     "@소풍인생",
+     "구독자 5.82천명"
+    ]
+   },
+   {
+    "title": "인생소풍",
+    "id": "UC9QxgoLP6pYUdnTckpJLU0Q",
+    "info": [
+     "@인생소풍라디오",
+     "구독자 95명"
+    ]
+   },
+   {
+    "title": "인생소풍 오전10시",
+    "id": "UCqJjD2XhOgAb8QkxIWbR8xA",
+    "info": [
+     "@인생소풍오전10시",
+     "구독자 3명"
+    ]
+   },
+   {
+    "title": "소풍사연",
+    "id": "UCdP1fxk2rEUFtCYi4gqE69Q",
+    "info": [
+     "@소풍사연",
+     "구독자 84명"
+    ]
+   },
+   {
+    "title": "소풍-인생풍경",
+    "id": "UCWWXbxHirXWBvh9Sv2Ks19g",
+    "info": [
+     "@소풍-인생풍경",
+     "구독자 399명"
+    ]
+   },
+   {
+    "title": "달빛소풍",
+    "id": "UC_VqVn1vlkqvgXgXuHhZlCw",
+    "info": [
+     "@달빛소풍",
+     "구독자 18명"
+    ]
+   },
+   {
+    "title": "마음 소풍 사연",
+    "id": "UCSo_DsA2yC_q3A6OHUA1OfA",
+    "info": [
+     "@마음소풍채널",
+     "구독자 1.01천명"
+    ]
+   },
+   {
+    "title": "소풍같은인생이야기",
+    "id": "UC-uxsF8N0EvcLrYMdi6w2QA",
+    "info": [
+     "@소풍같은인생이야기",
+     "구독자 5.34천명"
+    ]
+   }
+  ],
+  "handle": "인생사연소풍",
+  "handle_taken": [
+   "인생사연소풍"
+  ]
+ },
+ {
+  "name": "인생 소풍",
+  "search": [
+   {
+    "title": "인생소풍",
+    "id": "UCB1yw_Nqgqybx-xHgsncAZg",
+    "info": [
+     "@인생소풍100",
+     "구독자 53명"
+    ]
+   },
+   {
+    "title": "인생소풍이야기",
+    "id": "UCz1u77cNymxErSWiMcjlWGA",
+    "info": [
+     "@인생소풍이야기",
+     "구독자 613명"
+    ]
+   },
+   {
+    "title": "소풍같은 인생 이화TV",
+    "id": "UCpcTvtJfD2GQjZpVR8rfCwQ",
+    "info": [
+     "@소풍같은인생이화TV",
+     "구독자 132명"
+    ]
+   },
+   {
+    "title": "소풍인생굿",
+    "id": "UClsIJxVH35WHEKL0-EV9cpw",
+    "info": [
+     "@소풍인생굿",
+     "구독자 306명"
+    ]
+   },
+   {
+    "title": "인생 소풍",
+    "id": "UCXQXX8n1jYZkMwnz8uSTTEg",
+    "info": [
+     "@인생소풍-g8k",
+     "구독자 7명"
+    ]
+   },
+   {
+    "title": "인생소풍",
+    "id": "UCfH7WHMEtmxRKhyqWlV49mQ",
+    "info": [
+     "@인생소풍-g8m",
+     "구독자 3명"
+    ]
+   },
+   {
+    "title": "인생소풍",
+    "id": "UCCGpcFK-K9hv58UsvMhh7pQ",
+    "info": [
+     "@인생소풍-i1g",
+     "구독자 1명"
+    ]
+   },
+   {
+    "title": "인생소풍TV",
+    "id": "UCPvw7QLO3R7MWNyX_q_rM6w",
+    "info": [
+     "@인생소풍TV",
+     "구독자 37명"
+    ]
+   },
+   {
+    "title": "인생소풍",
+    "id": "UCJU3lXG37Dpto50FlbwI7Lg",
+    "info": [
+     "@소풍-i5y",
+     "구독자 2명"
+    ]
+   },
+   {
+    "title": "인생소풍",
+    "id": "UCumkTV9t_PBQhkeOLgqDzWw",
+    "info": [
+     "@인생소풍-l7t",
+     "구독자 18명"
+    ]
+   }
+  ],
+  "handle": "인생소풍",
+  "handle_taken": [
+   "인생소풍"
+  ]
+ },
+ {
+  "name": "인생 사연 마을",
+  "search": [
+   {
+    "title": "따뜻한 사연마을",
+    "id": "UCIyPtLr1pKRmOmIxpHDyHQg",
+    "info": [
+     "@따뜻한사연마을-d1z",
+     "@따뜻한사연마을-d1z"
+    ]
+   },
+   {
+    "title": "인생사연 꽃마을",
+    "id": "UCu3gCgOI4gzLWFgMhopz3Ww",
+    "info": [
+     "@인생사연꽃마을",
+     "@인생사연꽃마을"
+    ]
+   },
+   {
+    "title": "인생앨범",
+    "id": "UCu9YDqhfguNVX6bBN0d_nMw",
+    "info": [
+     "@인생앨범",
+     "구독자 1명"
+    ]
+   },
+   {
+    "title": "사연명품",
+    "id": "UCjmNyXHNSv75y0Lj2TbiBlg",
+    "info": [
+     "@사연명품",
+     "구독자 102명"
+    ]
+   },
+   {
+    "title": "다사다난 인생사",
+    "id": "UCxYDdLOAWmOmGf-uLT5BvgQ",
+    "info": [
+     "@다사다난인생사",
+     "구독자 918명"
+    ]
+   },
+   {
+    "title": "달봄인생",
+    "id": "UCuXqu1RdbHXertuEKX6lv4Q",
+    "info": [
+     "@달봄인생",
+     "구독자 2.69만명"
+    ]
+   },
+   {
+    "title": "인생봄날사연",
+    "id": "UCK5sTuYzJS4AQG_JUbJToRQ",
+    "info": [
+     "@인생봄날사연_1",
+     "구독자 2.35만명"
+    ]
+   },
+   {
+    "title": "인생극장마을",
+    "id": "UCN2dhoJcLaA0dzbGHMgKt6Q",
+    "info": [
+     "@인생극장마을",
+     "@인생극장마을"
+    ]
+   },
+   {
+    "title": "사연마을",
+    "id": "UCjNoMMTQ4zoLBD5MyRlDp8w",
+    "info": [
+     "@사연마을080",
+     "구독자 5.85천명"
+    ]
+   },
+   {
+    "title": "인생마을",
+    "id": "UCxCQsfKlHs8lUZRBhCigf8A",
+    "info": [
+     "@인생마을",
+     "구독자 12명"
+    ]
+   }
+  ],
+  "handle": "인생사연마을",
   "handle_taken": []
  }
 ]
