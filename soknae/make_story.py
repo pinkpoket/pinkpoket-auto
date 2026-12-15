@@ -228,7 +228,8 @@ GEMINI_MODELS = ("gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini
 GEMINI_STYLE = ("다음 글을 예순 후반의 한국 여성이 라디오에서 자기 인생 이야기를 들려주듯 읽어 주세요. "
                 "차분하고 따뜻하게, 조금 느리게, 한 줄이 끝날 때마다 자연스럽게 잠깐 쉬면서 읽어 주세요. "
                 "따옴표 안의 말은 그 사람 말투를 살려서 읽고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
-CHUNK_CHARS = 1800  # 한 번에 읽힐 글자 수 (약 5분, 요청 수를 줄이려고 — 한 번에 최대 약 8분까지 가능)
+CHUNK_CHARS = 260   # 한 번에 읽힐 글자 수 — 2026-12-16 핑포: "목소리가 갈라지고 뒤로 갈수록 자막이 어긋난다"
+CHUNK_SENTS = 3     #   → 길게 한 번에 읽히면 목소리가 거칠어지고 문장 경계 찾기가 틀어져서, 3문장 이하로 짧게 끊는다
 
 
 class QuotaError(RuntimeError):
@@ -314,33 +315,45 @@ def gemini_voice(items, audio, rate):
     # 덩어리 나누기: 목차가 바뀌는 곳에서 끊고, 900자 안팎으로
     chunks, cur, size = [], [], 0
     for i, it in enumerate(items):
-        if cur and (it[2] or size + len(it[0]) > CHUNK_CHARS):
+        if cur and (it[2] or size + len(it[0]) > CHUNK_CHARS or len(cur) >= CHUNK_SENTS):
             chunks.append(cur); cur, size = [], 0
         cur.append(i); size += len(it[0])
     if cur:
         chunks.append(cur)
     t0 = time.time()
     times = [0.0] * len(items)
+
+    def make(k):
+        idx = chunks[k]
+        wav = os.path.join(WORK, f"g{k:03d}.wav")
+        text = "\n".join(ms.speakable(items[i][0]) for i in idx)
+        gemini_tts(text, voice, wav)
+        trimmed = wav + ".t.wav"  # 앞뒤 조용한 부분 다듬기
+        ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
+                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                "silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ar", str(rate), "-ac", "1", trimmed])
+        return trimmed, split_times(trimmed, [items[i][0] for i in idx], rate)
+
+    done = [0]
+    def job(k):
+        r = make(k)
+        done[0] += 1
+        if done[0] % 20 == 0:
+            print(f"[음성] 제미나이 {done[0]}/{len(chunks)}")
+        return r
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(job, range(len(chunks))))
     with wave.open(audio, "wb") as wo:
         wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
-        for k, idx in enumerate(chunks):
-            wav = os.path.join(WORK, f"g{k:03d}.wav")
-            text = "\n".join(ms.speakable(items[i][0]) for i in idx)
-            gemini_tts(text, voice, wav)
-            # 앞뒤 조용한 부분 다듬기
-            trimmed = wav + ".t.wav"
-            ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
-                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ar", str(rate), "-ac", "1", trimmed])
-            parts = split_times(trimmed, [items[i][0] for i in idx], rate)
+        for idx, (trimmed, parts) in zip(chunks, results):
             with wave.open(trimmed, "rb") as wi:
                 wo.writeframes(wi.readframes(wi.getnframes()))
+            # 덩어리 사이 쉼: 목차가 끝나면 길게, 아니면 문장 사이만큼
             pad = items[idx[-1]][1]
             wo.writeframes(b"\x00\x00" * int(pad * rate))
             for i, d in zip(idx, parts):
                 times[i] = d
             times[idx[-1]] += pad
-            print(f"[음성] 제미나이 {k + 1}/{len(chunks)} ({sum(parts):.0f}초)")
         wo.writeframes(b"\x00\x00" * int(END_SECS * rate))
     print(f"[음성] 제미나이 {len(chunks)}번 요청, {time.time() - t0:.0f}초")
     return times
@@ -405,10 +418,16 @@ def build(script, out_path):
     t0 = time.time()
     ms.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
             "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
-            "-crf", "28", "-g", str(FPS * 10), "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+            "-crf", "28", "-g", str(FPS * 10), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
             "-t", f"{total:.2f}", "-movflags", "+faststart", out_path])
     print(f"[영상] {time.time() - t0:.0f}초, {os.path.getsize(out_path) / 1e6:.0f}MB")
-    ms.master_audio(out_path)
+    if (script.get("tts_engine") or ch.P.get("tts_engine", "edge")) == "gemini":
+        tmp = out_path + ".m.mp4"  # 2026-12-16: 갈라지는 소리 방지 — 자음 강조·압축 없이 크기만 고르게
+        ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out_path, "-af", "highpass=f=70,loudnorm=I=-15:TP=-2:LRA=9",
+                "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp])
+        os.replace(tmp, out_path)
+    else:
+        ms.master_audio(out_path)
     thumb = os.path.join(WORK, "thumb.jpg")
     thumbnail(script.get("thumb_lines") or [script["title"]], thumb)
     return ms.duration(out_path), marks, thumb, pngs
