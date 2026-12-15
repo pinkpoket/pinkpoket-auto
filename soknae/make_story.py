@@ -333,6 +333,8 @@ def main():
             if os.environ.get("DRY_RUN") == "1":
                 save_preview(name, video, thumb, pngs, desc)
                 print(desc)
+                entry["preview"] = True
+                log(entry)
                 continue
             vid, privacy = ms.yt_upload(video, script["title"], desc, script.get("tags", []), shorts=False)
             entry.update(video_id=vid, url=f"https://youtu.be/{vid}", privacy=privacy)
