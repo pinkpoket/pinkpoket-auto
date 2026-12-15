@@ -224,12 +224,17 @@ def edge_voice(items, audio, rate, voice):
 
 
 # ---------------------------------------------------------------- 제미나이 목소리 (2026-12-15 핑포 선택: 7번 Gacrux 성숙)
-GEMINI_MODELS = ("gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-2.5-pro-preview-tts")
+# 2.5 Flash TTS (출력 100만 개당 10달러). preview 모델은 종료 예정이라 정식 이름을 먼저 쓴다
+GEMINI_MODELS = ("gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts")
 GEMINI_STYLE = ("다음 글을 예순 후반의 한국 여성이 라디오에서 자기 인생 이야기를 들려주듯 읽어 주세요. "
                 "차분하고 따뜻하게, 조금 느리게, 한 줄이 끝날 때마다 자연스럽게 잠깐 쉬면서 읽어 주세요. "
                 "따옴표 안의 말은 그 사람 말투를 살려서 읽고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
-CHUNK_CHARS = 260   # 한 번에 읽힐 글자 수 — 2026-12-16 핑포: "목소리가 갈라지고 뒤로 갈수록 자막이 어긋난다"
-CHUNK_SENTS = 3     #   → 길게 한 번에 읽히면 목소리가 거칠어지고 문장 경계 찾기가 틀어져서, 3문장 이하로 짧게 끊는다
+# 한 번에 읽힐 양 (2026-12-16): 5분씩 길게 읽히면 목소리가 갈라지고 자막이 밀림, 3문장씩은 요청이 너무 많아
+# 유료 1등급 하루 한도(TTS 100번/일, 10번/분)에 걸림 → 6문장·450자(약 1분 15초) 이하로 끊어 1시간 영상 ≈ 40~45번
+CHUNK_CHARS = 450
+CHUNK_SENTS = 6
+MAX_REQUESTS = 90   # 이보다 많이 필요하면 돈을 쓰기 전에 멈춘다 (하루 100번 한도)
+CACHE = os.path.join(HERE, "_tts_cache")  # 이미 만든 덩어리 음성은 다시 돈 내고 만들지 않게 보관 (Actions 캐시)
 
 
 class QuotaError(RuntimeError):
@@ -323,11 +328,24 @@ def gemini_voice(items, audio, rate):
     t0 = time.time()
     times = [0.0] * len(items)
 
+    import hashlib
+    os.makedirs(CACHE, exist_ok=True)
+    texts = ["\n".join(ms.speakable(items[i][0]) for i in idx) for idx in chunks]
+    keys = [hashlib.sha1(f"{voice}|{GEMINI_STYLE}|{t}".encode()).hexdigest()[:20] for t in texts]
+    need = sum(1 for k in keys if not os.path.exists(os.path.join(CACHE, k + ".wav")))
+    print(f"[음성] 제미나이 덩어리 {len(chunks)}개 중 새로 만들 것 {need}개 (나머지는 보관된 음성)")
+    if need > MAX_REQUESTS:
+        raise QuotaError(f"요청이 {need}번 필요해 하루 한도(100번)를 넘을 수 있어 시작 전에 멈춤 — 대본을 나누거나 덩어리를 키워야 함")
+
     def make(k):
         idx = chunks[k]
         wav = os.path.join(WORK, f"g{k:03d}.wav")
-        text = "\n".join(ms.speakable(items[i][0]) for i in idx)
-        gemini_tts(text, voice, wav)
+        cached = os.path.join(CACHE, keys[k] + ".wav")
+        if os.path.exists(cached):
+            shutil.copy(cached, wav)
+        else:
+            gemini_tts(texts[k], voice, wav)
+            shutil.copy(wav, cached)
         trimmed = wav + ".t.wav"  # 앞뒤 조용한 부분 다듬기
         ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
                 "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
@@ -341,7 +359,7 @@ def gemini_voice(items, audio, rate):
         if done[0] % 20 == 0:
             print(f"[음성] 제미나이 {done[0]}/{len(chunks)}")
         return r
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:  # 분당 10번 한도라 동시에 2개만
         results = list(ex.map(job, range(len(chunks))))
     with wave.open(audio, "wb") as wo:
         wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
@@ -505,6 +523,8 @@ def main():
                 print(desc)
                 entry["preview"] = True
                 log(entry)
+                os.makedirs(os.path.join(HERE, "preview_done"), exist_ok=True)
+                shutil.move(path, os.path.join(HERE, "preview_done", os.path.basename(path)))
                 continue
             vid, privacy = ms.yt_upload(video, script["title"], desc, script.get("tags", []), shorts=False)
             entry.update(video_id=vid, url=f"https://youtu.be/{vid}", privacy=privacy)
