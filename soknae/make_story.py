@@ -99,22 +99,40 @@ def base_frame(title):
         img.paste(ic, (50, top + 26), mask)
     except Exception:  # noqa: BLE001
         pass
-    fb = kfont(FONT_BOLD, 40)
-    d.text((290, top + 34), "인생속내 · 오늘의 사연", font=fb, fill=GOLD)
-    ft = kfont(FONT_BOLD, 54)
-    lines = wrap(d, title, ft, W - 340)[:2]
-    if len(wrap(d, title, ft, W - 340)) > 2:
-        lines[-1] = lines[-1].rstrip(" .…") + "…"
-    y = top + 96
+    fb = kfont(FONT_BOLD, 42)
+    d.text((290, top + 40), "인생속내 · 오늘의 사연", font=fb, fill=GOLD)
+    # 짧은 제목을 띠에 (2026-12-15): 한 줄에 들어가면 크게, 아니면 두 줄
+    ft = kfont(FONT_BOLD, 62)
+    if d.textlength(title, font=ft) <= W - 340:
+        d.text((290, top + 112), title, font=ft, fill=CREAM)
+        return img
+    ft = kfont(FONT_BOLD, 52)
+    lines = wrap(d, title, ft, W - 340)
+    if len(lines) > 2:
+        lines = lines[:2]
+        lines[-1] = lines[-1].rstrip(" ,.…") + "…"
+    y = top + 100
     for ln in lines:
         d.text((290, y), ln, font=ft, fill=CREAM)
-        y += 70
+        y += 64
     return img
 
 
-def text_frame(base, sentence, out):
+def chapter_tag(d, chapter):
+    """아래 띠 오른쪽 위: 지금 듣고 있는 목차 (중간부터 들어도 어디쯤인지 보이게, 2026-12-15 핑포 결정)."""
+    if not chapter:
+        return
+    f = kfont(FONT_BOLD, 38)
+    tw = d.textlength(chapter, font=f)
+    x1, y0 = W - 50, 830 + 34
+    d.rounded_rectangle([x1 - tw - 48, y0, x1, y0 + 62], radius=31, fill=GOLD)
+    d.text((x1 - tw - 24, y0 + 8), chapter, font=f, fill=(40, 16, 18))
+
+
+def text_frame(base, sentence, out, chapter=""):
     img = base.copy()
     d = ImageDraw.Draw(img)
+    chapter_tag(d, chapter)
     color = QUOTE if any(q in sentence for q in "\"“”") else WHITE
     for size in (100, 88, 76, 66):
         f = kfont(FONT_BLACK, size)
@@ -184,30 +202,31 @@ def build(script, out_path):
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK, exist_ok=True)
     # 1) 문장 목록: (문장, 뒤에 쉴 초, 목차 시작 표시)
-    items = []
+    items = []  # [문장, 뒤에 쉴 초, 목차 시작 표시, 화면에 보일 목차]
     hook = [x for x in script.get("hook", []) if x.strip()]
     for s in hook:
-        items.append([s, SENT_PAD, None])
+        items.append([s, SENT_PAD, None, ""])
     for s in (GREETING, SUB_OPEN):
-        items.append([s, SENT_PAD, None])
+        items.append([s, SENT_PAD, None, ""])
     if items:
         items[-1][1] = PART_PAD
-    for p in script["parts"]:
+    for n, p in enumerate(script["parts"], 1):
         sents = [x.strip() for x in p["sentences"] if x.strip()]
         for k, s in enumerate(sents):
-            items.append([s, PART_PAD if k == len(sents) - 1 else SENT_PAD, p["title"] if k == 0 else None])
+            items.append([s, PART_PAD if k == len(sents) - 1 else SENT_PAD, p["title"] if k == 0 else None,
+                          f"{n}. {p['title']}"])
     outro = [x for x in script.get("outro", []) if x.strip()]
     if not any("구독" in x for x in outro):
         outro.append(SUB_LINE)
     for s in outro:
-        items.append([s, SENT_PAD, None])
+        items.append([s, SENT_PAD, None, "마무리"])
     print(f"[대본] 문장 {len(items)}개, 글자 {sum(len(i[0]) for i in items):,}자")
 
     # 2) 음성 (문장마다) → wav
     def speak(i):
         mp3 = os.path.join(WORK, f"a{i:04d}.mp3")
         wav = os.path.join(WORK, f"a{i:04d}.wav")
-        ms.tts(items[i][0], VOICE, mp3)
+        ms.tts(items[i][0], script.get("voice") or VOICE, mp3)
         to_wav(mp3, wav)
         return wav
     t0 = time.time()
@@ -221,7 +240,7 @@ def build(script, out_path):
     times, marks, t = [], [], 0.0
     with wave.open(audio, "wb") as wo:
         wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
-        for (text, pad, mark), wv in zip(items, wavs):
+        for (text, pad, mark, _), wv in zip(items, wavs):
             with wave.open(wv, "rb") as wi:
                 frames = wi.readframes(wi.getnframes())
             n = len(frames) // 2
@@ -241,7 +260,7 @@ def build(script, out_path):
     lst = os.path.join(WORK, "frames.txt")
     def draw(i):
         png = os.path.join(WORK, f"f{i:04d}.png")
-        text_frame(base, items[i][0], png)
+        text_frame(base, items[i][0], png, items[i][3])
         return png
     with ThreadPoolExecutor(max_workers=2) as ex:
         pngs = list(ex.map(draw, range(len(items))))
