@@ -930,5 +930,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261215-1822.json",
+  "at": "2026-12-15 09:27",
+  "title": "11월 코픽스 3.74%로 상승, 2년 11개월 만에 최고 금리 기록",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.3,
+  "ai_images": 0,
+  "video_id": "R0XULxC-jRw",
+  "url": "https://youtube.com/shorts/R0XULxC-jRw",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
