@@ -135,7 +135,37 @@ def style_number(photo, text, tag):
     return img.convert("RGB")
 
 
-STYLES = {"left": style_left, "band": style_band, "number": style_number}
+def style_quote(photo, text, quote):
+    """한 사람 주인공형(2026-12-15, 사람사이 라디오 벤치마킹): 위쪽 노란 상자에 주인공 말 한마디 + 아래 왼쪽 큰 글씨."""
+    img = cover(photo, TW, TH).convert("RGBA")
+    shade = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for x in range(TW):
+        a = int(235 * max(0.0, 1 - x / (TW * 0.8)) ** 0.9)
+        sd.line([(x, 0), (x, TH)], fill=(10, 10, 10, a))
+    img.alpha_composite(shade)
+    d = ImageDraw.Draw(img)
+    q = "“" + quote.strip().strip("\"“”") + "”"
+    size = 76
+    while size > 44 and d.textlength(q, font=ms.font(size)) > TW - 170:
+        size -= 2
+    fq = ms.font(size)
+    qw = d.textlength(q, font=fq)
+    d.rounded_rectangle([40, 34, 40 + qw + 56, 34 + size + 44], radius=18, fill=YELLOW)
+    d.text((68, 34 + 14), q, font=fq, fill=BLACK)
+    lines = parse(text)
+    top = 34 + size + 44 + 30
+    f = fit_font(d, lines, 820, 140)
+    lh = int(f.size * 1.18)
+    y = top + (TH - top - lh * len(lines)) // 2
+    for ln in lines:
+        draw_rich(d, 56, y, ln, f)
+        y += lh
+    paste_logo(img, TW - 140, TH - 140)
+    return img.convert("RGB")
+
+
+STYLES = {"left": style_left, "band": style_band, "number": style_number, "quote": style_quote}
 
 
 def make(photo, out, text, tag="", style="left"):

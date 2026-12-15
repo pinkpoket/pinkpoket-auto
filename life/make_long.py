@@ -409,8 +409,11 @@ def build(script, out_path):
     ms.master_audio(out_path)  # 시니어 듣기용 소리 다듬기 (2026-12-05)
     thumb = os.path.join(WORK, "thumb.jpg")
     import thumbs  # 왼쪽 글씨형(A) 썸네일
-    thumbs.make(raw[0], thumb, script.get("thumbnail_text") or script["title"][:16],
-                script.get("thumb_badge", ""), "left")
+    if script.get("thumb_quote"):  # 한 사람 주인공형: 위쪽 노란 상자에 주인공 말 한마디 (2026-12-15)
+        thumbs.make(raw[0], thumb, script.get("thumbnail_text") or script["title"][:16], script["thumb_quote"], "quote")
+    else:
+        thumbs.make(raw[0], thumb, script.get("thumbnail_text") or script["title"][:16],
+                    script.get("thumb_badge", ""), "left")
     return ms.duration(out_path), marks, thumb
 
 
@@ -482,6 +485,7 @@ def main():
             script = json.load(open(path, encoding="utf-8"))
             entry["title"] = script["title"]
             entry["opener"] = script.get("opener") or "two"  # 시작 방식 비교 (2026-12-11): two/scene/line/ask
+            entry["format"] = script.get("format") or "basic"  # 한 사람 주인공형(hero) 시험 비교 (2026-12-15)
             video = os.path.join(OUT, f"{name}.mp4")
             secs, marks, thumb = build(script, video)
             entry["seconds"] = round(secs, 1)
