@@ -1,0 +1,5 @@
+{
+ "1_지금방식_가크룩스": "ok (gemini-2.5-flash-preview-tts)",
+ "2_새지시_가크룩스": "실패 200: {\n  \"candidates\": [\n    {\n      \"finishReason\": \"OTHER\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 225,\n    \"totalTokenCount\": 225,\n    \"promptTokensDetails\": [\n      {\n",
+ "3_새지시_아케르나르": "ok (gemini-2.5-flash-preview-tts)"
+}
