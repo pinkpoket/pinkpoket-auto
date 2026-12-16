@@ -1416,5 +1416,19 @@
   "url": "https://youtube.com/shorts/OWzCUL5zNNQ",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261216-1821.json",
+  "at": "2026-12-16 09:22",
+  "title": "자식 앞에서 내가 죽으면, 이 말은 이제 그만하세요",
+  "voice": "ko-KR-InJoonNeural",
+  "caption": "plain",
+  "sub_cta": true,
+  "seconds": 44.9,
+  "ai_images": 4,
+  "video_id": "qzeRCLf7Mh0",
+  "url": "https://youtube.com/shorts/qzeRCLf7Mh0",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
