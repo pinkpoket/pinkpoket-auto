@@ -140,10 +140,7 @@ THEMES = {
                  dark="#4a1f35", dash="#e7a9c4", notice=""),
     "travel": dict(prefix="여행 원고", bg="#f2f8fd", main="#2b7bb9", hover="#1f6299", line="#bcd8ef",
                    dark="#1f3a4a", dash="#9cc3e4",
-                   notice='<div class="box notice"><b>✈️ 여행 블로그(pingpo-trip)에 올릴 원고예요</b> — 살림 블로그와 헷갈리지 않게 확인해 주세요'
-                          '<div style="margin-top:8px">🔗 이웃추가 주소: <span id="buddy">https://m.blog.naver.com/BuddyAddForm.naver?blogId=pingpo-trip</span></div>'
-                          '<button class="btn" onclick="cpText(\'buddy\')">이웃추가 주소 복사</button><div class="ok" id="msg2"></div>'
-                          '<div class="note">맨 아래 이웃추가 배너에 이 주소 링크가 걸려 있어요. 붙여 넣은 뒤 링크가 빠졌으면 배너 사진을 누르고 → 🔗 링크 버튼 → 이 주소를 넣어 주세요.</div></div>'),
+                   notice='<div class="box notice"><b>✈️ 여행 블로그(pingpo-trip)에 올릴 원고예요</b> — 살림 블로그와 헷갈리지 않게 확인해 주세요</div>'),
 }
 
 
