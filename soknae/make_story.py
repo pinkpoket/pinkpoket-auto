@@ -234,6 +234,10 @@ GEMINI_STYLE = ("다음 글을 라디오 사연 진행자가 듣는 분께 이�
                 "조금 느리게, 한 줄이 끝날 때마다 잠깐 쉬고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
 # 한 번에 읽힐 양 (2026-12-16): 5분씩 길게 읽히면 목소리가 갈라지고 자막이 밀림, 3문장씩은 요청이 너무 많아
 # 유료 1등급 하루 한도(TTS 100번/일, 10번/분)에 걸림 → 6문장·450자(약 1분 15초) 이하로 끊어 1시간 영상 ≈ 40~45번
+# 처음 미리보기 때 쓴 말투 지시 (2026-12-16 첫 영상은 핑포 결정으로 이 목소리(보관본) 그대로 올림 → 대본 "gemini_style": "old")
+GEMINI_STYLE_OLD = ("다음 글을 예순 후반의 한국 여성이 라디오에서 자기 인생 이야기를 들려주듯 읽어 주세요. "
+                    "차분하고 따뜻하게, 조금 느리게, 한 줄이 끝날 때마다 자연스럽게 잠깐 쉬면서 읽어 주세요. "
+                    "따옴표 안의 말은 그 사람 말투를 살려서 읽고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
 CHUNK_CHARS = 450
 CHUNK_SENTS = 6
 MAX_REQUESTS = 90   # 이보다 많이 필요하면 돈을 쓰기 전에 멈춘다 (하루 100번 한도)
@@ -244,14 +248,14 @@ class QuotaError(RuntimeError):
     pass
 
 
-def gemini_tts(text, voice, dst):
+def gemini_tts(text, voice, dst, style=None):
     """글 한 덩어리 → 24kHz wav. 하루 한도가 끝나면 QuotaError."""
     import base64
     # 목소리 전용 유료 키가 있으면 그걸 쓴다 (블로그 글쓰기 무료 키와 따로, 2026-12-15)
     key = (os.environ.get("GEMINI_TTS_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY 없음")
-    body = {"contents": [{"parts": [{"text": GEMINI_STYLE + "\n\n" + text}]}],
+    body = {"contents": [{"parts": [{"text": (style or GEMINI_STYLE) + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = ""
@@ -318,8 +322,9 @@ def split_times(wav, sents, rate):
     return [edges[k + 1] - edges[k] for k in range(n)]
 
 
-def gemini_voice(items, audio, rate):
+def gemini_voice(items, audio, rate, style=None):
     voice = ch.P.get("gemini_voice", "Gacrux")
+    style = style or GEMINI_STYLE
     # 덩어리 나누기: 목차가 바뀌는 곳에서 끊고, 900자 안팎으로
     chunks, cur, size = [], [], 0
     for i, it in enumerate(items):
@@ -334,7 +339,7 @@ def gemini_voice(items, audio, rate):
     import hashlib
     os.makedirs(CACHE, exist_ok=True)
     texts = ["\n".join(ms.speakable(items[i][0]) for i in idx) for idx in chunks]
-    keys = [hashlib.sha1(f"{voice}|{GEMINI_STYLE}|{t}".encode()).hexdigest()[:20] for t in texts]
+    keys = [hashlib.sha1(f"{voice}|{style}|{t}".encode()).hexdigest()[:20] for t in texts]
     need = sum(1 for k in keys if not os.path.exists(os.path.join(CACHE, k + ".wav")))
     print(f"[음성] 제미나이 덩어리 {len(chunks)}개 중 새로 만들 것 {need}개 (나머지는 보관된 음성)")
     if need > MAX_REQUESTS:
@@ -347,7 +352,7 @@ def gemini_voice(items, audio, rate):
         if os.path.exists(cached):
             shutil.copy(cached, wav)
         else:
-            gemini_tts(texts[k], voice, wav)
+            gemini_tts(texts[k], voice, wav, style)
             shutil.copy(wav, cached)
         trimmed = wav + ".t.wav"  # 앞뒤 조용한 부분 다듬기
         ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
@@ -409,7 +414,7 @@ def build(script, out_path):
     audio = os.path.join(WORK, "voice.wav")
     engine = script.get("tts_engine") or ch.P.get("tts_engine", "edge")
     if engine == "gemini":
-        times = gemini_voice(items, audio, rate)
+        times = gemini_voice(items, audio, rate, GEMINI_STYLE_OLD if script.get("gemini_style") == "old" else None)
     else:
         times = edge_voice(items, audio, rate, script.get("voice") or VOICE)
     marks, t = [], 0.0
