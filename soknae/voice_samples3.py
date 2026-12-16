@@ -22,6 +22,8 @@ res = {}
 
 
 def gemini(name, voice, style):
+    if os.path.exists(os.path.join(OUT, f"{name}.mp3")):
+        res[name] = "이미 있음"; return
     for model in ("gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts"):
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={KEY}",
                           json={"contents": [{"parts": [{"text": style + "\n\n" + TEXT}]}],
@@ -30,6 +32,8 @@ def gemini(name, voice, style):
                           timeout=180)
         if r.status_code == 404:
             continue
+        if '"finishReason": "OTHER"' in r.text:  # 가끔 빈 답 → 한 번 더
+            r = requests.post(r.request.url, data=r.request.body, headers={"Content-Type": "application/json"}, timeout=180)
         try:
             pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             open("/tmp/g.pcm", "wb").write(pcm)
