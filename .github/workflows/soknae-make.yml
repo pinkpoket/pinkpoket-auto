@@ -9,6 +9,9 @@ on:
   schedule:
     # 한국 17:10 — 제미나이 하루 한도가 풀린 직후(태평양 자정) 남아 있는 대본·미리보기를 이어서 만든다 (2026-12-16)
     - cron: "10 8 * * *"
+    # 예약 실행이 가끔 늦거나 빠지는 일이 있어 두 번 더 기회 (할 게 없으면 바로 끝남) — 17:40, 18:40
+    - cron: "40 8 * * *"
+    - cron: "40 9 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -93,7 +96,7 @@ jobs:
         run: |
           git config user.name "pinkpoket-bot"
           git config user.email "pinkpoket-bot@users.noreply.github.com"
-          for d in soknae/data soknae/queue soknae/done soknae/preview soknae/preview_done; do [ -e "$d" ] && git add -A "$d"; done; true
+          for d in soknae/data soknae/queue soknae/done soknae/bank soknae/preview soknae/preview_done; do [ -e "$d" ] && git add -A "$d"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "인생속내 제작 기록"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done

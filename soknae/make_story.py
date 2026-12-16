@@ -526,9 +526,36 @@ def save_preview(name, video, thumb, pngs, desc):
     open(os.path.join(PREVIEW, f"{name}-description.txt"), "w", encoding="utf-8").write(desc)
 
 
+BANK = os.path.join(HERE, "bank")
+PUBLISH_HM = "20:00"  # 매일 저녁 8시 공개 (2026-12-16 핑포 결정: 밤 10시는 늦음)
+
+
+def release_from_bank():
+    """보관함(soknae/bank/YYYYMMDD.json)에서 오늘(한국 날짜) 이전 날짜 대본을 하나 꺼내 queue 로 (공개 시각 넣기).
+    주 1회 몰아쓴 대본을 매일 한 편씩 내보낸다 (2026-12-16)."""
+    import datetime as dt
+    if os.environ.get("STORY_QUEUE"):  # 미리보기 실행에서는 꺼내지 않음
+        return
+    today = (dt.datetime.utcnow() + dt.timedelta(hours=9)).strftime("%Y%m%d")
+    for path in sorted(glob.glob(os.path.join(BANK, "*.json"))):
+        day = os.path.basename(path)[:8]
+        if day > today:
+            break
+        script = json.load(open(path, encoding="utf-8"))
+        script.setdefault("publish_at", f"{day[:4]}-{day[4:6]}-{day[6:]}T{PUBLISH_HM}:00+09:00")
+        os.makedirs(QUEUE, exist_ok=True)
+        open(os.path.join(QUEUE, os.path.basename(path)), "w", encoding="utf-8").write(
+            json.dumps(script, ensure_ascii=False, indent=2) + "\n")
+        os.remove(path)
+        print(f"[보관함] {os.path.basename(path)} 꺼냄 → {script['publish_at']} 공개")
+        return
+
+
 def main():
     os.makedirs(DONE, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
+    if not glob.glob(os.path.join(QUEUE, "*.json")):
+        release_from_bank()
     files = sorted(glob.glob(os.path.join(QUEUE, "*.json")))
     if not files:
         print("대기 중인 사연 대본 없음")
