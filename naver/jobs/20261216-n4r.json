@@ -1,0 +1,13 @@
+{
+ "images": [
+  {
+   "prompt": "A spotless small apartment kitchen with an empty stainless steel sink and a clear clean wooden counter, bare white tile wall, no appliances, plain, no logo, soft winter morning light",
+   "stock": "clean kitchen sink"
+  },
+  {
+   "prompt": "Top-down view of an open plain gray suitcase on a light wooden floor, one side filled with three flat neatly folded plain sweaters, other side empty, soft daylight, minimal",
+   "stock": "packed suitcase"
+  }
+ ],
+ "coupang_keywords": []
+}
