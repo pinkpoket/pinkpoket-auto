@@ -344,7 +344,7 @@
   "hook": "다 맡기지 마세요",
   "headline": "내가 뭘\n알겠니\n[금지]",
   "voice": "ko-KR-InJoonNeural",
-  "long_url": "",
+  "long_url": "https://youtu.be/Lyk0r-yj3bQ",
   "scenes": [
    {
     "text": "그 겸손이 짐이 됩니다.",
@@ -409,5 +409,6 @@
   ],
   "comment": "자식을 믿어서 한 말이 자식에게는 무거운 짐이 될 때가 있지요.\n여러분은 자식에게 내 뜻을 분명히 말하는 편이신가요?\n전체 이야기는 채널의 긴 영상에 있어요. 댓글로 생각도 남겨 주세요.",
   "coupang_keywords": []
- }
+ },
+ "pair_used": true
 }
