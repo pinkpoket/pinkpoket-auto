@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a frozen lake surrounded by snowy larch trees under soft blue twilight in deep winter, gentle warm light glowing on the fresh snow, wide landscape view",
+   "stock": "hokkaido winter lake"
+  },
+  {
+   "prompt": "a rustic ceramic bowl of soup curry with large roasted vegetables and a chicken leg, steam rising, on a dark wooden table beside a frosted window, warm light, close-up",
+   "stock": "soup curry"
+  },
+  {
+   "prompt": "view from an empty tour coach seat through a large clean window, rolling white snow hills with a single row of bare trees outside, calm winter morning light",
+   "stock": "bus window snow"
+  }
+ ],
+ "coupang_keywords": []
+}
