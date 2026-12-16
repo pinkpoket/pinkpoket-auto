@@ -226,9 +226,12 @@ def edge_voice(items, audio, rate, voice):
 # ---------------------------------------------------------------- 제미나이 목소리 (2026-12-15 핑포 선택: 7번 Gacrux 성숙)
 # 2.5 Flash TTS (출력 100만 개당 10달러). preview 모델은 종료 예정이라 정식 이름을 먼저 쓴다
 GEMINI_MODELS = ("gemini-2.5-flash-tts", "gemini-2.5-flash-preview-tts")
-GEMINI_STYLE = ("다음 글을 예순 후반의 한국 여성이 라디오에서 자기 인생 이야기를 들려주듯 읽어 주세요. "
-                "차분하고 따뜻하게, 조금 느리게, 한 줄이 끝날 때마다 자연스럽게 잠깐 쉬면서 읽어 주세요. "
-                "따옴표 안의 말은 그 사람 말투를 살려서 읽고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
+# 2026-12-16 핑포 선택(목소리 3차 2번): "예순 후반 여성처럼"을 따라 쉰 소리를 내서 거칠었음 → 나이 흉내 없이 맑게
+GEMINI_STYLE = ("다음 글을 라디오 사연 진행자가 듣는 분께 이야기를 들려주듯 읽어 주세요. "
+                "목소리는 맑고 부드럽고 편안하게, 처음부터 끝까지 같은 목소리로 읽어 주세요. "
+                "나이 든 목소리를 흉내 내지 말고, 쉰 소리나 갈라지는 소리, 떨리는 소리, 속삭이는 소리는 내지 마세요. "
+                "긴장되는 대목에서도 목소리를 긁지 말고 속도와 쉼으로만 분위기를 살려 주세요. "
+                "조금 느리게, 한 줄이 끝날 때마다 잠깐 쉬고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
 # 한 번에 읽힐 양 (2026-12-16): 5분씩 길게 읽히면 목소리가 갈라지고 자막이 밀림, 3문장씩은 요청이 너무 많아
 # 유료 1등급 하루 한도(TTS 100번/일, 10번/분)에 걸림 → 6문장·450자(약 1분 15초) 이하로 끊어 1시간 영상 ≈ 40~45번
 CHUNK_CHARS = 450
@@ -480,6 +483,25 @@ def set_thumbnail(vid, path):
         raise RuntimeError(f"썸네일 실패 {r.status_code}: {r.text[:200]}")
 
 
+def schedule(vid, when_iso):
+    """비공개로 올린 영상을 when_iso(예: 2026-12-16T20:30:00+09:00)에 자동 공개."""
+    import datetime as dt
+    when = dt.datetime.fromisoformat(when_iso)
+    now = dt.datetime.now(dt.timezone.utc)
+    if when <= now + dt.timedelta(minutes=3):
+        status = {"privacyStatus": "public"}
+    else:
+        status = {"privacyStatus": "private", "publishAt": when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    status.update({"selfDeclaredMadeForKids": False, "containsSyntheticMedia": ms.SYNTH[0]})
+    tok = ms.yt_access_token()
+    r = ms.requests.put("https://www.googleapis.com/youtube/v3/videos?part=status",
+                        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                        json={"id": vid, "status": status}, timeout=60)
+    if r.status_code >= 300:
+        raise RuntimeError(f"예약 실패 {r.status_code}: {r.text[:300]}")
+    return when, status["privacyStatus"]
+
+
 def log(entry):
     data = json.load(open(LOG, encoding="utf-8")) if os.path.exists(LOG) else []
     data.append(entry)
@@ -534,6 +556,15 @@ def main():
             except Exception as e:  # noqa: BLE001
                 entry["thumb_error"] = str(e)[:200]
                 print(f"[썸네일] {e}")
+            if script.get("publish_at"):
+                import datetime as dt
+                when, privacy = schedule(vid, script["publish_at"])
+                entry.update(privacy="scheduled" if privacy == "private" else privacy, publish_at=script["publish_at"])
+                print(f"[예약] {script['publish_at']} 공개")
+                wait = (when - dt.datetime.now(dt.timezone.utc)).total_seconds() + 90
+                if 0 < wait < 90 * 60:  # 공개될 때까지 기다렸다가 고정 댓글
+                    time.sleep(wait)
+                    privacy = "public"
             if privacy == "public":
                 try:
                     ms.yt_comment(vid, comment(script))
