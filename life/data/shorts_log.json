@@ -1430,5 +1430,19 @@
   "url": "https://youtube.com/shorts/qzeRCLf7Mh0",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261217-0721.json",
+  "at": "2026-12-16 22:22",
+  "title": "내가 뭘 알겠니, 이 한마디가 자식 어깨에 짐을 얹습니다",
+  "voice": "ko-KR-InJoonNeural",
+  "caption": "plain",
+  "sub_cta": true,
+  "seconds": 52.3,
+  "ai_images": 4,
+  "video_id": "oS_xxYuVlHU",
+  "url": "https://youtube.com/shorts/oS_xxYuVlHU",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
