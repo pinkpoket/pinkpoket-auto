@@ -956,5 +956,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261216-1222.json",
+  "at": "2026-12-16 03:24",
+  "title": "해외구매대행 명품 가방 배송 지연 피해, 주문 전 꼭 확인할 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 28.4,
+  "ai_images": 0,
+  "video_id": "M4pOESmn0Ps",
+  "url": "https://youtube.com/shorts/M4pOESmn0Ps",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
