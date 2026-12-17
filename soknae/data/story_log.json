@@ -71,5 +71,11 @@
   "at": "2026-12-17 08:22",
   "title": "평생 빈자리에 밥을 떠 놓던 엄마, 보따리를 풀자 주인이 나타났습니다",
   "error": "제미나이 음성 실패: 200 {\n  \"candidates\": [\n    {\n      \"finishReason\": \"PROHIBITED_CONTENT\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 289,\n    \"totalTokenCount\": 289,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 289\n      }\n    ],\n    \"serviceTier\":"
+ },
+ {
+  "file": "20261217.json",
+  "at": "2026-12-17 08:47",
+  "title": "평생 빈자리에 밥을 떠 놓던 엄마, 보따리를 풀자 주인이 나타났습니다",
+  "error": "제미나이 하루 한도 — 대본은 그대로 두고 다음 실행에 다시 만듦: 제미나이 하루 한도: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
  }
 ]
