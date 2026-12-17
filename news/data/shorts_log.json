@@ -995,5 +995,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261218-0627.json",
+  "at": "2026-12-17 21:28",
+  "title": "나스닥 4.1퍼센트 급등·국제유가 4퍼센트 상승, 오늘 출근길 꼭 확인할 3가지 뉴스",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 30.5,
+  "ai_images": 0,
+  "video_id": "AfmTjnx4-BU",
+  "url": "https://youtube.com/shorts/AfmTjnx4-BU",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
