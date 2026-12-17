@@ -581,10 +581,12 @@ def release_from_bank():
     import datetime as dt
     if os.environ.get("STORY_QUEUE"):  # 미리보기 실행에서는 꺼내지 않음
         return
-    today = (dt.datetime.utcnow() + dt.timedelta(hours=9)).strftime("%Y%m%d")
+    # 2026-12-17 핑포: "매일 업로드 끊기면 곤란, 항상 미리 대비" → 공개 하루 전에 미리 만들어 예약해 둔다.
+    # 한도·안전 필터·예약 지연으로 실패해도 공개 전까지 하루 동안 다시 할 시간이 생긴다.
+    ahead = (dt.datetime.utcnow() + dt.timedelta(hours=9 + 24)).strftime("%Y%m%d")
     for path in sorted(glob.glob(os.path.join(BANK, "*.json"))):
         day = os.path.basename(path)[:8]
-        if day > today:
+        if day > ahead:
             break
         script = json.load(open(path, encoding="utf-8"))
         script.setdefault("publish_at", f"{day[:4]}-{day[4:6]}-{day[6:]}T{PUBLISH_HM}:00+09:00")
@@ -685,7 +687,32 @@ def main():
             entry["error"] = str(e)[:400]
             print(f"[실패] {name}: {e}")
         log(entry)
-    return 1 if failed else 0
+    return 1 if failed or warn_soon() else 0
+
+
+def warn_soon():
+    """미리 알림 (2026-12-17): ① 36시간 안에 공개할 대본이 아직 queue 에 남아 있음(못 만듦) ② 보관함+queue 대본이 3일 치보다 적음.
+    작업을 실패로 끝내 GitHub 실패 메일이 가게 한다 (Claude 사용량을 쓰지 않는 알림)."""
+    import datetime as dt
+    if os.environ.get("DRY_RUN") == "1":
+        return False
+    now = dt.datetime.now(dt.timezone.utc)
+    bad = False
+    for path in glob.glob(os.path.join(QUEUE, "*.json")):
+        try:
+            when = dt.datetime.fromisoformat(json.load(open(path, encoding="utf-8")).get("publish_at", ""))
+        except Exception:  # noqa: BLE001
+            continue
+        if when - now < dt.timedelta(hours=36):
+            print(f"⚠️ [경고] {os.path.basename(path)} — {when:%m-%d %H:%M} 공개인데 아직 못 만듦 (한도·크레딧·안전 필터 확인)")
+            bad = True
+    today = (now + dt.timedelta(hours=9)).strftime("%Y%m%d")
+    left = [p for p in glob.glob(os.path.join(BANK, "*.json")) + glob.glob(os.path.join(QUEUE, "*.json"))
+            if os.path.basename(p)[:8] >= today]
+    if len(left) < 3:
+        print(f"⚠️ [경고] 남은 대본 {len(left)}편 — 3일 치보다 적음 (몰아쓰기 예약 작업 확인)")
+        bad = True
+    return bad
 
 
 if __name__ == "__main__":
