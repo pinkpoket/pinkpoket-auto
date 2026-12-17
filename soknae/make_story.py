@@ -562,6 +562,8 @@ def pending_comments():
     for e in data:
         if e.get("privacy") != "scheduled" or e.get("comment_done") or not e.get("video_id"):
             continue
+        if e.get("file") == "20261216-story.json":  # 첫 영상은 공개 때 이미 댓글을 달았음
+            continue
         if dt.datetime.fromisoformat(e["publish_at"]) > now:
             continue
         try:
