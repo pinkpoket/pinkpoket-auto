@@ -551,9 +551,36 @@ def release_from_bank():
         return
 
 
+def pending_comments():
+    """예약 공개된 영상에 고정 댓글이 아직 없으면 단다 (공개 전에는 댓글을 못 달아서 다음 실행에서, 2026-12-17)."""
+    import datetime as dt
+    if os.environ.get("DRY_RUN") == "1" or not os.path.exists(LOG):
+        return
+    data = json.load(open(LOG, encoding="utf-8"))
+    now = dt.datetime.now(dt.timezone.utc)
+    changed = False
+    for e in data:
+        if e.get("privacy") != "scheduled" or e.get("comment_done") or not e.get("video_id"):
+            continue
+        if dt.datetime.fromisoformat(e["publish_at"]) > now:
+            continue
+        try:
+            src = os.path.join(DONE, e["file"])
+            script = json.load(open(src, encoding="utf-8")) if os.path.exists(src) else {}
+            ms.yt_comment(e["video_id"], comment(script))
+            e["comment_done"] = True
+            changed = True
+            print(f"[댓글] {e['video_id']} 고정 댓글 달음")
+        except Exception as ex:  # noqa: BLE001
+            print(f"[댓글] {e.get('video_id')}: {ex}")
+    if changed:
+        json.dump(data, open(LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def main():
     os.makedirs(DONE, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
+    pending_comments()
     if not glob.glob(os.path.join(QUEUE, "*.json")):
         release_from_bank()
     files = sorted(glob.glob(os.path.join(QUEUE, "*.json")))
