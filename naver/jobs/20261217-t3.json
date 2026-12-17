@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide sandy city beach at night in winter, gentle waves, long strings of soft blue and golden lights glowing along the shore, reflections on wet sand, wide view",
+   "stock": "beach night lights"
+  },
+  {
+   "prompt": "warm golden string lights wrapped around a bare winter tree branch at night, soft round blue bokeh lights in the background, close-up view",
+   "stock": "string lights tree"
+  },
+  {
+   "prompt": "a dim cozy hotel room with a neatly made bed and a large window overlooking a dark sea and glowing seaside city lights at night, eye-level view",
+   "stock": "hotel ocean view night"
+  }
+ ],
+ "coupang_keywords": []
+}
