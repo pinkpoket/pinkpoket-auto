@@ -248,6 +248,10 @@ class QuotaError(RuntimeError):
     pass
 
 
+class BlockedText(RuntimeError):
+    """제미나이가 안전 필터로 읽기를 거절한 글 (2026-12-17: 물난리에 사람이 죽는 장면 덩어리가 PROHIBITED_CONTENT)."""
+
+
 def gemini_tts(text, voice, dst, style=None):
     """글 한 덩어리 → 24kHz wav. 하루 한도가 끝나면 QuotaError."""
     import base64
@@ -275,6 +279,8 @@ def gemini_tts(text, voice, dst, style=None):
                 if "PerDay" in r.text or "per day" in r.text.lower():
                     raise QuotaError(f"제미나이 하루 한도: {last}")
                 break  # 분당 한도 → 잠시 쉬고 다시
+            if '"finishReason": "PROHIBITED_CONTENT"' in r.text or '"finishReason": "SAFETY"' in r.text:
+                raise BlockedText(text[:80])  # 같은 글로 다시 해도 또 거절 → 요청 낭비 없이 바로 넘김
             try:
                 part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
                 pcm = base64.b64decode(part["data"])
@@ -352,7 +358,28 @@ def gemini_voice(items, audio, rate, style=None):
         if os.path.exists(cached):
             shutil.copy(cached, wav)
         else:
-            gemini_tts(texts[k], voice, wav, style)
+            try:
+                gemini_tts(texts[k], voice, wav, style)
+            except BlockedText:
+                print(f"[음성] 덩어리 {k + 1} 안전 필터 거절 → 한 문장씩 다시")
+                pieces = []
+                for j, i in enumerate(idx):
+                    pw = os.path.join(WORK, f"g{k:03d}_{j}.wav")
+                    try:
+                        gemini_tts(ms.speakable(items[i][0]), voice, pw, style)
+                    except BlockedText:
+                        print(f"[음성] 거절된 문장은 선희 목소리로: {items[i][0][:40]}")
+                        mp3 = pw + ".mp3"
+                        ms.tts(items[i][0], VOICE, mp3)
+                        to_wav(mp3, pw)
+                    pieces.append(pw)
+                gap = os.path.join(WORK, "gap.wav")  # 문장 사이 쉼 (자막 시간 나누기용)
+                ms.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"anullsrc=r={rate}:cl=mono",
+                        "-t", "0.5", gap])
+                lst = os.path.join(WORK, f"g{k:03d}.txt")
+                open(lst, "w").write("".join(f"file '{p_}'\nfile '{gap}'\n" for p_ in pieces))
+                ms.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                        "-ar", str(rate), "-ac", "1", wav])
             shutil.copy(wav, cached)
         trimmed = wav + ".t.wav"  # 앞뒤 조용한 부분 다듬기
         ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
