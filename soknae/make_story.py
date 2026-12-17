@@ -240,12 +240,21 @@ GEMINI_STYLE_OLD = ("다음 글을 예순 후반의 한국 여성이 라디오�
                     "따옴표 안의 말은 그 사람 말투를 살려서 읽고, 글을 빼거나 덧붙이지 말고 그대로 읽어 주세요.")
 CHUNK_CHARS = 450
 CHUNK_SENTS = 6
-MAX_REQUESTS = 90   # 이보다 많이 필요하면 돈을 쓰기 전에 멈춘다 (하루 100번 한도)
+MAX_REQUESTS = 90   # 키 하나당 하루 100번 — 키가 2개면 2배까지 (아래 gemini_voice 에서 키 수를 곱함)
 CACHE = os.path.join(HERE, "_tts_cache")  # 이미 만든 덩어리 음성은 다시 돈 내고 만들지 않게 보관 (Actions 캐시)
 
 
 class QuotaError(RuntimeError):
     pass
+
+
+KEY_AT = [0]  # 지금 쓰는 키 번호 — 하루 한도가 끝나면 다음 프로젝트 키로 (2026-12-17: 프로젝트 2개 = 하루 200번)
+
+
+def gemini_keys():
+    ks = [os.environ.get(n, "").strip() for n in ("GEMINI_TTS_API_KEY", "GEMINI_TTS_API_KEY2")]
+    ks = [k for k in ks if k]
+    return ks or [x for x in [os.environ.get("GEMINI_API_KEY", "").strip()] if x]
 
 
 class BlockedText(RuntimeError):
@@ -256,9 +265,10 @@ def gemini_tts(text, voice, dst, style=None):
     """글 한 덩어리 → 24kHz wav. 하루 한도가 끝나면 QuotaError."""
     import base64
     # 목소리 전용 유료 키가 있으면 그걸 쓴다 (블로그 글쓰기 무료 키와 따로, 2026-12-15)
-    key = (os.environ.get("GEMINI_TTS_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
-    if not key:
+    keys = gemini_keys()
+    if not keys:
         raise RuntimeError("GEMINI_API_KEY 없음")
+    key = keys[min(KEY_AT[0], len(keys) - 1)]
     body = {"contents": [{"parts": [{"text": (style or GEMINI_STYLE) + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
@@ -272,11 +282,19 @@ def gemini_tts(text, voice, dst, style=None):
                 last = str(e); continue
             if r.status_code == 404:
                 continue
+            if r.status_code == 402 and KEY_AT[0] + 1 < len(keys):  # 이 프로젝트 크레딧이 없으면 다음 키로
+                KEY_AT[0] += 1
+                print(f"[음성] 크레딧 없음 → {KEY_AT[0] + 1}번째 목소리 키로 바꿈")
+                return gemini_tts(text, voice, dst, style)
             if r.status_code == 402:  # 선불 크레딧이 다 떨어짐 → 대본을 그대로 두고 다음에 (2026-12-15)
                 raise QuotaError(f"제미나이 선불 크레딧 없음 (AI Studio에서 충전 필요): {r.text[:200]}")
             if r.status_code == 429:
                 last = r.text[:300]
                 if "PerDay" in r.text or "per day" in r.text.lower():
+                    if KEY_AT[0] + 1 < len(keys):  # 다음 프로젝트 키로 넘어가서 바로 다시
+                        KEY_AT[0] += 1
+                        print(f"[음성] 하루 한도 → {KEY_AT[0] + 1}번째 목소리 키로 바꿈")
+                        return gemini_tts(text, voice, dst, style)
                     raise QuotaError(f"제미나이 하루 한도: {last}")
                 break  # 분당 한도 → 잠시 쉬고 다시
             if '"finishReason": "PROHIBITED_CONTENT"' in r.text or '"finishReason": "SAFETY"' in r.text:
@@ -348,7 +366,7 @@ def gemini_voice(items, audio, rate, style=None):
     keys = [hashlib.sha1(f"{voice}|{style}|{t}".encode()).hexdigest()[:20] for t in texts]
     need = sum(1 for k in keys if not os.path.exists(os.path.join(CACHE, k + ".wav")))
     print(f"[음성] 제미나이 덩어리 {len(chunks)}개 중 새로 만들 것 {need}개 (나머지는 보관된 음성)")
-    if need > MAX_REQUESTS:
+    if need > MAX_REQUESTS * max(1, len(gemini_keys())):
         raise QuotaError(f"요청이 {need}번 필요해 하루 한도(100번)를 넘을 수 있어 시작 전에 멈춤 — 대본을 나누거나 덩어리를 키워야 함")
 
     def make(k):

@@ -61,6 +61,7 @@ jobs:
           DRY_RUN: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_API_KEY: ${{ secrets.GEMINI_TTS_API_KEY }}
+          GEMINI_TTS_API_KEY2: ${{ secrets.GEMINI_TTS_API_KEY2 }}
           STORY_QUEUE: soknae/preview
           PREVIEW_DIR: soknae/data/preview
         run: python -u soknae/make_story.py
@@ -72,6 +73,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.SOKNAE_YOUTUBE_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_API_KEY: ${{ secrets.GEMINI_TTS_API_KEY }}
+          GEMINI_TTS_API_KEY2: ${{ secrets.GEMINI_TTS_API_KEY2 }}
           YT_CHANNEL_ID: "UCtGsooIDqaaBxr8mEaM_gzQ"
           YT_PRIVACY: ${{ vars.SOKNAE_PRIVACY || 'private' }}
         run: python -u soknae/make_story.py
