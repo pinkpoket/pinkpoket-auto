@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A bright small studio apartment living area with a plain white air purifier, no logo, standing near a sofa, window closed with winter daylight, wide interior shot",
+   "stock": "air purifier"
+  },
+  {
+   "prompt": "Close-up of a plain gray mesh pre-filter being cleaned with a soft brush on a wooden table, soft daylight, dust detail, no person, no logo",
+   "stock": "air filter"
+  },
+  {
+   "prompt": "Top-down view of a plain white pleated air filter, a gray mesh pre-filter and a soft brush neatly arranged on a light floor, soft even daylight",
+   "stock": "hepa filter"
+  }
+ ],
+ "coupang_keywords": []
+}

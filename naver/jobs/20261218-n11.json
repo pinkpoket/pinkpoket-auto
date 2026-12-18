@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A small tidy studio apartment storage closet with neatly stacked plain cardboard moving boxes and a roll of plain tape, bright daylight, wide interior shot",
+   "stock": "moving boxes"
+  },
+  {
+   "prompt": "Close-up of dishes wrapped in plain paper being placed in an open plain cardboard box with a folded towel lining, soft daylight, shallow depth of field, no person",
+   "stock": "cardboard boxes packing"
+  },
+  {
+   "prompt": "Top-down view of an open plain cardboard box neatly packed with folded clothes and small pouches, beside a roll of plain tape and scissors, on a light wooden floor",
+   "stock": "packing tape box"
+  }
+ ],
+ "coupang_keywords": []
+}

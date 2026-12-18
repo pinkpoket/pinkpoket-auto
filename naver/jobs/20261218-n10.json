@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A small modern studio apartment kitchen with a plain black induction cooktop, no logo, clean counter, a white kettle on the side, soft daylight from a window, wide interior shot",
+   "stock": "induction hob"
+  },
+  {
+   "prompt": "Close-up of a plain black glass induction cooktop surface with faint white water marks, no logo, soft side light showing the glossy surface",
+   "stock": "induction cooktop"
+  },
+  {
+   "prompt": "Top-down view of a plain black induction cooktop with a folded microfiber cloth, a small spray bottle with no label and a lemon half beside it, soft even daylight",
+   "stock": "stove cleaning"
+  }
+ ],
+ "coupang_keywords": []
+}
