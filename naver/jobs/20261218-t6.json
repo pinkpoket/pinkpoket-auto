@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide empty winter beach on the Korean east coast at morning, deep blue waves, pine trees along the dunes, clear cold sky, wide landscape view",
+   "stock": "gangneung winter beach"
+  },
+  {
+   "prompt": "a warm paper cup of hand-drip coffee on a wooden cafe windowsill facing a blue winter sea, soft morning light, close-up view",
+   "stock": "coffee window sea"
+  },
+  {
+   "prompt": "a pine forest path near the sea in winter with soft sunlight filtering through tall pines, quiet and empty, eye-level view",
+   "stock": "pine forest coast"
+  }
+ ],
+ "coupang_keywords": []
+}

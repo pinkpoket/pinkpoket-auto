@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a bright winter sunrise over a calm sea seen from a rocky headland, a white lighthouse silhouette in the distance, orange sky, wide landscape view",
+   "stock": "ulsan sunrise lighthouse"
+  },
+  {
+   "prompt": "a car dashboard view of an empty coastal road at blue dawn, the sea on the right side, faint orange glow on the horizon",
+   "stock": "coastal road dawn car"
+  },
+  {
+   "prompt": "a stainless thermos and two ceramic cups on a wooden table inside a seaside room, window showing a dawn sea, close-up view",
+   "stock": "thermos dawn sea"
+  }
+ ],
+ "coupang_keywords": []
+}

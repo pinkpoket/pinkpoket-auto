@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a tropical city skyline along a wide river at golden hour, long-tail boats on the water, warm hazy sky, palm trees on the bank, wide landscape view",
+   "stock": "bangkok river sunset"
+  },
+  {
+   "prompt": "a small travel pouch, a phone face-down and a pen neatly arranged on a hotel desk beside a glass of iced water, tropical light through blinds, close-up view",
+   "stock": "travel pouch hotel desk"
+  },
+  {
+   "prompt": "a bright modern airport arrival hall with high glass ceiling and empty seating, tropical plants, morning light, eye-level view",
+   "stock": "airport arrival hall"
+  }
+ ],
+ "coupang_keywords": []
+}

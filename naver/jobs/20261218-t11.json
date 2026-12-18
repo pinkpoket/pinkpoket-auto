@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a frozen river covered with snow in a Korean mountain valley under bright winter sun, snowy hills around, wide landscape view",
+   "stock": "frozen river winter"
+  },
+  {
+   "prompt": "close-up of a small fishing rod and a round hole in thick clear ice with blue water, sunlight on the frost",
+   "stock": "ice fishing hole"
+  },
+  {
+   "prompt": "a quiet snowy mountain lodge road at morning with pine trees covered in snow, soft blue sky, eye-level view",
+   "stock": "snowy mountain road"
+  }
+ ],
+ "coupang_keywords": []
+}

@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a train running along the edge of a calm winter sea at dawn, orange sunrise glow over the water, small coastal station platform, wide landscape view",
+   "stock": "seaside train sunrise"
+  },
+  {
+   "prompt": "a train seat window view of a dark blue sea at early dawn with a thin orange line on the horizon, soft reflections on the glass",
+   "stock": "train window sea dawn"
+  },
+  {
+   "prompt": "an empty small seaside railway station platform at dawn, frosty bench, sea beyond the tracks, soft pink sky, eye-level view",
+   "stock": "seaside station dawn"
+  }
+ ],
+ "coupang_keywords": []
+}

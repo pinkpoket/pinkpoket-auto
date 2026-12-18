@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a garden at night glowing with millions of colorful fairy lights draped over trees and paths, winter evening, wide view",
+   "stock": "garden lights night"
+  },
+  {
+   "prompt": "close-up of warm golden fairy lights wrapped around a snowy pine branch, soft bokeh background",
+   "stock": "fairy lights pine"
+  },
+  {
+   "prompt": "a winding mountain road at dusk with soft headlight trails and bare trees, snow on the roadside, eye-level view",
+   "stock": "mountain road dusk"
+  }
+ ],
+ "coupang_keywords": []
+}

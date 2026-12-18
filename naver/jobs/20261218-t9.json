@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a luxury hotel rooftop infinity pool overlooking a tropical city skyline at dusk, lights coming on, warm purple sky, wide view",
+   "stock": "bangkok rooftop pool"
+  },
+  {
+   "prompt": "a neatly made hotel bed with white linens and a folded towel, tropical plant by a large window with city view in soft afternoon light, close-up view",
+   "stock": "hotel bed city view"
+  },
+  {
+   "prompt": "an elevated sky train track curving between tall glass towers in a tropical city at evening, wide eye-level view",
+   "stock": "bangkok skytrain"
+  }
+ ],
+ "coupang_keywords": []
+}

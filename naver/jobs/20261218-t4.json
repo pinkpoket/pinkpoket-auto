@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a passenger jet parked at an airport gate at sunrise seen through a large terminal window, soft golden light on the wing, wide view",
+   "stock": "airplane sunrise airport"
+  },
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a bright airport terminal window, polished floor reflections, morning light, close-up view",
+   "stock": "suitcase airport window"
+  },
+  {
+   "prompt": "view from an airplane window seat over a sea of white clouds at sunset, the wing edge glowing orange, calm sky",
+   "stock": "airplane window clouds"
+  }
+ ],
+ "coupang_keywords": []
+}
