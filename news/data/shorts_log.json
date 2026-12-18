@@ -1034,5 +1034,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261219-0626.json",
+  "at": "2026-12-18 21:29",
+  "title": "주유소 기름값 31주 연속 하락, 오늘 출근길 꼭 확인할 3가지 뉴스",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 28.3,
+  "ai_images": 0,
+  "video_id": "UL9WTo2MahE",
+  "url": "https://youtube.com/shorts/UL9WTo2MahE",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
