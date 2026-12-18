@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "An empty small apartment kitchen with a plain white refrigerator, no logo, doors open and shelves empty, moving boxes on the floor nearby, bright daylight, wide interior shot",
+   "stock": "refrigerator moving"
+  },
+  {
+   "prompt": "Close-up of empty clean glass refrigerator shelves inside a plain white fridge, no logo, with a folded dry towel on the bottom shelf, soft cool light",
+   "stock": "empty fridge clean"
+  },
+  {
+   "prompt": "Top-down view of a kitchen floor with a plain shallow tray, a folded towel, a roll of plain tape and soft packing blanket neatly laid out beside a fridge base, soft daylight",
+   "stock": "moving packing supplies"
+  }
+ ],
+ "coupang_keywords": []
+}
