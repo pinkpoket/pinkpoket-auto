@@ -1021,5 +1021,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261218-1822.json",
+  "at": "2026-12-18 09:28",
+  "title": "10년 고정금리 주담대 내년 3월 출시 전망, 대출자가 확인할 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 27.6,
+  "ai_images": 0,
+  "video_id": "PDAz0FGYgu4",
+  "url": "https://youtube.com/shorts/PDAz0FGYgu4",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
