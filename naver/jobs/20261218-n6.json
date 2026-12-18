@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A tidy small studio apartment kitchen counter with an open clear workspace, a wooden cutting board, a small plain utensil holder and a two-tier rack by the wall, warm daylight, wide shot",
+   "stock": "small kitchen counter"
+  },
+  {
+   "prompt": "Close-up of a slim plain white two-tier spice rack with unlabeled glass jars on a compact kitchen counter corner, soft warm light, shallow depth of field",
+   "stock": "kitchen counter rack"
+  },
+  {
+   "prompt": "Top-down view of a compact kitchen counter with a cutting board placed over the sink, a small bowl of vegetables and wooden spoons neatly arranged, soft daylight",
+   "stock": "cutting board over sink"
+  }
+ ],
+ "coupang_keywords": []
+}
