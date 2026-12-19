@@ -635,6 +635,17 @@ def news_blog(models):
 
 # ================================================================ 살림 쇼츠
 def salim_shorts(models):
+    # 2026-12-19: 12:37 GitHub 예약이 6시간씩 밀려(18:35·18:58) life-timer 가 부르게 바꿈 (auto=1).
+    # 타이머가 부를 땐 12~14시 창 안에서만, 오늘 낮 살림 쇼츠가 아직 없을 때만 만든다.
+    if os.environ.get("AUTO", "0").strip() == "1":
+        if not 12 <= NOW.hour <= 14:
+            print(f"[건너뜀] salim-shorts: 지금 {NOW:%H:%M} 은 올릴 시간 창이 아니에요")
+            return
+        today = f"{NOW:%Y%m%d}"
+        have = [f for d in ("queue", "done") for f in glob.glob(str(ROOT / f"shorts/{d}/{today}-1[234]*.json"))]
+        if have:
+            print(f"[건너뜀] salim-shorts: 오늘 낮 살림 쇼츠는 이미 있어요 ({os.path.basename(have[0])})")
+            return
     guide = (ROOT / "SHORTS_GUIDE.md").read_text(encoding="utf-8")
     used = {(load(f, {}) or {}).get("blog_url") for f in glob.glob(str(ROOT / "shorts/done/*.json"))}
     used |= {(load(f, {}) or {}).get("blog_url") for f in glob.glob(str(ROOT / "shorts/queue/*.json"))}

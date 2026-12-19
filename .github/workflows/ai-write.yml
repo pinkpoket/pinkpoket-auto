@@ -9,7 +9,8 @@ on:
     # 한국 18:23 오늘뉴스 블로그(돈·부동산)는 Claude 예약 작업이 웹 검색으로 확인해 씀 (2026-11-06 핑포 결정)
     # 살림 블로그는 Claude 예약 작업이 씀 (2026-11-23 핑포 결정)
     # 한국 12:44 살림 블로그는 뺌 — 하루 2편 (2026-11-08 핑포 결정)
-    - cron: "37 3 * * *"    # 한국 12:37 살림 쇼츠
+    # 한국 12:37 살림 쇼츠도 life-timer 가 제시간에 부름 (job=salim-shorts, auto=1) — 예약이 6시간씩 밀려서 (2026-12-19 핑포 결정)
+    - cron: "37 3 * * *"    # 예비: 예약은 auto=1 로 돌아서, 12~14시 창 밖이거나 이미 만들었으면 건너뜀 (겹쳐 올라가지 않음)
     # 한국 08:37·16:37 살림 쇼츠는 뺌 — 블로그 2편과 짝 맞춰 하루 2편 (2026-11-08 핑포 결정)
     # 한국 20:37 살림 쇼츠는 뺌 — 20:21 한 장 목록 쇼츠로 바꿈 (2026-12-03 핑포 결정)
   workflow_dispatch:
@@ -90,7 +91,7 @@ jobs:
         id: w
         env:
           JOB: ${{ steps.job.outputs.job }}
-          AUTO: ${{ github.event.inputs.auto || '0' }}
+          AUTO: ${{ github.event.inputs.auto || (github.event_name == 'schedule' && '1') || '0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
