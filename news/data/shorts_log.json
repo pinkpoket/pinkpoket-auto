@@ -1073,5 +1073,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261219-1854.json",
+  "at": "2026-12-19 09:57",
+  "title": "서울 전역 토지거래허가구역 6개월 연장, 내 집 마련 전 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.1,
+  "ai_images": 0,
+  "video_id": "gV34UNsgEQA",
+  "url": "https://youtube.com/shorts/gV34UNsgEQA",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
