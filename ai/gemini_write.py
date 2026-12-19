@@ -111,9 +111,17 @@ def parse_json(txt):
 def write_loop(models, prompt, check, tries=3, soft=None):
     """soft: 3번 다 실패했을 때 마지막 글이 이 느슨한 검사를 통과하면 그대로 쓴다."""
     fb, errs, d = "", [], None
-    for _ in range(tries):
+    # Lite 가 글자 수를 자꾸 못 맞춰 실패하던 것 (2026-12-18·19 쇼츠 실패 4번):
+    # Lite 로 3번 해 보고 안 되면 더 꼼꼼한 Flash 로 2번 더 (Gemini 무료라 추가 비용 없음)
+    rounds = [models] * tries
+    stronger = [m for m in models if "lite" not in m]
+    if models and "lite" in models[0] and stronger:
+        rounds += [stronger + [m for m in models if "lite" in m]] * 2
+    for i, ms in enumerate(rounds):
+        if i == tries:
+            print("Lite 가 3번 못 맞춰서 Flash 로 다시 씀")
         try:
-            d = parse_json(generate(models, prompt + fb))
+            d = parse_json(generate(ms, prompt + fb))
         except json.JSONDecodeError as e:
             errs = [f"JSON 형식이 깨짐 ({e})"]
         else:
@@ -125,7 +133,7 @@ def write_loop(models, prompt, check, tries=3, soft=None):
     if soft and isinstance(d, dict) and not soft(d):
         print("느슨한 기준으로 통과:", errs)
         return d
-    raise RuntimeError("규칙에 맞는 글을 3번 안에 못 썼어요: " + "; ".join(errs))
+    raise RuntimeError(f"규칙에 맞는 글을 {len(rounds)}번 안에 못 썼어요: " + "; ".join(errs))
 
 
 # ================================================================ 공통 도구
