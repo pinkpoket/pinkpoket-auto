@@ -1047,5 +1047,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261219-1126.json",
+  "at": "2026-12-19 02:28",
+  "title": "단기 고용 잦은 기업 고용보험료 최대 40% 할증 추진",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 25.0,
+  "ai_images": 0,
+  "video_id": "ZbJKnTfTd-Q",
+  "url": "https://youtube.com/shorts/ZbJKnTfTd-Q",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
