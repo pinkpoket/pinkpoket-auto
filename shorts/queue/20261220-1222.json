@@ -1,0 +1,48 @@
+{
+ "format": "shorts",
+ "title": "가죽 장갑·가방 젖었을 때 절대 하면 안 되는 실수",
+ "hook": "가죽 관리 실수",
+ "scenes": [
+  {
+   "text": "눈에 젖은 가죽 장갑, 라디에이터 위에 올려두셨나요?",
+   "bg": "close up of a wet leather glove on a wooden table, soft window light, centered, no text"
+  },
+  {
+   "text": "열을 가하면 가죽 속 수분이 빠져 뻣뻣하게 굳어요.",
+   "bg": "close up of a stiff leather glove, warm indoor lighting, centered, no text"
+  },
+  {
+   "text": "첫째, 젖었을 때는 직사광선과 열 없이 그늘에서 말려요.",
+   "bg": "close up of a leather glove drying in a shaded room, soft natural light, centered, no text"
+  },
+  {
+   "text": "둘째, 안감이 있는 장갑은 뒤집지 말고 그대로 세워 둬요.",
+   "bg": "close up of standing leather gloves, clean minimalist background, centered, no text"
+  },
+  {
+   "text": "셋째, 완전히 마른 뒤에만 천연 가죽 전용 크림을 얇게 발라요.",
+   "bg": "close up of applying leather cream with a soft cloth, centered, no text"
+  },
+  {
+   "text": "소재 확인하고 올바른 순서로 겨울철 가죽 소품을 지켜보세요.",
+   "bg": "close up of leather bag and gloves neatly arranged on a shelf, cozy interior, centered, no text"
+  }
+ ],
+ "illust": "cozy warm watercolor illustration of leather gloves and a bag on a clean wooden shelf, soft winter room interior, no text",
+ "closing": "가죽 장갑이 젖었을 때 보통 어디에 두고 말리시나요? 댓글로 알려 주세요.",
+ "description": "찬바람 불 때 꺼내 쓰는 가죽 장갑과 가방, 눈이나 비에 젖었을 때 무심코 했던 행동이 가죽을 망치고 있을 수 있어요. 천연 가죽과 합성 가죽의 차이부터 외출 후 손질법, 그늘에서 말리는 요령까지 정리했습니다. 자세한 내용은 블로그 본문에서 확인해 보세요!\n\n#가죽장갑 #가죽가방 #겨울살림 #가죽관리 #살림꿀팁 #쇼츠",
+ "tags": [
+  "가죽장갑",
+  "가죽가방",
+  "겨울살림",
+  "가죽관리",
+  "살림꿀팁",
+  "쇼츠",
+  "핑포의작은집연구소"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/leather-gloves-bag-winter-care.html",
+ "comment": "겨울철에 자주 쓰는 가죽 장갑, 외출하고 돌아오면 그냥 두셨나요? 🧤\n작은 손질 순서 하나만 기억해도 올겨울 내내 갈라짐 없이 깨끗하게 쓸 수 있어요 💛",
+ "coupang_keywords": [],
+ "writer": "gemini",
+ "voice": "ko-KR-SunHiNeural"
+}
