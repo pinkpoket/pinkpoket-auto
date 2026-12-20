@@ -1318,5 +1318,18 @@
   "url": "https://youtube.com/shorts/5zuc4gP1Ub8",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261220-0921.json",
+  "at": "2026-12-20 00:25",
+  "title": "모르면 세제 다 먹는 뚝배기 관리 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "1KNIdrRdOxI",
+  "url": "https://youtube.com/shorts/1KNIdrRdOxI",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
