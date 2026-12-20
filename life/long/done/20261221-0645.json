@@ -344,7 +344,7 @@
   "hook": "다 아는 자리에서",
   "headline": "몰래 건넨\n용돈 봉투\n[다툼]",
   "voice": "ko-KR-InJoonNeural",
-  "long_url": "",
+  "long_url": "https://youtu.be/GIymoeOdDng",
   "scenes": [
    {
     "text": "그 봉투가 남매를 가릅니다.",
@@ -405,5 +405,6 @@
   ],
   "comment": "더 힘든 자식에게 마음이 먼저 가는 것, 부모라면 누구나 그렇지요.\n여러분은 자식들에게 돈을 건넬 때 어떻게 하고 계신가요?\n전체 이야기는 채널의 긴 영상에 있어요. 댓글로 생각도 남겨 주세요.",
   "coupang_keywords": []
- }
+ },
+ "pair_used": true
 }
