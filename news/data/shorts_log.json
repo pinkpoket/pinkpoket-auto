@@ -1099,5 +1099,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261220-1126.json",
+  "at": "2026-12-20 02:30",
+  "title": "동물병원 진료비 표준영수증 도입 추진, 펫보험 청구 쉬워진다",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.3,
+  "ai_images": 0,
+  "video_id": "vBJK_Je_1yo",
+  "url": "https://youtube.com/shorts/vBJK_Je_1yo",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
