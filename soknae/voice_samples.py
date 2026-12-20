@@ -56,6 +56,12 @@ def gemini(name, voice, style):
             results[name] = f"실패 {model}: {str(r.text if 'r' in dir() else e)[:200]}"
 
 
+async def round4():
+    """2026-12-20 핑포: 유료 목소리 부담 → 무료로. 3번 에바를 좀 낮고 느리게 (edge 무료, 제미나이 안 씀)."""
+    await edge("11_에바_느리고낮게", "en-US-AvaMultilingualNeural", "-8%", "-6Hz")
+    await edge("12_에바_더느리고더낮게", "en-US-AvaMultilingualNeural", "-15%", "-10Hz")
+
+
 async def main():
     await edge("01_선희_기본", "ko-KR-SunHiNeural", "+0%", "-2Hz")
     await edge("02_선희_느리고낮게", "ko-KR-SunHiNeural", "-8%", "-6Hz")
@@ -69,6 +75,9 @@ async def main():
                     ("09_제미나이_아케르나르_부드러움", "Achernar"), ("10_제미나이_코레_단단", "Kore")):
         gemini(name, v, style)
 
-asyncio.run(main())
+# request.txt 에 "4차" 가 있으면 4차(무료 에바 변형)만 만든다 — 1차 샘플·제미나이는 다시 만들지 않음
+REQ = open(os.path.join(OUT, "request.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, "request.txt")) else ""
+ROUND4 = "4차" in REQ
+asyncio.run(round4() if ROUND4 else main())
 print(json.dumps(results, ensure_ascii=False, indent=1))
-json.dump(results, open(os.path.join(OUT, "results.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(results, open(os.path.join(OUT, "results4.json" if ROUND4 else "results.json"), "w"), ensure_ascii=False, indent=1)
