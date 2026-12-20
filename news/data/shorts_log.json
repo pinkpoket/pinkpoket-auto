@@ -1125,5 +1125,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261221-0626.json",
+  "at": "2026-12-20 21:29",
+  "title": "스쿨존 우회전 오늘부터 집중단속, 출근길 꼭 볼 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 25.9,
+  "ai_images": 0,
+  "video_id": "x3dhEpJW-HA",
+  "url": "https://youtube.com/shorts/x3dhEpJW-HA",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
