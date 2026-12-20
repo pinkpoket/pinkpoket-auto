@@ -1331,5 +1331,18 @@
   "url": "https://youtube.com/shorts/1KNIdrRdOxI",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261220-0925.json",
+  "at": "2026-12-20 00:32",
+  "title": "모르면 불 날 뻔하는 온풍기 사용 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "A8uN4M3d0M0",
+  "url": "https://youtube.com/shorts/A8uN4M3d0M0",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
