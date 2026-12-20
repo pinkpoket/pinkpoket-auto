@@ -193,9 +193,11 @@ PROFILES = {
         "shorts_outro_bg": "",
         "comment_fallback": "",
         "yt_category": "24",  # 엔터테인먼트 (달빛라디오와 같은 분류)
-        "voice": "ko-KR-SunHiNeural", "tts_rate": "+0%", "tts_pitch": "-2Hz",
-        # 2026-12-15 핑포 선택: 목소리 비교 7번 — 제미나이 Gacrux(성숙한 여자 목소리, 무료 키). 하루 한도면 그날은 미룸
-        "tts_engine": "gemini", "gemini_voice": "Gacrux",
+        # 2026-12-21 핑포: 수익 전이라 유료 제미나이 목소리는 부담 → 무료 edge 목소리로.
+        # 목소리 4차 샘플 3-1번 "에바 조금 낮고 느리게" (soknae/data/voice/11_에바_느리고낮게.mp3)
+        "voice": "en-US-AvaMultilingualNeural", "tts_rate": "-8%", "tts_pitch": "-6Hz",
+        # (예전: 2026-12-15~12-21 제미나이 Gacrux 유료. 다시 쓰려면 "tts_engine": "gemini")
+        "tts_engine": "edge", "gemini_voice": "Gacrux",
         "senior_audio": True,
         # 팥색·크림 (프로필 사진·배너와 같은 색)
         "colors": {"accent": (140, 31, 43), "bar": (140, 31, 43), "hook_bg": (140, 31, 43),
