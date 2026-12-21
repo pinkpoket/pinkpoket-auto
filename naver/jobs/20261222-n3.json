@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a bright small apartment bedroom with clean white horizontal aluminum venetian blinds covering a window, soft winter sunlight filtering through the slats, minimal furniture",
+   "stock": "venetian blinds window"
+  },
+  {
+   "prompt": "Close-up of natural light wooden window blind slats, half open, warm soft sunlight between the slats, shallow depth of field",
+   "stock": "wooden blinds"
+  },
+  {
+   "prompt": "Top-down view of plain microfiber cloths, a soft dusting brush and a small plain white bowl of water neatly arranged on a light wooden table, soft daylight, clean and simple",
+   "stock": "cleaning cloths brush"
+  }
+ ],
+ "coupang_keywords": []
+}

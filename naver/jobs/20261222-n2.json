@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a small bright apartment kitchen, a black nonstick frying pan resting on a clean induction cooktop, plain tiled backsplash, soft morning window light, tidy counter",
+   "stock": "nonstick frying pan kitchen"
+  },
+  {
+   "prompt": "Close-up of a clean black nonstick frying pan surface with a wooden spatula and a silicone turner lying beside it on a light wooden counter, soft natural light",
+   "stock": "nonstick pan spatula"
+  },
+  {
+   "prompt": "Top-down view of three nonstick frying pans stacked neatly with soft plain felt pan protectors between them on a clean white kitchen counter, soft even daylight",
+   "stock": "frying pans stacked"
+  }
+ ],
+ "coupang_keywords": []
+}

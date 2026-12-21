@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a cozy small studio apartment in winter evening, a compact plain white electric fan heater with no logo standing alone on a bare wooden floor in open space, curtains and bed far away, warm lamp light",
+   "stock": "small room heater"
+  },
+  {
+   "prompt": "Close-up of a compact plain white electric fan heater with no logo and front grille on a light wooden floor, soft warm side light, clean empty floor around it, shallow depth of field",
+   "stock": "electric fan heater"
+  },
+  {
+   "prompt": "Close-up of a plain white electric plug inserted directly into a plain white wall socket just above a wooden floor, simple cord neatly running along the baseboard, soft daylight",
+   "stock": "wall socket plug"
+  }
+ ],
+ "coupang_keywords": []
+}
