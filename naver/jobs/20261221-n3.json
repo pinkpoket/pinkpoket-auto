@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A cozy small studio apartment at night lit only by a warm low floor lamp in the corner, soft glow on a plain wall, a neatly made bed and a small rug, wide shot",
+   "stock": "floor lamp room"
+  },
+  {
+   "prompt": "Close-up of a small plain fabric-shade table lamp glowing warm on a wooden bedside table beside a ceramic mug, cozy evening light, shallow depth of field",
+   "stock": "table lamp"
+  },
+  {
+   "prompt": "A plain warm LED strip light glowing softly behind a low wooden TV console against a plain white wall in a small living room at night, calm minimal interior",
+   "stock": "led strip light"
+  }
+ ],
+ "coupang_keywords": []
+}
