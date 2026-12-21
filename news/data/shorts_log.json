@@ -1190,5 +1190,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261221-1841.json",
+  "at": "2026-12-21 09:44",
+  "title": "비거주 1주택자 전세대출 새해 전면 금지, 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.0,
+  "ai_images": 0,
+  "video_id": "-HkQPvrNkIk",
+  "url": "https://youtube.com/shorts/-HkQPvrNkIk",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
