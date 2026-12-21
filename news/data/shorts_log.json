@@ -1151,5 +1151,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261221-1154.json",
+  "at": "2026-12-21 02:59",
+  "title": "취약계층 월 50만원 카드 발급 추진과 주거복지 확대",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.5,
+  "ai_images": 0,
+  "video_id": "yJyt4VWxDAo",
+  "url": "https://youtube.com/shorts/yJyt4VWxDAo",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
