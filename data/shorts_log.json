@@ -1369,5 +1369,18 @@
   "url": "https://youtube.com/shorts/W6kFOOCOHps",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261221-0924.json",
+  "at": "2026-12-21 00:30",
+  "title": "모르면 냄새 안 빠지는 김치통 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "BfkTgrkAlcM",
+  "url": "https://youtube.com/shorts/BfkTgrkAlcM",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
