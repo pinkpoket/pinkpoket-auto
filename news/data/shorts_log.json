@@ -1164,5 +1164,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261221-1207.json",
+  "at": "2026-12-21 03:15",
+  "title": "서민금융에 공공임대 연계, 월 50만원 생계카드 나온다",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.2,
+  "ai_images": 0,
+  "video_id": "StEDn_YoIpM",
+  "url": "https://youtube.com/shorts/StEDn_YoIpM",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
