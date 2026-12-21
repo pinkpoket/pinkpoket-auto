@@ -1138,5 +1138,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261221-1151.json",
+  "at": "2026-12-21 02:55",
+  "title": "월 50만원 카드에 공공임대 연계, 서민금융 개편 내용",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.5,
+  "ai_images": 0,
+  "video_id": "rOlWh0c-MMQ",
+  "url": "https://youtube.com/shorts/rOlWh0c-MMQ",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
