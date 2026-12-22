@@ -1229,5 +1229,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261222-1810.json",
+  "at": "2026-12-22 09:34",
+  "title": "코스피 2.21% 급락 5173 마감, 주식 계좌 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 23.9,
+  "ai_images": 0,
+  "video_id": "7_vWHiTvuOw",
+  "url": "https://youtube.com/shorts/7_vWHiTvuOw",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
