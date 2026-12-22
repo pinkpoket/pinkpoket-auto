@@ -130,7 +130,8 @@
   "video_id": "k75wOqogroo",
   "url": "https://youtu.be/k75wOqogroo",
   "privacy": "scheduled",
-  "publish_at": "2026-12-22T20:00:00+09:00"
+  "publish_at": "2026-12-22T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261223.json",
@@ -141,5 +142,15 @@
   "url": "https://youtu.be/5cJT1BuImRo",
   "privacy": "scheduled",
   "publish_at": "2026-12-23T20:00:00+09:00"
+ },
+ {
+  "file": "20261224.json",
+  "at": "2026-12-22 15:59",
+  "title": "동생이 숨긴 등록금의 진실, 46년 뒤 낡은 사전에서 나온 영수증 두 장",
+  "seconds": 2502.4,
+  "video_id": "WKEBTGPlfxU",
+  "url": "https://youtu.be/WKEBTGPlfxU",
+  "privacy": "scheduled",
+  "publish_at": "2026-12-24T20:00:00+09:00"
  }
 ]
