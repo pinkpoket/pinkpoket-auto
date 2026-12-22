@@ -1,0 +1,51 @@
+{
+ "format": "shorts",
+ "title": "뚝배기·무쇠 냄비 세척과 첫 사용 실수 5가지",
+ "hook": "냄비 관리 실수",
+ "scenes": [
+  {
+   "text": "새 뚝배기 세제로 씻고 바로 끓이시나요?",
+   "bg": "close up of a traditional earthenware pot on a clean kitchen counter, soft indoor lighting, centered, no people"
+  },
+  {
+   "text": "첫째, 뚝배기 구멍에 세제 물이 스며들 수 있어요.",
+   "bg": "close up of a traditional earthenware pot on a clean kitchen counter, soft indoor lighting, centered, no people"
+  },
+  {
+   "text": "둘째, 센 불에 달구거나 뜨거울 때 찬물 부으면 금이 가요.",
+   "bg": "close up of a traditional earthenware pot being washed with warm water, soft kitchen interior, centered, no people"
+  },
+  {
+   "text": "셋째, 눌어붙었다고 세제 물에 오래 담가 두지 마세요.",
+   "bg": "close up of a heavy cast iron skillet on a wooden countertop, warm lighting, centered, no people"
+  },
+  {
+   "text": "넷째, 무쇠 냄비는 물에 담가 두거나 자연 건조하면 녹슬어요.",
+   "bg": "close up of a heavy cast iron skillet on a wooden countertop, warm lighting, centered, no people"
+  },
+  {
+   "text": "다섯째, 녹이 슬었다고 버리지 말고 철수세미로 닦고 기름을 바르세요.",
+   "bg": "close up of applying oil to a cast iron pan with a paper towel, cozy kitchen, centered, no people"
+  }
+ ],
+ "illust": "close up of kitchen cookware on a wooden countertop, soft lighting, centered",
+ "closing": "오늘 설거지할 때 뚝배기에 따뜻한 물만 붓고 불려 보세요.",
+ "description": "#뚝배기세척 #무쇠냄비시즈닝 #주방살림 #살림노하우 #살림꿀팁 #핑포의작은집연구소",
+ "tags": [
+  "뚝배기세척",
+  "무쇠냄비시즈닝",
+  "주방살림",
+  "살림노하우",
+  "살림꿀팁",
+  "뚝배기관리",
+  "무쇠냄비관리",
+  "주방용품",
+  "shorts",
+  "핑포의작은집연구소"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/ttukbaegi-cast-iron-pot-first-use.html",
+ "comment": "뚝배기랑 무쇠 냄비는 쓸수록 손이 가는 그릇이죠 🍲\n오늘 저녁엔 세제 대신 따뜻한 물로 먼저 헹궈 보세요 💛",
+ "coupang_keywords": [],
+ "writer": "gemini",
+ "voice": "ko-KR-SunHiNeural"
+}
