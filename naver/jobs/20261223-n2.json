@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a compact studio apartment kitchen with a plain white two-burner gas stove with no logo on a light countertop, small window with soft daylight, tidy and minimal",
+   "stock": "small kitchen gas stove"
+  },
+  {
+   "prompt": "Close-up of a single gas stove burner with a steady clean blue flame, cast iron grate, dark kitchen background, crisp detail, shallow depth of field",
+   "stock": "blue gas flame burner"
+  },
+  {
+   "prompt": "Top-down view of a clean gas stove burner cap and plain black cast iron grate on a white stovetop, no flame, soft even daylight, neat and spotless",
+   "stock": "gas stove burner"
+  }
+ ],
+ "coupang_keywords": []
+}
