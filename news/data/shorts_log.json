@@ -1255,5 +1255,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261223-0626.json",
+  "at": "2026-12-22 21:30",
+  "title": "국제유가 3% 급등·서천 지진, 오늘 출근길 꼭 볼 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.6,
+  "ai_images": 0,
+  "video_id": "XAlLrcb4oew",
+  "url": "https://youtube.com/shorts/XAlLrcb4oew",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
