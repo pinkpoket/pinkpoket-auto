@@ -1216,5 +1216,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261222-1126.json",
+  "at": "2026-12-22 02:30",
+  "title": "산후조리원 2주 436만원 깜깜이 해소, 가격공개 의무화",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 25.7,
+  "ai_images": 0,
+  "video_id": "C5G2L2HYNIU",
+  "url": "https://youtube.com/shorts/C5G2L2HYNIU",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
