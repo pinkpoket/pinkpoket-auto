@@ -1,0 +1,47 @@
+{
+ "title": "온수만 안 나올 때, 끓는 물 부으면 안 돼요",
+ "hook": "온수 안 나올 때",
+ "scenes": [
+  {
+   "text": "보일러는 도는데 찬물만 나오나요?",
+   "bg": "close up of a modern home boiler with exposed water pipes underneath, clean minimalist utility room, warm indoor lighting, centered, no people, no text"
+  },
+  {
+   "text": "난방과 찬물이 정상이라면 보일러 아래 직수와 온수 배관이 언 거예요.",
+   "bg": "close up of a modern home boiler with exposed water pipes underneath, clean minimalist utility room, warm indoor lighting, centered, no people, no text"
+  },
+  {
+   "text": "이때 펄펄 끓는 물을 바로 부으면 배관이 터질 수 있어 위험해요.",
+   "bg": "close up of a warm damp towel wrapped around a plumbing pipe, soft steam rising, realistic cozy home setting, centered, no people, no text"
+  },
+  {
+   "text": "보온재를 벗기고 50~60도 따뜻한 물수건으로 배관을 감싸 녹여주세요.",
+   "bg": "close up of a warm damp towel wrapped around a plumbing pipe, soft steam rising, realistic cozy home setting, centered, no people, no text"
+  },
+  {
+   "text": "헤어드라이어를 쓸 때는 꺾인 부분을 중심으로 골고루 데워야 해요.",
+   "bg": "close up of insulated boiler pipes along an apartment wall, neat and tidy home winterization, centered, soft natural lighting, no people, no text"
+  },
+  {
+   "text": "지금 보일러실로 가서 배관 보온재부터 먼저 확인해 보세요.",
+   "bg": "close up of insulated boiler pipes along an apartment wall, neat and tidy home winterization, centered, soft natural lighting, no people, no text"
+  }
+ ],
+ "description": "한파에 갑자기 온수만 안 나올 때 어디가 얼었는지 찾는 법!\n펄펄 끓는 물을 붓지 마시고 따뜻한 물수건으로 배관부터 안전하게 녹여보세요.\n여러분 집 보일러는 베란다와 다용도실 중 어디에 있나요?",
+ "tags": [
+  "#shorts",
+  "#핑포의작은집연구소",
+  "보일러동파",
+  "온수동파",
+  "보일러온수",
+  "배관동파",
+  "한파대비",
+  "겨울살림꿀팁",
+  "살림팁"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/hot-water-not-working-frozen-boiler-pipe.html",
+ "comment": "추운 아침 갑자기 온수가 안 나오면 정말 당황스럽죠? ❄️\n펄펄 끓는 물 대신 따뜻한 물수건으로 천천히 녹여보세요 💛",
+ "coupang_keywords": [],
+ "writer": "gemini",
+ "voice": "ko-KR-SunHiNeural"
+}
