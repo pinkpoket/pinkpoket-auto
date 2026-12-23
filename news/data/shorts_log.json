@@ -1281,5 +1281,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261223-1810.json",
+  "at": "2026-12-23 09:33",
+  "title": "공공기관 지방 이전 발표, 건설주 강세 보인 이유는",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 20.8,
+  "ai_images": 0,
+  "video_id": "XO8edXz-JR4",
+  "url": "https://youtube.com/shorts/XO8edXz-JR4",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
