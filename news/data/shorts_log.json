@@ -1307,5 +1307,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261224-0626.json",
+  "at": "2026-12-23 21:33",
+  "title": "미중 무역휴전 6개월 연장, 오늘 출근길 꼭 볼 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.8,
+  "ai_images": 0,
+  "video_id": "xt_7RABZAP4",
+  "url": "https://youtube.com/shorts/xt_7RABZAP4",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
