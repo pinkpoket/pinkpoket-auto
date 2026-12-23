@@ -365,7 +365,7 @@
   "hook": "손주 용돈 주는 법",
   "headline": "몰래 준\n손주 용돈은\n[금지]",
   "voice": "ko-KR-InJoonNeural",
-  "long_url": "",
+  "long_url": "https://youtu.be/v-AOh-tFpNI",
   "scenes": [
    {
     "text": "그 비밀이 벽을 만듭니다.",
@@ -430,5 +430,6 @@
   ],
   "comment": "손주에게 몰래 쥐여 주던 용돈, 마음은 누구보다 따뜻했지요.\n여러분은 손주에게 용돈을 어떻게 건네시나요?\n전체 이야기는 채널의 긴 영상에 있어요. 댓글로 생각도 남겨 주세요.",
   "coupang_keywords": []
- }
+ },
+ "pair_used": true
 }
