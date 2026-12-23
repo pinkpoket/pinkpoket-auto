@@ -1,0 +1,44 @@
+{
+ "name": "다낭 여행",
+ "tag": "#다낭여행시리즈",
+ "area": "해외",
+ "status": "진행 중",
+ "episodes": [
+  {
+   "no": 1,
+   "topic": "겨울 준비 체크리스트(날씨·옷차림·짐)",
+   "title": "다낭 겨울 여행 준비 체크리스트, 1월 날씨와 옷차림·짐 정리",
+   "date": "2026-12-24"
+  },
+  {
+   "no": 2,
+   "topic": "항공편·입국심사",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 3,
+   "topic": "숙소 지역 고르는 법",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 4,
+   "topic": "공항 이동·시내 교통",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 5,
+   "topic": "투어 종류·먹거리 정리",
+   "title": null,
+   "date": null
+  },
+  {
+   "no": 6,
+   "topic": "일정별 코스(아이와·부모님과)",
+   "title": null,
+   "date": null
+  }
+ ]
+}
