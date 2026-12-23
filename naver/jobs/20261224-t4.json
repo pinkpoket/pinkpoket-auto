@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a large airplane parked at a gate seen through tall airport terminal windows at winter sunrise, soft pink and blue sky, clean empty floor in the foreground, wide view",
+   "stock": "airport window airplane sunrise"
+  },
+  {
+   "prompt": "a small pastel blue kids carry-on suitcase standing upright next to a grey adult carry-on suitcase on a polished airport floor, soft morning light, close-up",
+   "stock": "kids suitcase airport"
+  },
+  {
+   "prompt": "view from an airplane window seat over white clouds and the wing at sunrise in winter, soft warm golden light, calm mood",
+   "stock": "airplane window clouds"
+  }
+ ],
+ "coupang_keywords": []
+}

@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a calm tropical beach in central Vietnam on a mild winter morning, soft grey-blue sky with thin clouds, gentle waves on pale sand, distant green mountains on the horizon, wide view",
+   "stock": "danang beach morning"
+  },
+  {
+   "prompt": "a light beige cardigan neatly folded beside a straw sun hat and sunglasses on a white bed sheet in a bright tropical hotel room, soft morning light, close-up",
+   "stock": "straw hat sunglasses bed"
+  },
+  {
+   "prompt": "a single closed mint green carry-on suitcase standing upright beside a large window overlooking palm trees and a hazy sea, soft overcast daylight, eye-level view",
+   "stock": "suitcase hotel window palm"
+  }
+ ],
+ "coupang_keywords": []
+}
