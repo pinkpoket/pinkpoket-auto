@@ -141,7 +141,8 @@
   "video_id": "5cJT1BuImRo",
   "url": "https://youtu.be/5cJT1BuImRo",
   "privacy": "scheduled",
-  "publish_at": "2026-12-23T20:00:00+09:00"
+  "publish_at": "2026-12-23T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261224.json",
@@ -152,5 +153,15 @@
   "url": "https://youtu.be/WKEBTGPlfxU",
   "privacy": "scheduled",
   "publish_at": "2026-12-24T20:00:00+09:00"
+ },
+ {
+  "file": "20261225.json",
+  "at": "2026-12-23 15:53",
+  "title": "설날 올케 내쫓으려던 시누이 셋, 시아버지가 털모자를 벗자 얼어붙었습니다",
+  "seconds": 2523.1,
+  "video_id": "_yPWmFmcjg0",
+  "url": "https://youtu.be/_yPWmFmcjg0",
+  "privacy": "scheduled",
+  "publish_at": "2026-12-25T20:00:00+09:00"
  }
 ]
