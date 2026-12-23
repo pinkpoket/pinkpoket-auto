@@ -1268,5 +1268,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261223-1126.json",
+  "at": "2026-12-23 02:39",
+  "title": "3개월 빈 공공임대 소득 자산 안 본다, 무주택자 신청법",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 21.1,
+  "ai_images": 0,
+  "video_id": "XDzRY15s_4Y",
+  "url": "https://youtube.com/shorts/XDzRY15s_4Y",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
