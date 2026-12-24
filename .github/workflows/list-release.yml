@@ -23,7 +23,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 240  # 인생ON 은 앞 쇼츠와 3시간 띄우려고 기다릴 수 있음 (2026-12-24)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

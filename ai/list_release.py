@@ -25,7 +25,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
 CFG = {
     "life": {"bank": "life/shorts/listbank", "queue": "life/shorts/queue", "log": "life/data/shorts_log.json",
-             "next": "shorts-life.yml", "win": [(12, 14)], "name": "인생ON"},
+             "next": "shorts-life.yml", "win": [(12, 16)], "name": "인생ON", "gap": 180},  # 창 12~16시: 앞 쇼츠와 3시간 띄우려고 기다릴 수 있게 (2026-12-24)
     "salim": {"bank": "shorts/listbank", "queue": "shorts/queue", "log": "data/shorts_log.json",
               "next": "shorts.yml", "win": [(9, 11), (20, 22)], "name": "살림"},
 }
@@ -47,6 +47,44 @@ def count_today(c):
     return n
 
 
+def busy(c):
+    """앞 쇼츠와 너무 붙는지: 대기열에 일반 쇼츠가 만들어지는 중이거나, 마지막 업로드가 gap 분 안이면 남은 분(int), 아니면 0.
+    (2026-12-24 핑포 결정: 12-21 아침 쇼츠가 제작 실패 뒤 12:25 에 다시 올라가 12:24 목록 쇼츠와 1분 차이 → 7회·317회로 둘 다 묻힘)"""
+    for f in glob.glob(str(ROOT / c["queue"] / "*.json")):
+        if (gw.load(f, {}) or {}).get("format") != "list":
+            return c["gap"]
+    log = gw.load(ROOT / c["log"], []) or []
+    now = dt.datetime.now(dt.timezone.utc)
+    worst = 0
+    for e in log[-5:]:
+        try:
+            t = dt.datetime.strptime(str(e.get("at", ""))[:16], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+        left = c["gap"] - (now - t).total_seconds() / 60
+        if left > 0:
+            worst = max(worst, int(left) + 1)
+    return worst
+
+
+def wait_gap(c):
+    """앞 쇼츠와 gap 분이 될 때까지 기다린다 (창이 닫히기 전까지). 기다려도 창 안에 못 맞추면 False."""
+    import subprocess
+    import time
+    while True:
+        left = busy(c)
+        now = dt.datetime.now(KST)
+        if not left:
+            return True
+        lo, hi = c["win"][0]
+        if (now + dt.timedelta(minutes=min(left, 30))).hour > hi:
+            print(f"앞 쇼츠와 3시간을 띄우면 창({hi}시 59분)을 넘겨서 오늘은 건너뜀 — 대본은 보관함에 그대로 둠")
+            return False
+        print(f"앞 쇼츠와 너무 붙어서 기다림 (지금 한국 {now:%H:%M}, 약 {left}분 남음)")
+        time.sleep(min(left, 10) * 60)
+        subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT, check=False)
+
+
 def main():
     ch = os.environ.get("CH", "life")
     c = CFG[ch]
@@ -59,9 +97,11 @@ def main():
         if n > i:
             print(f"이번 창({i + 1}번째) 몫은 이미 올렸거나 만드는 중 (오늘 {n}편) — 건너뜀")
             return
+    if c.get("gap") and not wait_gap(c):
+        return
     q = ROOT / c["queue"]
     q.mkdir(parents=True, exist_ok=True)
-    dst = q / f"{NOW:%Y%m%d-%H%M}.json"
+    dst = q / f"{dt.datetime.now(KST):%Y%m%d-%H%M}.json"
     b = sorted(glob.glob(str(ROOT / c["bank"] / "*.json")))
     if b:
         shutil.move(b[0], dst)

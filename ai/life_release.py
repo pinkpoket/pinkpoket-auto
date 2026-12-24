@@ -147,6 +147,16 @@ def recent_short(minutes=75):
     return bool(glob.glob(str(SQ / "*.json")))
 
 
+def too_close(minutes=180):
+    """마지막 쇼츠 업로드(목록 쇼츠 포함)가 3시간 안이거나, 목록 쇼츠가 대기열에서 만들어지는 중이면 True.
+    (2026-12-24 핑포 결정: 12-21 같은 1분 차이 업로드 막기 — 11-08 분석: 붙어 올린 2편은 함께 떨어짐)"""
+    log = gw.load(ROOT / "life/data/shorts_log.json", []) or []
+    lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=minutes)).strftime("%Y-%m-%d %H:%M")
+    if any(str(e.get("at", "")) >= lim for e in log[-5:]):
+        return True
+    return any((gw.load(f, {}) or {}).get("format") == "list" for f in glob.glob(str(SQ / "*.json")))
+
+
 def stuck_queue(hours=2):
     """큐에 오래(2시간 넘게) 남은 대본 — 제작이 실패해 걸린 것 (2026-11-19 도구 설치 시간 초과로 하루가 막힌 일).
     파일 이름의 YYYYMMDD-HHMM(한국 시간)으로 판단한다."""
@@ -232,6 +242,9 @@ def main():
         print(f"남은 사연: {len(bank(YB))}편")
         if len(bank(YB)) <= 1:
             gw.telegram(f"[인생ON] 사연 쇼츠 보관함이 거의 비었어요 ({len(bank(YB))}편 남음).")
+        return
+    if mode in ("short", "pair") and too_close():
+        print("3시간 안에 다른 쇼츠(목록 포함)가 올라가서 이번 칸은 미룸 — 다음 호출에 다시 봄 (2026-12-24)")
         return
     if mode in ("short", "pair") and stuck_queue():
         # 지난번 제작이 실패해 큐에 걸린 대본이 있으면, 새로 꺼내지 않고 그걸 다시 만든다 (이번 칸을 대신함)

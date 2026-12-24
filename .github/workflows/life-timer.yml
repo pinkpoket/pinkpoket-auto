@@ -46,7 +46,7 @@ jobs:
           if [ $h -ge 9 ] && [ $h -le 11 ]; then gh workflow run life-release.yml -R $REPO --ref main -f mode=long2 -f auto=1; fi
           if [ $h -ge 18 ] && [ $h -le 22 ]; then gh workflow run life-release.yml -R $REPO --ref main -f mode=short -f auto=1; fi
           if [ $h -ge 9 ] && [ $h -le 11 ]; then gh workflow run list-release.yml -R $REPO --ref main -f ch=salim -f auto=1; fi
-          if [ $h -ge 12 ] && [ $h -le 14 ]; then gh workflow run list-release.yml -R $REPO --ref main -f ch=life -f auto=1; fi
+          if [ $h -ge 12 ] && [ $h -le 16 ]; then gh workflow run list-release.yml -R $REPO --ref main -f ch=life -f auto=1; fi
           if [ $h -ge 20 ] && [ $h -le 22 ]; then gh workflow run list-release.yml -R $REPO --ref main -f ch=salim -f auto=1; fi
           # 오늘뉴스: 창 안이면 부름 (이미 만든 코너는 gemini_write.py 가 건너뜀). 쇼츠는 같은 코너 블로그 글을 20분까지 기다림
           if { [ $h -ge 6 ] && [ $h -le 9 ]; } || { [ $h -ge 11 ] && [ $h -le 14 ]; }; then gh workflow run ai-write.yml -R $REPO --ref main -f job=news-blog -f auto=1; sleep 30; fi
