@@ -1346,5 +1346,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261225-0626.json",
+  "at": "2026-12-24 21:37",
+  "title": "성탄절 전남 광주 30cm 대설 예보와 뉴욕증시 산타랠리",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 25.6,
+  "ai_images": 0,
+  "video_id": "o3qJWQZOMOg",
+  "url": "https://youtube.com/shorts/o3qJWQZOMOg",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
