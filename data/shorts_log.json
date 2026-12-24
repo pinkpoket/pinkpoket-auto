@@ -1483,5 +1483,18 @@
   "url": "https://youtube.com/shorts/HLvM4LJpwB0",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261224-0927.json",
+  "at": "2026-12-24 00:31",
+  "title": "모르면 곰팡이 피는 매트리스 관리 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "SYGNoaidSqE",
+  "url": "https://youtube.com/shorts/SYGNoaidSqE",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
