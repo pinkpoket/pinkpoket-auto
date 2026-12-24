@@ -39,6 +39,10 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 부른 때가 아니라 '지금' 의 최신 main 을 받는다. 앞 실행이 끝나길 기다렸다 도는 실행이
+          # 방금 쓴 글을 못 보고 같은 코너를 또 쓰던 것 막기 (2026-12-24)
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
