@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a sleek high-speed train running through a winter countryside landscape with bare trees and distant mountains under a clear blue sky, wide view",
+   "stock": "korea ktx train winter"
+  },
+  {
+   "prompt": "a window seat view inside a modern train with a coffee cup on the small fold-down table, winter fields passing outside in soft sunlight, close-up",
+   "stock": "train window coffee"
+  },
+  {
+   "prompt": "a modern airport arrival hall with tall glass walls and a long empty corridor, soft daylight, polished floor, eye-level view",
+   "stock": "airport arrival hall"
+  }
+ ],
+ "coupang_keywords": []
+}

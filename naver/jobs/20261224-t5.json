@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a modern airplane wing above soft white clouds at golden sunrise, calm blue sky, seen through an aircraft window, wide view",
+   "stock": "airplane wing clouds sunrise"
+  },
+  {
+   "prompt": "a dark navy passport cover closed on a small wooden hotel desk beside a pair of sunglasses and a light linen scarf, soft tropical morning light, close-up",
+   "stock": "passport sunglasses desk"
+  },
+  {
+   "prompt": "a bright spacious airport departure hall with tall glass windows, polished floor and rows of empty seats, airplanes visible outside in soft morning light, eye-level view",
+   "stock": "airport terminal window"
+  }
+ ],
+ "coupang_keywords": []
+}

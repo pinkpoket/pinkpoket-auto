@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a large green volcanic crater cone rising from the sea at dawn, bright orange sunrise on the horizon, calm water, winter morning, wide view",
+   "stock": "jeju seongsan sunrise"
+  },
+  {
+   "prompt": "a quiet black volcanic rock beach at dawn with gentle waves and soft orange light on the sea, winter morning, close-up of the rocks",
+   "stock": "black rock beach dawn"
+  },
+  {
+   "prompt": "an empty seaside road near a coastal village at early dawn with soft blue light and a faint orange glow on the horizon, winter, eye-level view",
+   "stock": "coastal road jeju dawn"
+  }
+ ],
+ "coupang_keywords": []
+}

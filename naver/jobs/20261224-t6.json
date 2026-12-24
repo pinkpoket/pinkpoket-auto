@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a curved sandy city beach in South Korea on a clear winter afternoon, calm blue sea, modern high-rise buildings along the shore, soft golden light",
+   "stock": "busan beach winter"
+  },
+  {
+   "prompt": "a colorful hillside village of small pastel houses stacked on a slope above a harbor city, clear winter sky, soft afternoon light, wide view from a distance",
+   "stock": "colorful hillside village korea"
+  },
+  {
+   "prompt": "a long suspension bridge glowing with lights over a calm bay at blue hour, city skyline reflected in the water, clear winter evening, wide view",
+   "stock": "busan bridge night"
+  }
+ ],
+ "coupang_keywords": []
+}

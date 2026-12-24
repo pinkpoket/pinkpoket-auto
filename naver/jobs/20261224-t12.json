@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a winding mountain highway covered with fresh snow between snowy pine forests, cloudy winter day, gentle snowfall, wide view",
+   "stock": "snowy highway mountain"
+  },
+  {
+   "prompt": "snow chains and a small shovel stored neatly in the open trunk of a dark car, snowy parking lot background, winter daylight, close-up",
+   "stock": "snow chain car trunk"
+  },
+  {
+   "prompt": "a quiet snowy road at night lit by orange street lamps with falling snow, empty lanes, winter atmosphere, eye-level view",
+   "stock": "snowy road night lamps"
+  }
+ ],
+ "coupang_keywords": []
+}

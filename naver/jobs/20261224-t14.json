@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a calm city harbor at sunset with fishing boats and modern buildings on the hills behind, winter evening glow, wide view",
+   "stock": "busan harbor sunset"
+  },
+  {
+   "prompt": "a cozy hotel room with a large window overlooking the sea and city lights at night, neatly made bed, warm lamp light, eye-level view",
+   "stock": "hotel room sea view night"
+  },
+  {
+   "prompt": "a steaming bowl of soup and a small side dish on a wooden table by a window, soft winter daylight, close-up",
+   "stock": "korean soup bowl table"
+  }
+ ],
+ "coupang_keywords": []
+}

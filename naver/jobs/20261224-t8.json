@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a brilliant red new year sun rising over a calm dark blue sea horizon, thin clouds glowing orange, quiet winter dawn, wide view",
+   "stock": "new year sunrise sea"
+  },
+  {
+   "prompt": "a steaming cup of hot tea on a wooden windowsill overlooking the sea at dawn, orange sunrise glow through the window, cozy winter morning, close-up",
+   "stock": "tea window sunrise"
+  },
+  {
+   "prompt": "a quiet seaside road at dawn with the first orange light on the horizon, bare winter trees along the road, soft mist, eye-level view",
+   "stock": "seaside road dawn winter"
+  }
+ ],
+ "coupang_keywords": []
+}
