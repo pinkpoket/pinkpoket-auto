@@ -1333,5 +1333,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261224-1810.json",
+  "at": "2026-12-24 09:36",
+  "title": "서울 전셋값 98주 연속 상승과 매매 하락, 세입자 확인 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 27.2,
+  "ai_images": 0,
+  "video_id": "jjjerT2ImEg",
+  "url": "https://youtube.com/shorts/jjjerT2ImEg",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
