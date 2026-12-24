@@ -152,7 +152,8 @@
   "video_id": "WKEBTGPlfxU",
   "url": "https://youtu.be/WKEBTGPlfxU",
   "privacy": "scheduled",
-  "publish_at": "2026-12-24T20:00:00+09:00"
+  "publish_at": "2026-12-24T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261225.json",
@@ -163,5 +164,15 @@
   "url": "https://youtu.be/_yPWmFmcjg0",
   "privacy": "scheduled",
   "publish_at": "2026-12-25T20:00:00+09:00"
+ },
+ {
+  "file": "20261226.json",
+  "at": "2026-12-24 15:47",
+  "title": "평생 아줌마라 부른 새어머니, 반닫이 속 은비녀 두 개에 무너졌습니다",
+  "seconds": 2543.3,
+  "video_id": "KUx3l9O3eFs",
+  "url": "https://youtu.be/KUx3l9O3eFs",
+  "privacy": "scheduled",
+  "publish_at": "2026-12-26T20:00:00+09:00"
  }
 ]
