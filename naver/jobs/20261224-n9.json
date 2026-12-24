@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a bright tidy small studio apartment after cleaning, sunlight through clean windows, clear floor, neatly arranged furniture, fresh and airy",
+   "stock": "clean apartment sunlight"
+  },
+  {
+   "prompt": "Close-up of a clean white window frame track and sill with soft sunlight, spotless glass, minimal",
+   "stock": "clean window sill"
+  },
+  {
+   "prompt": "Overhead view of basic cleaning tools neatly lined up on a light floor: a plain bucket, a folded microfiber cloth, a soft brush and a small dustpan, no labels",
+   "stock": "cleaning tools set"
+  }
+ ],
+ "coupang_keywords": []
+}

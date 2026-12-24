@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a tidy small studio apartment entryway with a few flattened plain brown cardboard boxes stacked neatly against the wall, soft daylight, clean floor, no labels, no tape",
+   "stock": "flattened cardboard boxes"
+  },
+  {
+   "prompt": "Close-up of a plain brown cardboard box corner with a strip of clear tape partly peeled off, on a light wooden floor, soft side light, no labels, no printing",
+   "stock": "cardboard box tape"
+  },
+  {
+   "prompt": "Overhead view of neatly sorted recycling: a stack of flattened plain cardboard, a small pile of white foam packing blocks and a bundle of clear plastic film, on a light floor",
+   "stock": "recycling cardboard sorting"
+  }
+ ],
+ "coupang_keywords": []
+}

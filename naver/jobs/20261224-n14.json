@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a bright bedroom with a neatly made bed and two plain white pillows near a sunny window, soft daylight, clean and airy",
+   "stock": "white pillows bed"
+  },
+  {
+   "prompt": "Close-up of a plain white pillow with no tags drying on a white drying rack in front of a sunny window, soft light",
+   "stock": "pillow drying sunlight"
+  },
+  {
+   "prompt": "Overhead view of two different plain white pillows side by side on a light bed, one soft fiber pillow and one memory foam pillow, soft daylight, no tags",
+   "stock": "pillow types"
+  }
+ ],
+ "coupang_keywords": []
+}

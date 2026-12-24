@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a bright minimal studio apartment with a white wooden door and a simple brushed metal lever door handle, soft morning light, clean and tidy",
+   "stock": "door handle interior"
+  },
+  {
+   "prompt": "Close-up of a plain white wall light switch plate with no markings on a clean white wall, soft side light, shallow depth of field",
+   "stock": "light switch wall"
+  },
+  {
+   "prompt": "Overhead view of a folded plain gray microfiber cloth and a small plain unlabeled spray bottle on a light wooden shelf, soft daylight, minimal",
+   "stock": "microfiber cloth cleaning"
+  }
+ ],
+ "coupang_keywords": []
+}

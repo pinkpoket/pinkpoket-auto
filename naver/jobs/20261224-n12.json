@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a compact studio apartment kitchen with a range hood above a two burner stove and a slightly open window beside it, soft daylight, clean and minimal",
+   "stock": "kitchen ventilation window"
+  },
+  {
+   "prompt": "Close-up of a cast iron pan with grilled fish on a stove top under a range hood, light smoke rising, warm light, no text",
+   "stock": "grilled fish pan"
+  },
+  {
+   "prompt": "Overhead view of a small kitchen counter with a bowl of lemon slices, a small saucepan of water and a folded cotton cloth, soft daylight",
+   "stock": "lemon kitchen counter"
+  }
+ ],
+ "coupang_keywords": []
+}

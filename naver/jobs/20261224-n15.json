@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a clean small studio apartment kitchen with a red fire extinguisher standing on the floor near the stove, soft daylight, tidy, no text visible",
+   "stock": "kitchen fire extinguisher"
+  },
+  {
+   "prompt": "Close-up of a metal frying pan covered with a glass lid on a turned off gas stove, soft light, clean kitchen, calm scene",
+   "stock": "pan with lid stove"
+  },
+  {
+   "prompt": "Overhead view of a stove top with a lid placed on a frying pan and the burner knob turned off, a folded cloth nearby, soft daylight, no text",
+   "stock": "stove knob off"
+  }
+ ],
+ "coupang_keywords": []
+}

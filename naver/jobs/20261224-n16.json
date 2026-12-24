@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a small studio apartment with a bed placed along an inner wall away from the window, warm rug, soft daylight, cozy and tidy",
+   "stock": "bed placement studio"
+  },
+  {
+   "prompt": "Close-up of the gap between a wooden bed frame and a wall with a small space left behind the headboard, soft light, clean floor",
+   "stock": "bed frame wall gap"
+  },
+  {
+   "prompt": "Overhead view of a small studio room layout with a bed, a desk and a rug arranged neatly, soft daylight, minimal",
+   "stock": "small bedroom layout"
+  }
+ ],
+ "coupang_keywords": []
+}

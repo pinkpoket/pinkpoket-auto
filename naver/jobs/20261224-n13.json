@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a tidy small studio desk by a window with a wooden desk and a closed drawer unit, a plain lamp and a small plant, soft daylight",
+   "stock": "desk drawer tidy"
+  },
+  {
+   "prompt": "Overhead view of an open desk drawer neatly divided with small plain white organizer boxes holding pens, scissors, tape and cables, soft daylight, no labels",
+   "stock": "desk drawer organizer"
+  },
+  {
+   "prompt": "Close-up of small plain white drawer dividers holding coiled charging cables and pens neatly, light wooden drawer, soft light",
+   "stock": "drawer dividers cables"
+  }
+ ],
+ "coupang_keywords": []
+}
