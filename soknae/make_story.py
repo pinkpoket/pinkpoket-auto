@@ -706,12 +706,23 @@ def warn_soon():
         if when - now < dt.timedelta(hours=36):
             print(f"⚠️ [경고] {os.path.basename(path)} — {when:%m-%d %H:%M} 공개인데 아직 못 만듦 (한도·크레딧·안전 필터 확인)")
             bad = True
-    today = (now + dt.timedelta(hours=9)).strftime("%Y%m%d")
-    left = [p for p in glob.glob(os.path.join(BANK, "*.json")) + glob.glob(os.path.join(QUEUE, "*.json"))
-            if os.path.basename(p)[:8] >= today]
-    if len(left) < 3:
-        print(f"⚠️ [경고] 남은 대본 {len(left)}편 — 3일 치보다 적음 (몰아쓰기 예약 작업 확인)")
+    # ② 대본이 다음 몰아쓰기(일요일 밤) 전까지 모자라는지 (2026-12-25 고침):
+    #    예전엔 "3편 미만"이면 경고라, 일요일에 채우기 전 목·금·토마다 멀쩡한데도 실패 메일이 갔음.
+    #    이제 내일부터 '다음 일요일 다음 날(월)'까지 날짜마다 대본(보관함·queue·이미 만든 것)이 있는지 본다.
+    kst = (now + dt.timedelta(hours=9)).date()
+    have = {os.path.basename(p)[:8] for d in (BANK, QUEUE, DONE) for p in glob.glob(os.path.join(d, "*.json"))}
+    until = kst + dt.timedelta(days=(6 - kst.weekday()) % 7 + 1)  # 다음 일요일(오늘이 일요일이면 오늘) 다음 날 = 월
+    missing = []
+    day = kst + dt.timedelta(days=1)
+    while day <= until:
+        if day.strftime("%Y%m%d") not in have:
+            missing.append(day.strftime("%m/%d"))
+        day += dt.timedelta(days=1)
+    if missing:
+        print(f"⚠️ [경고] 다음 몰아쓰기 전까지 대본이 없는 날: {', '.join(missing)} (몰아쓰기 예약 작업 확인)")
         bad = True
+    else:
+        print(f"[대본] {until:%m/%d}(다음 몰아쓰기 다음 날)까지 대본 있음")
     return bad
 
 
