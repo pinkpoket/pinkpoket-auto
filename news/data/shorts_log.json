@@ -1372,5 +1372,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261225-1810.json",
+  "at": "2026-12-25 09:50",
+  "title": "올해 달러 7.9% 급등 4년만 최대, 환전 전 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.9,
+  "ai_images": 0,
+  "video_id": "zi5s3jsumwY",
+  "url": "https://youtube.com/shorts/zi5s3jsumwY",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
