@@ -1359,5 +1359,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261225-1126.json",
+  "at": "2026-12-25 02:46",
+  "title": "서울대병원 결제사 해킹 개인정보 유출, 환자 필수 확인법",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.1,
+  "ai_images": 0,
+  "video_id": "O5H27qcSt2g",
+  "url": "https://youtube.com/shorts/O5H27qcSt2g",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
