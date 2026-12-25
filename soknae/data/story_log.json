@@ -163,7 +163,8 @@
   "video_id": "_yPWmFmcjg0",
   "url": "https://youtu.be/_yPWmFmcjg0",
   "privacy": "scheduled",
-  "publish_at": "2026-12-25T20:00:00+09:00"
+  "publish_at": "2026-12-25T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261226.json",
@@ -174,5 +175,15 @@
   "url": "https://youtu.be/KUx3l9O3eFs",
   "privacy": "scheduled",
   "publish_at": "2026-12-26T20:00:00+09:00"
+ },
+ {
+  "file": "20261227.json",
+  "at": "2026-12-25 15:51",
+  "title": "망했다던 시동생, 요구르트 배달 간 새 아파트에서 그 이름을 봤습니다",
+  "seconds": 2549.1,
+  "video_id": "vEhazBIXsnk",
+  "url": "https://youtu.be/vEhazBIXsnk",
+  "privacy": "scheduled",
+  "publish_at": "2026-12-27T20:00:00+09:00"
  }
 ]
