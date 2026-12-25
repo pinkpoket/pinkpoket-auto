@@ -25,7 +25,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
 CFG = {
     "life": {"bank": "life/shorts/listbank", "queue": "life/shorts/queue", "log": "life/data/shorts_log.json",
-             "next": "shorts-life.yml", "win": [(12, 16)], "name": "인생ON", "gap": 180},  # 창 12~16시: 앞 쇼츠와 3시간 띄우려고 기다릴 수 있게 (2026-12-24)
+             "next": "shorts-life.yml", "win": [(11, 13), (14, 16)], "name": "인생ON", "gap": 180},  # 2026-12-25 핑포 결정: 하루 2편 11:21·14:51, 앞 쇼츠와 3시간 띄우려고 창 안에서 기다릴 수 있음
     "salim": {"bank": "shorts/listbank", "queue": "shorts/queue", "log": "data/shorts_log.json",
               "next": "shorts.yml", "win": [(9, 11), (20, 22)], "name": "살림"},
 }
@@ -67,7 +67,7 @@ def busy(c):
     return worst
 
 
-def wait_gap(c):
+def wait_gap(c, hi=None):
     """앞 쇼츠와 gap 분이 될 때까지 기다린다 (창이 닫히기 전까지). 기다려도 창 안에 못 맞추면 False."""
     import subprocess
     import time
@@ -76,7 +76,7 @@ def wait_gap(c):
         now = dt.datetime.now(KST)
         if not left:
             return True
-        lo, hi = c["win"][0]
+        hi = hi if hi is not None else c["win"][0][1]
         if (now + dt.timedelta(minutes=min(left, 30))).hour > hi:
             print(f"앞 쇼츠와 3시간을 띄우면 창({hi}시 59분)을 넘겨서 오늘은 건너뜀 — 대본은 보관함에 그대로 둠")
             return False
@@ -97,7 +97,7 @@ def main():
         if n > i:
             print(f"이번 창({i + 1}번째) 몫은 이미 올렸거나 만드는 중 (오늘 {n}편) — 건너뜀")
             return
-    if c.get("gap") and not wait_gap(c):
+    if c.get("gap") and not wait_gap(c, next((h for lo, h in c["win"] if lo <= NOW.hour <= h), None)):
         return
     q = ROOT / c["queue"]
     q.mkdir(parents=True, exist_ok=True)

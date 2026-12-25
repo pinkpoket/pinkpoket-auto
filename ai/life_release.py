@@ -64,8 +64,19 @@ def slot():
     return "morning" if NOW.hour < 12 else ("evening" if NOW.hour >= 17 else "day")
 
 
-def pick(files):
-    """지금 시간대에 맞는 첫 대본. 아침 주제는 아침에만, 저녁 주제는 저녁에만."""
+def is_read(f):
+    return (gw.load(Path(f), {}) or {}).get("style") == "read"
+
+
+def pick(files, prefer_read=None):
+    """지금 시간대에 맞는 첫 대본. 아침 주제는 아침에만, 저녁 주제는 저녁에만.
+    prefer_read: 쇼츠 낭독형 시험(2026-12-25 핑포 결정) — 저녁 칸은 style=read 대본을, 아침 칸은 짧은 대본을 먼저 고른다.
+    맞는 꼴이 없으면 다른 꼴이라도 올린다(칸을 비우지 않게)."""
+    if prefer_read is not None:
+        first = [f for f in files if is_read(f) == prefer_read]
+        f = pick(first) if first else None
+        if f:
+            return f
     now = slot()
     for f in files:
         tt = topic_time(f)
@@ -283,7 +294,7 @@ def main():
             out("next", "shorts-life.yml")
         else:
             b = bank(SB)
-            f = pick(b) if b else None
+            f = pick(b, prefer_read=(slot() == "evening")) if b else None
             if b and not f:
                 print("지금 시간대에 맞는 쇼츠가 없어 이번엔 쉼")
                 return

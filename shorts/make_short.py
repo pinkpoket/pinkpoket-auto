@@ -1274,6 +1274,8 @@ def main():
                 print("[자막] 비교 시험: 노란 강조 없이 흰 글씨만")
             elif ch.CHANNEL == "life" and script.get("format") != "list":
                 entry["caption"] = "highlight"
+            if script.get("style"):  # 인생ON 낭독형 시험 (2026-12-25): 1~2분 "N가지" 낭독
+                entry["style"] = script["style"]
             # 구독 부탁 (2026-11-19 아침만 시험 → 2026-11-26 핑포 결정: 모든 쇼츠): 마지막 장면 한 줄을 더한다
             if ch.P.get("sub_cta") and not script.get("video_file") \
                     and script.get("format") not in ("sayeon", "list"):
