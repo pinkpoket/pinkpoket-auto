@@ -2285,6 +2285,20 @@
       "series": "",
       "series_no": null,
       "images": []
+    },
+    {
+      "file": "20261226-0623.json",
+      "title": "[출근길 1분 뉴스] 12월 26일 토요일, 기온 뚝 전국 눈·강추위 + 노로바이러스 유행",
+      "url": "https://pinkpoket-news.blogspot.com/2026/12/morning-news-2026-12-26.html",
+      "post_id": "7702631845366078715",
+      "at": "2026-12-26 06:29",
+      "links": [],
+      "products": [],
+      "series": "",
+      "series_no": null,
+      "images": [
+        "https://cdn.jsdelivr.net/gh/pinkpoket/pinkpoket-auto@c0e74c7e153d19dee2888e3394cb9262cb18f440/news/images/20261226-0623-1.jpg"
+      ]
     }
   ],
   "used_links": []
