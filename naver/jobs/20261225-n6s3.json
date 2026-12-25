@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide shot of a tidy small kitchen with a slightly open white drawer under the counter, plain neat folded plastic bags inside, soft daylight, minimal studio apartment kitchen",
+   "stock": "kitchen drawer white"
+  },
+  {
+   "prompt": "Close-up of plain plastic bags neatly folded into small triangles lined up in a white drawer organizer, soft natural light, no text, clean and minimal",
+   "stock": "folded bag"
+  },
+  {
+   "prompt": "Overhead view of an open kitchen drawer with plain white dividers holding rolled plain plastic bags and folded plain cloth shopping bags, soft daylight, very tidy",
+   "stock": "kitchen cabinet"
+  }
+ ],
+ "coupang_keywords": []
+}
