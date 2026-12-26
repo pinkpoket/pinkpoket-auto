@@ -8,7 +8,8 @@
 soknae/queue/*.json 대본 (형식은 soknae/GUIDE.md):
 {
   "title": "유튜브 제목 (한 문장 훅)",
-  "thumb_lines": ["썸네일 1줄", ... 5줄],
+  "thumb": {"line1", "line2", "image"}, "cast", "scenes": [...],   # 2026-12-26 그림 방식 (GUIDE.md)
+  "thumb_lines": ["썸네일 1줄", ... 5줄],   # 그림이 안 될 때만 쓰는 예비
   "hook": ["영상 맨 앞 2~4문장 (절정 장면 미리 듣기)"],
   "parts": [{"title": "목차 이름", "sentences": ["한 문장씩", ...]}],
   "outro": ["마무리 문장", ...],
@@ -34,6 +35,7 @@ sys.path.insert(0, os.path.join(REPO, "shorts"))
 sys.path.insert(0, REPO)
 import make_short as ms  # noqa: E402
 import channel as ch  # noqa: E402
+import art  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 W, H, FPS = 1920, 1080, 15
@@ -61,7 +63,7 @@ SUB_OPEN = "구독 한 번 눌러 주시면 매일 밤 새 사연으로 찾아�
 SUB_LINE = "오늘 이야기가 마음에 닿으셨다면 구독과 좋아요 눌러 주세요. 매일 밤 새 사연으로 찾아뵙겠습니다."
 SUB_TEXT = "🔔 구독과 좋아요 눌러 주시면 매일 밤 새 사연으로 찾아뵙겠습니다."
 NOTICE = ("※ 이 채널의 사연은 실제 인물·사건과 관계없는 창작 이야기입니다.\n"
-          "※ AI 음성을 사용해 만들었습니다.\n📩 문의: dalbitanbu@gmail.com")
+          "※ AI 음성과 AI 그림을 사용해 만들었습니다.\n📩 문의: dalbitanbu@gmail.com")
 
 FONT_BLACK = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -148,6 +150,52 @@ def text_frame(base, sentence, out, chapter=""):
     img.save(out, compress_level=1)
 
 
+def art_base(img, title):
+    """장면 그림 바탕 (2026-12-26): 그림이 화면을 채우고, 아래쪽 그늘에 큰 자막, 왼쪽 위에 로고 + 제목."""
+    im = art.shade(img.resize((W, H), Image.LANCZOS), 480, 760, 225)
+    d = ImageDraw.Draw(im)
+    f = kfont(FONT_BOLD, 34)
+    t = f"인생속내 · {title}"
+    while d.textlength(t, font=f) > W - 560:
+        t = t[:-2].rstrip(" ,.…") + "…"
+    x = 40
+    pill = Image.new("RGB", (int(d.textlength(t, font=f)) + 110, 68), RED)
+    mask = Image.new("L", pill.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, pill.width - 1, 67], radius=34, fill=215)
+    im.paste(pill, (x, 32), mask)
+    try:
+        ic = Image.open(ICON).convert("RGB").resize((60, 60), Image.LANCZOS)
+        m2 = Image.new("L", (60, 60), 0)
+        ImageDraw.Draw(m2).ellipse([0, 0, 59, 59], fill=255)
+        im.paste(ic, (x + 4, 36), m2)
+    except Exception:  # noqa: BLE001
+        pass
+    d.text((x + 78, 40), t, font=f, fill=CREAM)
+    return im
+
+
+def art_frame(base, sentence, out, chapter=""):
+    img = base.copy()
+    d = ImageDraw.Draw(img)
+    if chapter:
+        f = kfont(FONT_BOLD, 34)
+        tw = d.textlength(chapter, font=f)
+        d.rounded_rectangle([W - 40 - tw - 44, 32, W - 40, 100], radius=34, fill=GOLD)
+        d.text((W - 40 - tw - 22, 40), chapter, font=f, fill=(40, 16, 18))
+    color = QUOTE if any(q in sentence for q in "\"“”") else WHITE
+    for size in (96, 86, 76, 66):
+        f = kfont(FONT_BLACK, size)
+        lines = wrap(d, sentence, f, W - 180)
+        if len(lines) <= 2:
+            break
+    lh = int(f.size * 1.36)
+    y = 860 - lh * len(lines) // 2 - 10
+    for ln in lines:
+        d.text(((W - d.textlength(ln, font=f)) / 2, y), ln, font=f, fill=color, stroke_width=5, stroke_fill=(0, 0, 0))
+        y += lh
+    img.save(out, quality=90)
+
+
 def end_frame(base, out):
     img = base.copy()
     d = ImageDraw.Draw(img)
@@ -158,7 +206,7 @@ def end_frame(base, out):
     fs = kfont(FONT_BOLD, 50)
     t = "구독과 좋아요로 인생속내를 응원해 주세요"
     d.text(((W - d.textlength(t, font=fs)) / 2, 600), t, font=fs, fill=GOLD)
-    img.save(out, compress_level=1)
+    img.save(out, quality=92) if out.endswith(".jpg") else img.save(out, compress_level=1)
 
 
 THUMB_COLORS = [(170, 20, 30), (20, 20, 20), (20, 50, 160), (20, 105, 50), (170, 20, 30)]
@@ -473,14 +521,30 @@ def build(script, out_path):
 
     # 4) 화면: 문장마다 그림 한 장, 보여 줄 시간만큼
     base = base_frame(script["title"])
+    tart = scenes = None
+    try:
+        tart = art.thumb_art(script)
+        scenes = art.scene_art(script, tart) if script.get("scenes") else None
+    except Exception as e:  # noqa: BLE001 — 그림이 안 돼도 업로드는 끊기지 않게
+        print(f"[그림] 옛 화면으로 만듦: {e}")
+    ext = "jpg" if scenes else "png"
+    bases = [art_base(x, script["title"]) for x in scenes] if scenes else None
+    pos, part_of = 0, []
+    for it in items:   # 문장마다 몇 번째 목차인지 (0 = 맨 앞, 마무리는 마지막 그림)
+        if it[2]:
+            pos += 1
+        part_of.append(pos)
     lst = os.path.join(WORK, "frames.txt")
     def draw(i):
-        png = os.path.join(WORK, f"f{i:04d}.png")
-        text_frame(base, items[i][0], png, items[i][3])
+        png = os.path.join(WORK, f"f{i:04d}.{ext}")
+        if bases:
+            art_frame(bases[part_of[i]], items[i][0], png, items[i][3])
+        else:
+            text_frame(base, items[i][0], png, items[i][3])
         return png
     with ThreadPoolExecutor(max_workers=2) as ex:
         pngs = list(ex.map(draw, range(len(items))))
-    endp = os.path.join(WORK, "end.png")
+    endp = os.path.join(WORK, f"end.{ext}")
     end_frame(base, endp)
     with open(lst, "w") as f:
         for png, dur in zip(pngs, times):
@@ -488,7 +552,7 @@ def build(script, out_path):
         f.write(f"file '{endp}'\nduration {END_SECS:.4f}\nfile '{endp}'\n")
     t0 = time.time()
     ms.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
-            "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
+            "-vf", f"fps={FPS},scale=out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
             "-crf", "28", "-g", str(FPS * 10), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
             "-t", f"{total:.2f}", "-movflags", "+faststart", out_path])
     print(f"[영상] {time.time() - t0:.0f}초, {os.path.getsize(out_path) / 1e6:.0f}MB")
@@ -500,7 +564,10 @@ def build(script, out_path):
     else:
         ms.master_audio(out_path)
     thumb = os.path.join(WORK, "thumb.jpg")
-    thumbnail(script.get("thumb_lines") or [script["title"]], thumb)
+    if tart:
+        art.compose_thumb(tart, script["thumb"]["line1"], script["thumb"]["line2"], thumb)
+    else:
+        thumbnail(script.get("thumb_lines") or [script["title"]], thumb)
     return ms.duration(out_path), marks, thumb, pngs
 
 
