@@ -174,7 +174,8 @@
   "video_id": "KUx3l9O3eFs",
   "url": "https://youtu.be/KUx3l9O3eFs",
   "privacy": "scheduled",
-  "publish_at": "2026-12-26T20:00:00+09:00"
+  "publish_at": "2026-12-26T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261227.json",
