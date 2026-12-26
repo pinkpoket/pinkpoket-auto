@@ -1424,5 +1424,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261227-0626.json",
+  "at": "2026-12-26 21:30",
+  "title": "서해안 10cm 눈과 설 선물 60% 할인, 오늘 볼 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 22.2,
+  "ai_images": 0,
+  "video_id": "0BPqgAMfe9c",
+  "url": "https://youtube.com/shorts/0BPqgAMfe9c",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
