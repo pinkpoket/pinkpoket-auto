@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests pillow edge-tts==7.3.1 && sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+      - run: pip install -q requests pillow edge-tts==7.3.1 && sudo apt-get install -y -q fonts-noto-cjk fonts-noto-cjk-extra >/dev/null
       - env:
           CHANNEL: soknae
           CF_ACCOUNT_ID: ${{ vars.LIFE_CF_ACCOUNT_ID || vars.NEWS_CF_ACCOUNT_ID }}
