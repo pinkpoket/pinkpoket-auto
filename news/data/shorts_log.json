@@ -1398,5 +1398,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261226-1125.json",
+  "at": "2026-12-26 02:31",
+  "title": "의령군 농촌유학 임대주택 동천재 모집, 월세 25만원과 신청 일정",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 23.7,
+  "ai_images": 0,
+  "video_id": "d4nBd8WOEPs",
+  "url": "https://youtube.com/shorts/d4nBd8WOEPs",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
