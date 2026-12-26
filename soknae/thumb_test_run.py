@@ -11,3 +11,4 @@ for day in ('done/20261227','bank/20261228'):
     if t: t.save(f'{O}/{n}_pick.jpg',quality=93)
     if t and d.get('scenes'):
         for i,x in enumerate(art.scene_art(d,t) or []): x.save(f'{O}/{n}_s{i}.jpg',quality=88)
+    if t: art.compose_thumb(t,d['thumb']['line1'],d['thumb']['line2'],f'{O}/{n}_final.jpg')

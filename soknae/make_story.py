@@ -8,7 +8,7 @@
 soknae/queue/*.json 대본 (형식은 soknae/GUIDE.md):
 {
   "title": "유튜브 제목 (한 문장 훅)",
-  "thumb": {"line1", "line2", "image"}, "cast", "scenes": [...],   # 2026-12-26 그림 방식 (GUIDE.md)
+  "thumb": {"line1", "line2", "image"}, "scenes": [...],   # 2026-12-26 그림 방식 (GUIDE.md)
   "thumb_lines": ["썸네일 1줄", ... 5줄],   # 그림이 안 될 때만 쓰는 예비
   "hook": ["영상 맨 앞 2~4문장 (절정 장면 미리 듣기)"],
   "parts": [{"title": "목차 이름", "sentences": ["한 문장씩", ...]}],

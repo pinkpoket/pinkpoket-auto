@@ -67,16 +67,28 @@ def pick(imgs, prompt):
         b = io.BytesIO()
         im.resize((640, 360), Image.LANCZOS).save(b, "JPEG", quality=85)
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}})
+    api = "https://generativelanguage.googleapis.com/v1beta/models"
     try:
-        r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
-                          headers={"x-goog-api-key": key}, json={"contents": [{"parts": parts}]}, timeout=90)
-        txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-        n = int(re.search(r"[1-9]", txt).group())
-        print(f"[그림] 썸네일 {len(imgs)}장 중 {n}번")
-        return imgs[min(n, len(imgs)) - 1]
+        names = [m["name"].split("/", 1)[1] for m in requests.get(api, params={"key": key, "pageSize": 200}, timeout=30).json()["models"]
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+        names = [n for n in names if re.match(r"gemini-\d", n) and "flash" in n
+                 and not any(x in n for x in ("image", "tts", "audio", "live", "embedding", "exp", "preview"))]
+        ver = lambda n: float(re.search(r"gemini-(\d+(?:\.\d+)?)", n).group(1))  # noqa: E731
+        names = sorted(names, key=lambda n: ("lite" not in n, ver(n)), reverse=True)
+        names = [n for n in names if "lite" not in n][:2] + [n for n in names if "lite" in n][:2]
     except Exception as e:  # noqa: BLE001
         print(f"[그림] 고르기 건너뜀: {str(e)[:120]}")
         return imgs[0]
+    for name in names:
+        try:
+            r = requests.post(f"{api}/{name}:generateContent", params={"key": key}, json={"contents": [{"parts": parts}]}, timeout=90)
+            txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            n = int(re.search(r"[1-9]", txt).group())
+            print(f"[그림] 썸네일 {len(imgs)}장 중 {n}번 ({name})")
+            return imgs[min(n, len(imgs)) - 1]
+        except Exception as e:  # noqa: BLE001
+            print(f"[그림] {name} 고르기 안 됨: {str(e)[:80]}")
+    return imgs[0]
 
 
 def seed_of(text):
@@ -125,14 +137,13 @@ def scene_art(script, ref):
     """맨 앞(0) + 목차마다 한 장. 돌려주는 목록 길이 = len(parts)+1, 실패한 자리는 앞 그림으로 채움."""
     prompts = script.get("scenes") or []
     n = len(script["parts"]) + 1
-    cast = script.get("cast", "")
     base = seed_of(script["title"]) + 500
     out, last = [], ref
     for i in range(n):
         im = None
         if i < len(prompts) and prompts[i]:
-            im = generate(f"{prompts[i]}. Characters if present: {cast}. New scene and new composition, same painting style as the "
-                          f"reference image. {SCENE_STYLE}", base + i, ref)
+            im = generate(f"{prompts[i]}. Only the people described here appear, each person appears only once, nobody else. "
+                          f"New scene and new composition; keep the faces, hair and painting style of the reference image. {SCENE_STYLE}", base + i, ref)
         last = im or last
         out.append(last)
     print(f"[그림] 장면 {sum(x is not None for x in out)}/{n}")
