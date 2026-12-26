@@ -1411,5 +1411,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261226-1822.json",
+  "at": "2026-12-26 09:32",
+  "title": "내년 집값 오른다 vs 내린다, 엇갈린 전망 속 챙길 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.7,
+  "ai_images": 0,
+  "video_id": "Jo0yGmtXk0U",
+  "url": "https://youtube.com/shorts/Jo0yGmtXk0U",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
