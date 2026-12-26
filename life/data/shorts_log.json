@@ -1840,5 +1840,20 @@
   "url": "https://youtube.com/shorts/1KUrmRi-27M",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261226-1822.json",
+  "at": "2026-12-26 09:23",
+  "title": "나이 들수록 사람 사이에 꼭 지켜야 할 거리 6가지",
+  "voice": "ko-KR-InJoonNeural",
+  "caption": "highlight",
+  "style": "read",
+  "sub_cta": true,
+  "seconds": 90.8,
+  "ai_images": 6,
+  "video_id": "5bjn3_DsmD8",
+  "url": "https://youtube.com/shorts/5bjn3_DsmD8",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
