@@ -1,0 +1,22 @@
+name: soknae-thumb-test
+on:
+  push:
+    branches: [soknae-thumb-preview]
+    paths: ["soknae/thumb_test/gen.py"]
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          CF_ACCOUNT_ID: ${{ vars.LIFE_CF_ACCOUNT_ID || vars.NEWS_CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.LIFE_CF_API_TOKEN || secrets.NEWS_CF_API_TOKEN }}
+        run: python -u soknae/thumb_test/gen.py
+      - run: |
+          git config user.name "pinkpoket-bot"
+          git config user.email "pinkpoket-bot@users.noreply.github.com"
+          git add soknae/thumb_test/raw && git commit -qm "썸네일 시험 그림" && git push -q
