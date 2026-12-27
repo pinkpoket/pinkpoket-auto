@@ -352,7 +352,7 @@
   "hook": "자식을 부르는 첫마디",
   "headline": "다 큰 자식에게\n첫마디로\n[이 말 금지]",
   "voice": "ko-KR-InJoonNeural",
-  "long_url": "",
+  "long_url": "https://youtu.be/YYPuxRbDfoY",
   "scenes": [
    {
     "text": "첫마디가 발길을 정합니다.",
@@ -416,5 +416,6 @@
   ],
   "comment": "자식 얼굴을 보면 묻고 싶은 말이 먼저 나오지요.\n여러분은 자식을 만나면 첫마디로 무엇을 하시나요?\n전체 이야기는 채널의 긴 영상에 있어요. 댓글로 생각도 남겨 주세요.",
   "coupang_keywords": []
- }
+ },
+ "pair_used": true
 }
