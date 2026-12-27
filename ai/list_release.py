@@ -25,7 +25,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
 CFG = {
     "life": {"bank": "life/shorts/listbank", "queue": "life/shorts/queue", "log": "life/data/shorts_log.json",
-             "next": "shorts-life.yml", "win": [(11, 13), (14, 16)], "name": "인생ON", "gap": 180},  # 2026-12-25 핑포 결정: 하루 2편 11:21·14:51, 앞 쇼츠와 3시간 띄우려고 창 안에서 기다릴 수 있음
+             "next": "shorts-life.yml", "win": [(12, 14)], "name": "인생ON", "gap": 180},  # 2026-12-27 핑포 결정: 다시 하루 1편 12:21 (12-25~27 하루 2편은 5편 11~73회), 앞 쇼츠와 3시간 띄우려고 창 안에서 기다릴 수 있음
     "salim": {"bank": "shorts/listbank", "queue": "shorts/queue", "log": "data/shorts_log.json",
               "next": "shorts.yml", "win": [(9, 11), (20, 22)], "name": "살림"},
 }
