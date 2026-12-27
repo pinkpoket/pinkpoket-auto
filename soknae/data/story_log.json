@@ -185,7 +185,8 @@
   "video_id": "vEhazBIXsnk",
   "url": "https://youtu.be/vEhazBIXsnk",
   "privacy": "scheduled",
-  "publish_at": "2026-12-27T20:00:00+09:00"
+  "publish_at": "2026-12-27T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261228.json",
@@ -196,5 +197,15 @@
   "url": "https://youtu.be/OLPoM-8mk9Q",
   "privacy": "scheduled",
   "publish_at": "2026-12-28T20:00:00+09:00"
+ },
+ {
+  "file": "20261229.json",
+  "at": "2026-12-27 15:28",
+  "title": "“어머님은 노시잖아요” 손주 둘 3년 맡긴 며느리에게 조건을 걸었습니다",
+  "seconds": 2611.4,
+  "video_id": "dHU_d3ol4iQ",
+  "url": "https://youtu.be/dHU_d3ol4iQ",
+  "privacy": "scheduled",
+  "publish_at": "2026-12-29T20:00:00+09:00"
  }
 ]
