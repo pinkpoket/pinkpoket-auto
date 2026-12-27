@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a large multi-level airport parking garage at dawn, rows of parked cars under soft lights, a jet visible taking off in the pink sky beyond, wide view",
+   "stock": "airport parking garage"
+  },
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a car trunk in a clean modern parking garage, soft morning light, close-up",
+   "stock": "suitcase car trunk"
+  },
+  {
+   "prompt": "a calm wide view of a modern airport terminal exterior at winter sunrise, glass facade reflecting pink sky, empty drop-off road, frosty air",
+   "stock": "airport terminal sunrise"
+  }
+ ],
+ "coupang_keywords": []
+}

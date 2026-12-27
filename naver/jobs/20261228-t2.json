@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a modern subway platform in a coastal korean city at early morning, clean tiled floor, train arriving with soft motion blur, cool blue light, wide empty view",
+   "stock": "subway platform korea"
+  },
+  {
+   "prompt": "a contactless transit card resting on a wooden cafe table by a window overlooking a winter harbor city, soft morning light, shallow depth of field, close-up",
+   "stock": "transit card table"
+  },
+  {
+   "prompt": "a city bus driving along a coastal road beside a calm blue sea on a clear winter afternoon, high-rise skyline in the distance, wide view",
+   "stock": "busan coastal road"
+  }
+ ],
+ "coupang_keywords": []
+}
