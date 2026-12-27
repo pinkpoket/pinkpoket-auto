@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "an empty modern subway platform with clean white tiles and soft blue lights, a silver train waiting with open doors, early morning, symmetrical wide view",
+   "stock": "empty subway platform"
+  },
+  {
+   "prompt": "a cozy cafe window seat with a cup of coffee on the sill overlooking a calm winter harbor with fishing boats, soft morning light, close-up",
+   "stock": "harbor window coffee"
+  },
+  {
+   "prompt": "a wide calm winter beach with gentle waves and a long curved shoreline, modern high-rise buildings in the soft distance, clear blue sky, late afternoon",
+   "stock": "busan beach winter"
+  }
+ ],
+ "coupang_keywords": []
+}
