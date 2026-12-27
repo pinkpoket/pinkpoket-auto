@@ -1617,5 +1617,18 @@
   "url": "https://youtube.com/shorts/PsosRVc7ro8",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261227-0922.json",
+  "at": "2026-12-27 00:26",
+  "title": "모르면 가스비 폭탄 맞는 보일러 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "iK1WkpGLaaE",
+  "url": "https://youtube.com/shorts/iK1WkpGLaaE",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
