@@ -1,0 +1,124 @@
+{
+ "style": "read",
+ "bg_clips": 6,
+ "title": "공짜라는 말에 노후 돈이 새는 6가지, 절대 따라가지 마세요",
+ "hook": "공짜에 새는 노후 돈",
+ "headline": "공짜라는 말에\n노후 돈이 새는\n[6가지 절대 금지]",
+ "scenes": [
+  {
+   "text": "공짜가 가장 비쌉니다.",
+   "bg": "red maple valley"
+  },
+  {
+   "text": "노후 돈은 공짜라는 말 앞에서 가장 많이 샙니다.",
+   "bg": "red maple valley"
+  },
+  {
+   "text": "첫째, 공짜 선물 주는 홍보관입니다.",
+   "bg": "red maple valley"
+  },
+  {
+   "text": "선물 뒤에는 비싼 물건 계약이 기다립니다.",
+   "bg": "red maple valley"
+  },
+  {
+   "text": "선물은 받아도 도장은 찍지 마세요.",
+   "bg": "calm river forest"
+  },
+  {
+   "text": "둘째, 원금 보장에 높은 이자라는 권유입니다.",
+   "bg": "calm river forest"
+  },
+  {
+   "text": "높은 이자와 안전은 함께 오지 않습니다.",
+   "bg": "calm river forest"
+  },
+  {
+   "text": "좋은 기회라며 서두르게 하면 더 의심하세요.",
+   "bg": "calm river forest"
+  },
+  {
+   "text": "셋째, 공짜 쿠폰이라며 보내온 문자 속 링크입니다.",
+   "bg": "misty mountain lake"
+  },
+  {
+   "text": "출처 모를 링크는 절대 누르지 마세요.",
+   "bg": "misty mountain lake"
+  },
+  {
+   "text": "앱을 깔라는 말에도 따르지 마세요.",
+   "bg": "misty mountain lake"
+  },
+  {
+   "text": "넷째, 보증금부터 보내라는 대출 전화입니다.",
+   "bg": "misty mountain lake"
+  },
+  {
+   "text": "금융회사는 보증금 같은 선입금을 요구하지 않습니다.",
+   "bg": "autumn forest stream"
+  },
+  {
+   "text": "다섯째, 체험만 해 보라는 건강 기구입니다.",
+   "bg": "autumn forest stream"
+  },
+  {
+   "text": "체험이 끝나면 할부 계약서를 내밉니다.",
+   "bg": "autumn forest stream"
+  },
+  {
+   "text": "집에 가서 생각해 보겠다고 말하고 나오세요.",
+   "bg": "autumn forest stream"
+  },
+  {
+   "text": "여섯째, 통장을 빌려 달라는 부탁입니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "사례하겠다는 말에 넘어가면 안 됩니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "내 통장이 범죄에 쓰일 수 있습니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "공짜라는 말이 들리면 그 자리에서 대답하지 마세요.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "자식이나 은행에 먼저 물어보세요.",
+   "bg": "sea waves sunset"
+  },
+  {
+   "text": "오늘 이 여섯 가지를 전화기 옆에 적어 두세요.",
+   "bg": "sea waves sunset"
+  },
+  {
+   "text": "노후 돈 앞에서는 공짜가 가장 비쌉니다.",
+   "bg": "sea waves sunset"
+  }
+ ],
+ "description": "#인생온 #노후자금 #사기예방\n노후 돈은 공짜라는 말 앞에서 가장 많이 샙니다.\n공짜 선물 홍보관, 원금 지켜 준다는 높은 이자 권유, 문자 속 링크,\n보증금 먼저 보내라는 대출 전화, 체험 뒤 할부, 통장 빌려 달라는 부탁.\n금융위원회는 금융회사가 보증금 같은 선입금을 요구하지 않으니, 그런 요구는 사기라고 안내합니다.\n공짜라는 말이 들리면 그 자리에서 대답하지 말고 자식이나 은행에 먼저 물어보세요.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어 #노후돈 #금융사기",
+ "tags": [
+  "인생온",
+  "인생ON",
+  "노후준비",
+  "인생조언",
+  "좋은글",
+  "50대",
+  "60대",
+  "70대",
+  "시니어",
+  "노후지혜",
+  "노후 자금",
+  "노후 돈 지키기",
+  "사기 예방",
+  "홍보관",
+  "문자 링크",
+  "대출 사기",
+  "통장 대여"
+ ],
+ "comment": "공짜라는 말은 언제 들어도 솔깃하지요.\n그래서 노후 돈은 그 말 앞에서 더 단단히 지켜야 합니다.\n여러분은 여섯 가지 중 몇 번째를 겪어 보셨나요?\n한 줄이라도 댓글로 나눠 주시면 큰 힘이 됩니다.",
+ "voice": "ko-KR-InJoonNeural",
+ "coupang_keywords": []
+}
