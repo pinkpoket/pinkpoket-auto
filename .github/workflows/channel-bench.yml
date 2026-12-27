@@ -6,7 +6,12 @@ on:
     inputs:
       handle:
         description: "채널 핸들 (@ 포함 또는 빼고)"
-        required: true
+        required: false
+        default: ""
+      ids:
+        description: "핸들 대신 채널 ID 여러 개 (쉼표로) — 업로드 목록·조회수만 모음, 2026-12-27"
+        required: false
+        default: ""
       top:
         description: "화면을 저장할 상위 쇼츠 수"
         default: "8"
@@ -34,8 +39,17 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           HANDLE: ${{ inputs.handle }}
           TOP: ${{ inputs.top }}
-        run: python -u life/channel_bench.py
+          IDS: ${{ inputs.ids }}
+        run: |
+          if [ -n "$IDS" ]; then
+            for id in $(echo "$IDS" | tr ',' ' '); do
+              CHANNEL_ID=$id OUT_NAME=id_$id TOP=0 python -u life/channel_bench.py || echo "$id 실패"
+            done
+          else
+            python -u life/channel_bench.py
+          fi
       - name: 상위 쇼츠 자막·영상 화면
+        if: inputs.handle != ''
         env:
           HANDLE: ${{ inputs.handle }}
           N: ${{ inputs.subs }}
@@ -63,5 +77,5 @@ jobs:
           git config user.email "pinkpoket-bot@users.noreply.github.com"
           git add analysis/benchmark/channels
           git diff --cached --quiet && exit 0
-          git commit -m "채널 벤치마킹 자료: ${{ inputs.handle }}"
+          git commit -m "채널 벤치마킹 자료: ${{ inputs.handle }}${{ inputs.ids }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
