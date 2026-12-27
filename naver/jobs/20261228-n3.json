@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide view of a compact white kitchen counter in a small studio apartment with a slim plain stainless steel dish drying rack next to the sink holding a few white plates and bowls, soft daylight",
+   "stock": "dish drying rack"
+  },
+  {
+   "prompt": "Close-up of a plain stainless steel two-tier dish rack with a drip tray, white plates and cups neatly arranged, small kitchen counter, gentle natural light, clean detail",
+   "stock": "dish rack kitchen"
+  },
+  {
+   "prompt": "Top-down view of a plain over-the-sink roll-up dish drying rack across a small stainless sink with a few white bowls and cups drying on it, bright clean light, minimal kitchen",
+   "stock": "roll up dish rack"
+  }
+ ],
+ "coupang_keywords": []
+}

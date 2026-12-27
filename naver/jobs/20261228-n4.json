@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "Wide view of a cozy small studio apartment in the evening lit by warm white ceiling light and a plain floor lamp, bed and small desk, calm atmosphere, clean minimal interior",
+   "stock": "warm light room"
+  },
+  {
+   "prompt": "Close-up of three plain unlabeled light bulbs glowing in different color temperatures, warm yellow, neutral white, and cool daylight white, on a light wooden table, simple background",
+   "stock": "light bulb color"
+  },
+  {
+   "prompt": "Small tidy desk corner in a studio apartment with a plain white desk lamp casting neutral white light on a clean wooden desk with a plain closed notebook, evening, soft shadows",
+   "stock": "desk lamp light"
+  }
+ ],
+ "coupang_keywords": []
+}
