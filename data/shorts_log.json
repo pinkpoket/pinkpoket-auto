@@ -1630,5 +1630,18 @@
   "url": "https://youtube.com/shorts/iK1WkpGLaaE",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261227-0926.json",
+  "at": "2026-12-27 00:33",
+  "title": "모르면 가전 망가지는 겨울철 결로 관리 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "vX5djb2TqM0",
+  "url": "https://youtube.com/shorts/vX5djb2TqM0",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
