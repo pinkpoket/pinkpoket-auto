@@ -1450,5 +1450,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261227-1823.json",
+  "at": "2026-12-27 09:32",
+  "title": "은행 대출 여력 2조원 남아 금리 인하, 대출자 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 23.6,
+  "ai_images": 0,
+  "video_id": "uAL8qi8A6g4",
+  "url": "https://youtube.com/shorts/uAL8qi8A6g4",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
