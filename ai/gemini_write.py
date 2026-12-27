@@ -899,16 +899,19 @@ def life_shorts(models):
 {chr(10).join('- ' + t for t in titles)}
 
 {NO_SEARCH}
-- 주제는 자식·가족, 사람 구별·관계 지혜, 돈·노후 자금, 말투·품격, 부부, 혼자 사는 노후 중 최근 제목에 적게 나온 갈래로 (2026-12-21 주제 넓히기). 명언·철학자·위인·건강은 쓰지 마라(검색으로 확인할 수 없어서). scenes text 합 210~230자(봇이 구독 부탁 5초를 더해 약 40~45초), 장면 8~10개, 장면마다 15~30자. 첫 장면 8~15자 단정형 훅.
-- JSON 키: title, hook, scenes([{{"text","bg"}}]), description, tags, comment, coupang_keywords([]).
+- 주제는 사람 구별·관계 지혜, 돈·노후 자금, 자식·가족, 말투·품격, 부부, 혼자 사는 노후 중 최근 제목에 적게 나온 갈래로 (2026-12-27: 자식은 적게). 명언·철학자·위인·건강은 쓰지 마라(검색으로 확인할 수 없어서).
+- 2026-12-27 핑포 결정: **75~85초 낭독형.** 제목은 "○○ 5가지" (5~7가지). scenes text 합 360~420자(봇이 구독 부탁 5초를 더해 약 75~85초), 장면 16~19개, 장면마다 15~30자. 첫 장면 8~15자 단정형 훅 → 가지마다 "첫째, ○○입니다 / 왜 그런지 / 오늘 할 일" 2~3장면 → 마지막 2장면은 첫 장면 낱말을 되받는 완결 한마디.
+- JSON 키: title, hook, headline, style("read"), bg_clips(6), scenes([{{"text","bg"}}]), description, tags, comment, coupang_keywords([]).
 
 [규칙]
 {guide}
 """
-    d = write_loop(models, prompt, lambda d: check_scenes(d, 8, 10, 205, 235),
-                   soft=lambda d: check_scenes(d, 7, 11, 195, 275))
+    d = write_loop(models, prompt, lambda d: check_scenes(d, 16, 19, 355, 425),
+                   soft=lambda d: check_scenes(d, 14, 21, 330, 460))
     d["coupang_keywords"] = []
     d["writer"] = "gemini"
+    d["style"] = "read"  # 2026-12-27: 모든 인생ON 쇼츠 낭독형
+    d.setdefault("bg_clips", 6)
     save(ROOT / f"life/shorts/queue/{NOW:%Y%m%d-%H%M}.json", d)
     dispatch("shorts-life.yml")
 
