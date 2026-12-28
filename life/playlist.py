@@ -7,6 +7,7 @@
 """
 import json
 import os
+import time
 
 import analytics as A
 import requests
@@ -33,13 +34,14 @@ if not data.get("id"):
         "status": {"privacyStatus": "public"}})
     if not r.ok:
         raise SystemExit(f"재생목록 만들기 실패 {r.status_code}: {r.text[:300]}")
+    time.sleep(8)  # 막 만든 재생목록에 바로 넣으면 409 가 난다
     data = {"id": r.json()["id"], "videos": []}
     json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-for vid in top:
+for k, vid in enumerate(top):
     if vid in data["videos"]:
         continue
     r = requests.post(API + "playlistItems?part=snippet", headers=h, timeout=30, json={
-        "snippet": {"playlistId": data["id"], "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+        "snippet": {"playlistId": data["id"], "position": min(k, len(data["videos"])), "resourceId": {"kind": "youtube#video", "videoId": vid}}})
     print(vid, hours[vid], "넣음" if r.ok else r.text[:200])
     if r.ok:
         data["videos"].append(vid)
