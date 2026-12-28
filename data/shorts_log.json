@@ -1668,5 +1668,18 @@
   "url": "https://youtube.com/shorts/oraT-noCxc8",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261228-0928.json",
+  "at": "2026-12-28 00:30",
+  "title": "모르면 냄새만 나는 겨울철 빨래 건조 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "IHvpCVWnV4E",
+  "url": "https://youtube.com/shorts/IHvpCVWnV4E",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
