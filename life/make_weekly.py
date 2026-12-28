@@ -143,7 +143,7 @@ def main():
     tags = list(dict.fromkeys(tags))
     thumb = os.path.join(WORK, "thumb.jpg")
     import thumbs
-    thumbs.make(os.path.join(WORK, "bg0.jpg"), thumb, os.environ.get("THUMB", "").replace("/", "\n") or f"[{h}시간]\n이어 듣기",
+    thumbs.make(os.path.join(WORK, "bg0.jpg"), thumb, os.environ.get("THUMB", "").replace("/", "\n") or f"부모와 자식\n[{h}시간] 듣기",
                 "인생ON 모음", "left")
     entry = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "title": title, "seconds": round(secs, 1),
              "parts": [e["video_id"] for e in order]}
