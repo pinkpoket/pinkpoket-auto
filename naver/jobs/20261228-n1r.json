@@ -1,0 +1,13 @@
+{
+ "images": [
+  {
+   "prompt": "Wide view of a bright small studio apartment with a white sliding PVC window, plain light curtains tied open, winter daylight, a simple plant on the windowsill, calm tidy room, no people",
+   "stock": "sliding window room"
+  },
+  {
+   "prompt": "Close-up of a white sliding window frame where two sashes overlap, a plain grey brush pile weather seal strip visible along the vertical edge, soft winter light, sharp detail",
+   "stock": "window seal strip"
+  }
+ ],
+ "coupang_keywords": []
+}
