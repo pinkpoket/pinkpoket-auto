@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a high-speed train running along an elevated track through a snowy countryside at dawn, soft falling snow, blue winter light, wide view from a distance",
+   "stock": "snow train"
+  },
+  {
+   "prompt": "a quiet train station platform covered with fresh snow on a winter evening, warm platform lights glowing, snowflakes falling, empty benches, eye-level view",
+   "stock": "snowy train platform"
+  },
+  {
+   "prompt": "a window seat view inside a modern train looking out at snow covered fields and pine trees, a thermos on the small fold-out table, soft daylight",
+   "stock": "train window snow"
+  }
+ ],
+ "coupang_keywords": []
+}
