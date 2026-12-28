@@ -196,7 +196,8 @@
   "video_id": "OLPoM-8mk9Q",
   "url": "https://youtu.be/OLPoM-8mk9Q",
   "privacy": "scheduled",
-  "publish_at": "2026-12-28T20:00:00+09:00"
+  "publish_at": "2026-12-28T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261229.json",
@@ -207,5 +208,11 @@
   "url": "https://youtu.be/dHU_d3ol4iQ",
   "privacy": "scheduled",
   "publish_at": "2026-12-29T20:00:00+09:00"
+ },
+ {
+  "file": "20261230.json",
+  "at": "2026-12-28 19:15",
+  "title": "지갑 두고 왔다던 50년 친구, 칠순 여행에서 처음으로 선을 그었습니다",
+  "error": "음성 생성 실패"
  }
 ]
