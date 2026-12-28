@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A compact laundry corner in a small apartment with a plain white front-loading washing machine, no logo, plain front panel, folded white towels on a shelf above, soft daylight, wide shot",
+   "stock": "laundry room washing machine"
+  },
+  {
+   "prompt": "Close-up of an open detergent drawer pulled out from a plain white washing machine, no logo, clean white plastic compartments, a small soft brush beside it, bright natural light",
+   "stock": "washing machine detergent drawer"
+  },
+  {
+   "prompt": "Top-down view of a removed white plastic detergent drawer tray soaking in a white basin of warm water, an old toothbrush and a gray microfiber cloth beside it on a light tiled floor, soft light",
+   "stock": "cleaning brush basin"
+  }
+ ],
+ "coupang_keywords": []
+}

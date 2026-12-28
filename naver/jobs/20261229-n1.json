@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A clean small studio apartment kitchen with a plain white refrigerator, no logo, door closed, tidy countertop with a few clear glass containers, soft morning window light, wide shot, calm neat atmosphere",
+   "stock": "clean kitchen refrigerator"
+  },
+  {
+   "prompt": "Inside a clean plain refrigerator, no logo, glass shelves holding clear unlabeled glass containers with lids, a small open bowl of white baking soda on the back shelf, close-up, bright interior light",
+   "stock": "refrigerator interior shelves"
+  },
+  {
+   "prompt": "Top-down view of clear unlabeled glass food storage containers with lids neatly arranged on a white kitchen counter, a folded cotton cloth beside them, soft daylight, organized and fresh",
+   "stock": "glass food containers"
+  }
+ ],
+ "coupang_keywords": []
+}
