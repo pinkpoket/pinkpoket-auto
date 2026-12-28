@@ -1489,5 +1489,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261228-1810.json",
+  "at": "2026-12-28 09:41",
+  "title": "코스피 2% 급락 5139 마감, 개인 2조 매도 이유와 연말 증시 일정",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.8,
+  "ai_images": 0,
+  "video_id": "i6lvCXmaUd8",
+  "url": "https://youtube.com/shorts/i6lvCXmaUd8",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
