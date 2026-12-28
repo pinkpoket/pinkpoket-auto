@@ -432,12 +432,33 @@ def recent_long(n=2):
     return list(reversed(pub))[:n]
 
 
+def best_long(n=2, skip=""):
+    """최근 40일 긴 영상 중 실제 시청 시간이 가장 긴 편 — 새로 온 분이 히트편으로 이어 보게 (2026-12-28, 전에는 바로 앞 편)."""
+    try:
+        data = json.load(open(os.path.join(HERE, "data", "analytics.json"), encoding="utf-8"))["videos"]
+        hours = {v["id"]: v.get("watch_hours") or 0 for v in data}
+    except Exception:  # noqa: BLE001
+        hours = {}
+    pub = [x for x in recent_long(80) if hours.get(x.get("video_id"), 0) > 0 and x["title"] != skip]
+    pub.sort(key=lambda x: -hours[x["video_id"]])
+    return pub[:n] or recent_long(n)
+
+
+def playlist_url(video_id):
+    """'많이 들으신 이야기' 재생목록 안에서 열리는 주소 — 다 들으면 다음 편이 저절로 이어진다."""
+    try:
+        pid = json.load(open(os.path.join(HERE, "data", "playlist.json"), encoding="utf-8"))["id"]
+        return f"https://www.youtube.com/watch?v={video_id}&list={pid}"
+    except Exception:  # noqa: BLE001
+        return f"https://youtu.be/{video_id}"
+
+
 def description(script, marks):
     lines = [script.get("description", "").strip()]
-    prev = recent_long(2)
+    prev = best_long(2, script.get("title", ""))
     if prev:
-        lines += ["", "📺 함께 들으면 좋은 이야기"]
-        lines += [f"▶ {x['title'].split('|')[0].strip()} 👉 {x['url']}" for x in prev]
+        lines += ["", "📺 가장 많이 들으신 이야기 (이어서 저절로 나와요)"]
+        lines += [f"▶ {x['title'].split('|')[0].strip()} 👉 {playlist_url(x['video_id'])}" for x in prev]
     lines += ["", "📌 목차", "0:00 시작"]
     lines += [f"{stamp(t)} {title}" for t, title in marks]
     lines += ["", SUB_TEXT, "", "🔥 인생ON : 마음의 불을 켜다",
@@ -450,7 +471,7 @@ def long_comment(script):
     body = (script.get("comment") or "").strip() or f"오늘 '{script['title'].split('|')[0].strip()}' 이야기, 마음에 닿으셨나요? 🔥"
     tail = ["", "📌 영상 아래 '더보기'를 누르시면 목차가 있어요. 다시 듣고 싶은 부분만 골라 보실 수 있어요.",
             SUB_TEXT,
-            *([f"📺 지난 이야기도 들어 보세요 👉 {p[0]['url']}"] if (p := recent_long(1)) else []),
+            *([f"📺 가장 많이 들으신 이야기 👉 {playlist_url(p[0]['video_id'])}"] if (p := best_long(1, script.get("title", ""))) else []),
             "소중한 분께 카톡으로 나눠 주시면 인생ON에 큰 힘이 됩니다."]
     return body + "\n" + "\n".join(tail)
 

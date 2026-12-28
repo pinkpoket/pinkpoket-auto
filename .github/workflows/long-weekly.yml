@@ -1,10 +1,20 @@
 name: long-weekly
 
 # 인생ON 일요일 '몰아 듣기' 모음 영상: 이번 주 긴 영상을 이어 붙여 1편 더 올린다 (대본 새로 안 씀, 2026-11-08 핑포 결정)
+# ▶ 2026-12-28 핑포 "여러 방법 써 보고 최대한 다 해 줘"(4,000시간 목표) → 일요일 자동 실행 다시 켬:
+#   대본 없이 만들고도 한 편이 12시간(53회, 1회당 18분)을 벌어 보통 새 영상 한 편 몫이었음. 제목·썸네일은 모음 전용으로 바꿈.
 # ⏸ 2026-12-08 핑포 결정: "일요일 몰아보기 안 해도 돼" → 자동 실행(일요일 14:41) 끔. 필요하면 손으로만 실행.
 on:
+  schedule:
+    - cron: "41 5 * * 0"   # 일요일 14:41 한국
   workflow_dispatch:
     inputs:
+      days:
+        description: "며칠 치에서 고를지 (영상 파일은 10일까지만 남아 있음)"
+        default: "7"
+      title:
+        description: "제목 직접 정하기 (비우면 자동)"
+        default: ""
       dry_run:
         description: "1 = 만들기만 (업로드 안 함)"
         default: "0"
@@ -38,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/art
-          since=$(date -u -d '8 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          since=$(date -u -d "$(( ${{ inputs.days || '7' }} + 1 )) days ago" +%Y-%m-%dT%H:%M:%SZ)
           for id in $(gh run list -R "$GITHUB_REPOSITORY" -w long-life.yml -L 60 --json databaseId,createdAt,conclusion \
                        -q ".[] | select(.createdAt > \"$since\") | .databaseId"); do
             gh run download "$id" -R "$GITHUB_REPOSITORY" -n long-video -D "/tmp/art/$id" 2>/dev/null && echo "받음: $id" || true
@@ -54,6 +64,8 @@ jobs:
           YT_PRIVACY: public
           ART: /tmp/art
           DRY_RUN: ${{ inputs.dry_run || '0' }}
+          TITLE: ${{ inputs.title || '' }}
+          DAYS: ${{ inputs.days || '7' }}
         run: python -u life/make_weekly.py
       - name: 시험 결과 보관
         if: ${{ inputs.dry_run == '1' }}

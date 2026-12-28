@@ -120,9 +120,12 @@ def main():
     print(f"[완성] {len(order)}편, {secs / 60:.0f}분")
 
     base = best["title"].split("|")[0].strip()
-    title = f"{base} (이번 주 이야기 {len(order)}편 몰아 듣기)"
-    if len(title) > 95:
-        title = f"{base[:60]} ({len(order)}편 몰아 듣기)"
+    # 2026-12-28: 1위 편 제목을 그대로 쓰면 본편과 똑같아 보여 클릭률이 2.9~4.1%(본편 6~8%) → 모음만의 제목·썸네일
+    h = max(1, int(hours))
+    pool = [f"자식과 멀어지지 않는 부모들의 지혜 {h}시간 이어 듣기", f"70 넘어 마음 편히 사는 사람들의 이야기 {h}시간 이어 듣기",
+            f"집안일하며 듣는 노후 인생 이야기 {h}시간 이어 듣기", f"나이 들수록 꼭 새겨야 할 인생 이야기 {h}시간 이어 듣기"]
+    used = {x.get("title") for x in (json.load(open(LOG, encoding="utf-8")) if os.path.exists(LOG) else [])}
+    title = os.environ.get("TITLE") or next((t for t in pool if t not in used), f"{base} 외 {len(order) - 1}편 {h}시간 이어 듣기")
     st = best.get("script") or {}
     dur_txt = f"{int(secs // 3600)}시간 {int(secs % 3600 // 60)}분" if secs >= 3600 else f"{int(secs // 60)}분"
     lines = [f"🔴 이번 주 인생ON 이야기 {len(order)}편을 한 번에 이어 들으세요 ({dur_txt})",
@@ -140,8 +143,8 @@ def main():
     tags = list(dict.fromkeys(tags))
     thumb = os.path.join(WORK, "thumb.jpg")
     import thumbs
-    thumbs.make(os.path.join(WORK, "bg0.jpg"), thumb, st.get("thumbnail_text") or base[:12],
-                f"몰아 듣기 {dur_txt}", "left")
+    thumbs.make(os.path.join(WORK, "bg0.jpg"), thumb, os.environ.get("THUMB", "").replace("/", "\n") or f"[{h}시간]\n이어 듣기",
+                "인생ON 모음", "left")
     entry = {"at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "title": title, "seconds": round(secs, 1),
              "parts": [e["video_id"] for e in order]}
     if os.environ.get("DRY_RUN") == "1":

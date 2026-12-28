@@ -27,6 +27,25 @@ def token():
     return r["access_token"], r.get("scope", "")
 
 
+def watch_goal(h):
+    """4,000시간 목표: 최근 365일 긴 영상(쇼츠 뺌) 실제 시청 시간 합계와 최근 28일 하루별 (2026-12-28)."""
+    end = dt.date.today()
+    out = {}
+    for key, days, dims in (("last365_hours", 365, ""), ("daily28", 28, "day")):
+        p = {"ids": "channel==MINE", "startDate": (end - dt.timedelta(days=days)).isoformat(), "endDate": end.isoformat(),
+             "metrics": "estimatedMinutesWatched", "filters": "creatorContentType==videoOnDemand"}
+        if dims:
+            p.update(dimensions=dims, sort=dims)
+        r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=h, timeout=60, params=p).json()
+        if "error" in r:
+            print(f"[목표] 오류: {str(r['error'])[:300]}")
+            continue
+        rows = r.get("rows", [])
+        out[key] = ({d: round(m / 60, 1) for d, m in rows} if dims else round(sum(x[0] for x in rows) / 60, 1))
+    print(f"[목표] 긴 영상 실제 시청 시간: {out}")
+    return out
+
+
 def main():
     tok, scope = token()
     h = {"Authorization": f"Bearer {tok}"}
@@ -69,20 +88,23 @@ def main():
         start = end - dt.timedelta(days=int(os.environ.get("DAYS", "90")))
         r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=h, timeout=60, params={
             "ids": "channel==MINE", "startDate": start.isoformat(), "endDate": end.isoformat(),
-            "metrics": "views,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained",
+            "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained",
             "dimensions": "video", "sort": "-views", "maxResults": 200}).json()
         cols = [c["name"] for c in r.get("columnHeaders", [])]
         for row in r.get("rows", []):
             rec = dict(zip(cols, row))
             v = videos.setdefault(rec["video"], {"id": rec["video"]})
             v.update({"avg_view_sec": rec.get("averageViewDuration"), "avg_view_pct": rec.get("averageViewPercentage"),
-                      "shares": rec.get("shares"), "subs_gained": rec.get("subscribersGained"), "views_period": rec.get("views")})
+                      "shares": rec.get("shares"), "subs_gained": rec.get("subscribersGained"), "views_period": rec.get("views"),
+                      # 실제 시청 시간(시간). ⚠️ 조회수×평균 시청 시간으로 계산하면 약 4배 부풀려진다 (2026-12-28 스튜디오와 대조)
+                      "watch_hours": round((rec.get("estimatedMinutesWatched") or 0) / 60, 1)})
         if "error" in r:
             print(f"[분석] Analytics 오류: {str(r['error'])[:300]}")
     else:
         print("[분석] 토큰에 yt-analytics.readonly 권한이 없어 시청 지속률은 빼고 모았어요")
+    goal = watch_goal(h) if analytics_ok else {}
     out = {"at": dt.datetime.utcnow().isoformat() + "Z", "channel": item["snippet"]["title"],
-           "subscribers": item["statistics"].get("subscriberCount"), "analytics": analytics_ok,
+           "subscribers": item["statistics"].get("subscriberCount"), "analytics": analytics_ok, "goal": goal,
            "videos": sorted(videos.values(), key=lambda v: v.get("published", ""), reverse=True)}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"[분석] 영상 {len(videos)}개 저장, 시청 지속률 {'있음' if analytics_ok else '없음'}")
