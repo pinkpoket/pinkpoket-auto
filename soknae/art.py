@@ -156,3 +156,16 @@ def scene_art(script, ref):
         out.append(last)
     print(f"[그림] 장면 {sum(x is not None for x in out)}/{n}")
     return out if out[0] is not None else None
+
+
+def opening_art(script, ref):
+    """클릭 직후 그림 (2026-12-28 핑포 요청): hook 둘째 문장부터 + 첫 목차 앞 문장들에 한 장씩. 실패한 자리는 None."""
+    base = seed_of(script["title"]) + 900
+    out = []
+    for i, p in enumerate((script.get("opening") or [])[:9]):
+        im = ready(script, f"o{i}.jpg")
+        out.append(im or generate(f"{p}. Only the people described here appear, each person appears only once, nobody else. New scene and new "
+                                  f"composition; keep the faces, hair and painting style of the reference image. {SCENE_STYLE}", base + i, ref))
+    if out:
+        print(f"[그림] 앞부분 {sum(x is not None for x in out)}/{len(out)}")
+    return out

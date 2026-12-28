@@ -534,6 +534,19 @@ def build(script, out_path):
         if it[2]:
             pos += 1
         part_of.append(pos)
+    if bases and tart:   # 클릭 직후: 썸네일 그림 → 문장마다 새 그림 → 인사 → 첫 목차 앞 문장도 새 그림 (2026-12-28)
+        try:
+            ops = art.opening_art(script, tart)
+            slots = list(range(1, len(hook))) + list(range(len(hook) + 2, len(items)))
+            if hook:
+                bases.append(art_base(tart, script["title"]))
+                part_of[0] = len(bases) - 1
+            for i, im in zip(slots, ops):
+                if im is not None:
+                    bases.append(art_base(im, script["title"]))
+                    part_of[i] = len(bases) - 1
+        except Exception as e:  # noqa: BLE001
+            print(f"[그림] 앞부분 그림 건너뜀: {e}")
     lst = os.path.join(WORK, "frames.txt")
     def draw(i):
         png = os.path.join(WORK, f"f{i:04d}.{ext}")

@@ -34,6 +34,10 @@ def check(path):
     if len(sc) != len(parts) + 1:
         e.append(f"scenes {len(sc)}개 (목차+1 = {len(parts) + 1}개)")
     e += [f"scenes[{i}] 짧거나 한글" for i, x in enumerate(sc) if len(x.split()) < 15 or re.search("[가-힣]", x)]
+    op, need = d.get("opening", []), len(d.get("hook", [])) + 2
+    if len(op) != need:
+        e.append(f"opening {len(op)}개 (hook 문장 수 + 2 = {need}개)")
+    e += [f"opening[{i}] 짧거나 한글" for i, x in enumerate(op) if len(x.split()) < 12 or re.search("[가-힣]", x)]
     text = d["title"] + d.get("description", "") + d.get("comment", "") + " ".join(d.get("thumb_lines", []) + body)
     e += [f"금지어 {b}" for b in BAN if b in text]
     if re.search(r"(무너졌|얼어붙|주저앉)", d["title"]):
