@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a modern airport railway platform at dusk in winter, a sleek empty commuter train waiting, long glass roof, soft blue evening light, clean and quiet",
+   "stock": "airport train platform"
+  },
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a bright hotel window overlooking a dense city skyline at winter morning, soft sunlight, eye-level view",
+   "stock": "suitcase hotel window"
+  },
+  {
+   "prompt": "a quiet city street in an old Japanese downtown neighborhood at blue hour in winter, warm paper lantern glow, wet pavement reflections, empty road, wide angle",
+   "stock": "osaka street night"
+  }
+ ],
+ "coupang_keywords": []
+}

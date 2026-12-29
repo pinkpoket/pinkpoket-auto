@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a calm winter beach in a Korean coastal city at sunrise, gentle waves, pale golden sky, long empty sandy shore and distant high-rise buildings",
+   "stock": "busan beach sunrise"
+  },
+  {
+   "prompt": "a close-up of a warm bowl of steaming soup and a small side dish on a wooden table by a window overlooking a winter harbor, soft morning light",
+   "stock": "korean soup table"
+  },
+  {
+   "prompt": "a cozy hotel room with large window showing a long suspension bridge lit at night over the sea, neatly made white bed, soft warm lamp light",
+   "stock": "hotel room sea night"
+  }
+ ],
+ "coupang_keywords": []
+}

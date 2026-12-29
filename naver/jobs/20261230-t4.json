@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of an airplane wing above soft white clouds at sunrise seen through a cabin window, golden light, calm sky",
+   "stock": "airplane wing sunrise"
+  },
+  {
+   "prompt": "a close-up of a small leather passport cover closed and a pair of earphones on a tray table near an airplane window, soft morning light",
+   "stock": "passport cover travel"
+  },
+  {
+   "prompt": "a bright empty airport departure lounge with large glass windows and a parked passenger jet outside in winter morning light, rows of seats, wide view",
+   "stock": "airport lounge window"
+  }
+ ],
+ "coupang_keywords": []
+}

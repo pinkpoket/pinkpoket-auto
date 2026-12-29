@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a frozen river valley in Korean mountains on a clear winter morning, thick white ice, snow covered pine trees on gentle hills, crisp blue sky",
+   "stock": "frozen river winter"
+  },
+  {
+   "prompt": "a close-up of a small round hole drilled in thick river ice with clear dark water, frost crystals around the edge, soft winter sunlight",
+   "stock": "ice fishing hole"
+  },
+  {
+   "prompt": "a cozy warm room of a countryside guesthouse in winter, window showing snowy fields, a steaming kettle and two cups on a low wooden table, soft afternoon light",
+   "stock": "winter guesthouse window"
+  }
+ ],
+ "coupang_keywords": []
+}

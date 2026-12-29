@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a single silver hard-shell suitcase standing upright on a polished airport floor near tall windows, soft winter daylight, clean minimal scene",
+   "stock": "silver suitcase airport"
+  },
+  {
+   "prompt": "a passenger jet taking off over a winter runway at dusk, pink and orange sky, long exposure lights along the runway, wide view",
+   "stock": "plane takeoff dusk"
+  },
+  {
+   "prompt": "a cup of coffee and a small notebook closed on a cafe table beside a large window overlooking an airport apron with planes, soft morning light",
+   "stock": "airport cafe window"
+  }
+ ],
+ "coupang_keywords": []
+}
