@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A small apartment entryway with clean grey tile floor and a neat shoe cabinet, a pair of winter boots standing on a plain mat, soft warm ceiling light, wide shot, tidy winter atmosphere",
+   "stock": "apartment entryway tiles"
+  },
+  {
+   "prompt": "Close-up of grey ceramic entryway floor tiles with faint white salt residue marks near the door threshold, soft natural light, realistic texture, no people",
+   "stock": "tile floor stains"
+  },
+  {
+   "prompt": "Top-down view of a freshly mopped grey tile entryway floor with a folded damp microfiber cloth and a small plain bucket of water beside it, clean and shiny, soft daylight",
+   "stock": "mopping tile floor"
+  }
+ ],
+ "coupang_keywords": []
+}
