@@ -1693,5 +1693,18 @@
   "url": "https://youtube.com/shorts/YF4LhrQisiI",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261229-0921.json",
+  "at": "2026-12-29 00:23",
+  "title": "모르면 먼지만 쌓이는 겨울 러그 관리 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 1,
+  "video_id": "Wni99jLy2dE",
+  "url": "https://youtube.com/shorts/Wni99jLy2dE",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
