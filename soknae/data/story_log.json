@@ -207,7 +207,8 @@
   "video_id": "dHU_d3ol4iQ",
   "url": "https://youtu.be/dHU_d3ol4iQ",
   "privacy": "scheduled",
-  "publish_at": "2026-12-29T20:00:00+09:00"
+  "publish_at": "2026-12-29T20:00:00+09:00",
+  "comment_done": true
  },
  {
   "file": "20261230.json",
@@ -224,5 +225,11 @@
   "url": "https://youtu.be/5vIgpIPXuwk",
   "privacy": "scheduled",
   "publish_at": "2026-12-30T20:00:00+09:00"
+ },
+ {
+  "file": "20261231.json",
+  "at": "2026-12-29 16:39",
+  "title": "16년 시어머니 모신 제게 “그것도 못 해요?” 하던 시누이에게 생긴 일",
+  "error": "음성 생성 실패"
  }
 ]
