@@ -88,6 +88,11 @@ def wait_gap(c, hi=None):
 def main():
     ch = os.environ.get("CH", "life")
     c = CFG[ch]
+    # ⏸ 2026-12-29 핑포 결정: 인생ON 목록 쇼츠 쉬기 (12-20 뒤 중간값 77회). life/PAUSE_LIST 첫 줄 날짜(한국)부터 다시 올림. 살림은 그대로
+    pf = ROOT / "life/PAUSE_LIST"
+    if ch == "life" and pf.exists() and f"{NOW:%Y-%m-%d}" < pf.read_text(encoding="utf-8").split()[0]:
+        print("⏸ 인생ON 목록 쇼츠 쉬는 중 — 건너뜀")
+        return
     if os.environ.get("AUTO") == "1":
         i = next((k for k, (lo, hi) in enumerate(c["win"]) if lo <= NOW.hour <= hi), None)
         if i is None:

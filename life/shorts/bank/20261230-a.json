@@ -1,0 +1,99 @@
+{
+ "style": "read",
+ "bg_clips": 6,
+ "title": "은퇴한 뒤 생활비가 줄줄 새는 구멍 5가지, 당장 막으세요",
+ "hook": "생활비 새는 구멍",
+ "headline": "은퇴한 뒤\n생활비가 줄줄 새는\n[구멍 5가지]",
+ "scenes": [
+  {
+   "text": "돈은 작은 구멍으로 샙니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "은퇴한 뒤 생활비가 새는 다섯 곳을 짚어 보겠습니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "첫째, 안 쓰는 정기 결제입니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "안 보는 방송, 안 쓰는 앱 값이 달마다 빠져나갑니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "통장 내역을 한 달에 한 번 살펴보세요.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "둘째, 체면 때문에 내는 경조사비입니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "형편에 맞는 금액을 미리 정해 두세요.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "셋째, 싸다고 많이 사 두는 장보기입니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "다 못 먹고 버리면 그게 가장 비쌉니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "적어 간 것만 사고 바로 나오세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "넷째, 전화로 권하는 상품입니다.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "그 자리에서 답하지 말고 가족과 먼저 상의하세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "다섯째, 거절 못 해 빌려주는 돈입니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "못 받아도 괜찮은 돈이 아니면 정중히 거절하세요.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "수입은 그대로여도 새는 곳은 막을 수 있습니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "오늘 통장부터 한 번 펼쳐 보세요.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "작은 구멍을 막아야 노후 돈이 남습니다.",
+   "bg": "clouds over mountains"
+  }
+ ],
+ "description": "#인생온 #노후생활비 #은퇴후돈\n은퇴한 뒤 돈은 큰 데보다 작은 데서 샙니다.\n안 쓰는 정기 결제, 체면 경조사비, 충동 장보기, 전화 권유, 거절 못 한 돈.\n오늘 통장 내역부터 한 번 살펴보세요.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어",
+ "tags": [
+  "인생온",
+  "인생ON",
+  "노후준비",
+  "인생조언",
+  "좋은글",
+  "50대",
+  "60대",
+  "70대",
+  "시니어",
+  "노후지혜",
+  "노후 생활비",
+  "은퇴 후 돈",
+  "생활비 절약",
+  "노후 돈관리",
+  "정기 결제",
+  "경조사비"
+ ],
+ "comment": "열심히 아껴도 돈이 안 남을 때가 있지요.\n작은 구멍 하나만 막아도 마음이 든든해집니다.\n여러분은 몇 번째 구멍이 가장 크신가요?",
+ "voice": "ko-KR-InJoonNeural",
+ "coupang_keywords": []
+}

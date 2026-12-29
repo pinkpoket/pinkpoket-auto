@@ -1,0 +1,99 @@
+{
+ "style": "read",
+ "bg_clips": 6,
+ "title": "70 넘으면 집 안에서 목숨처럼 지켜야 할 낙상 예방 5가지",
+ "hook": "집 안 낙상 예방",
+ "headline": "70 넘으면 집에서\n목숨처럼 지켜야 할\n[낙상 예방 5가지]",
+ "scenes": [
+  {
+   "text": "집 안에서도 크게 넘어집니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "질병관리청이 알려 주는 낙상 예방법 다섯 가지입니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "첫째, 바닥의 물기는 바로 닦으세요.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "욕실과 주방이 특히 미끄럽습니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "둘째, 욕실에 손잡이를 다세요.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "변기와 욕조 옆에 잡을 곳이 있어야 합니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "미끄럼 방지 깔개도 함께 깔아 두세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "셋째, 발에 걸리는 물건을 치우세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "전선, 신문, 신발이 길을 막지 않게 하세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "넷째, 화장실 가는 길을 밝게 두세요.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "침대에서 손 닿는 곳에 불을 켤 수 있어야 합니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "다섯째, 다리 힘을 길러 두세요.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "몸을 안 움직이면 다리 힘이 더 약해집니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "지병이 있으시면 의사와 먼저 상의하세요.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "넘어졌다면 급하게 일어나지 마세요.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "다친 곳이 없는지 먼저 살피셔야 합니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "오늘 집 안 바닥부터 한 번 둘러보세요.",
+   "bg": "sunrise sea cliffs"
+  }
+ ],
+ "description": "#인생온 #낙상예방 #노후건강\n낙상은 빙판길뿐 아니라 집 안에서도 일어납니다.\n물기 닦기, 욕실 손잡이, 통로 치우기, 밝은 조명, 다리 힘 기르기.\n참고: 질병관리청 국가건강정보포털 겨울철 낙상 예방법. 지병이 있으면 의사와 상의하세요.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어",
+ "tags": [
+  "인생온",
+  "인생ON",
+  "노후준비",
+  "인생조언",
+  "좋은글",
+  "50대",
+  "60대",
+  "70대",
+  "시니어",
+  "노후지혜",
+  "낙상 예방",
+  "노후 건강",
+  "집안 안전",
+  "욕실 안전",
+  "겨울 건강",
+  "다리 힘"
+ ],
+ "comment": "익숙한 집일수록 마음을 놓기 쉽지요.\n오늘 욕실 바닥과 전선부터 한 번 살펴봐 주세요.\n다섯 가지 중 몇 개나 지키고 계세요?",
+ "voice": "ko-KR-InJoonNeural",
+ "coupang_keywords": []
+}

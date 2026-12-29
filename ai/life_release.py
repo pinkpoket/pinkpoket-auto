@@ -290,6 +290,10 @@ def main():
         out("next", "long-life.yml")
     else:
         mon_thu = mode == "short" and NOW.weekday() in (0, 3) and NOW.hour < 12
+        # ⏸ 2026-12-29 핑포 결정: 짝 쇼츠도 쉬기 (최근 3편 10·226·0회). life/PAUSE_LIST 첫 줄 날짜부터 다시 올림
+        lp = ROOT / "life/PAUSE_LIST"
+        if lp.exists() and f"{NOW:%Y-%m-%d}" < lp.read_text(encoding="utf-8").split()[0]:
+            mon_thu, mode = False, "short"
         if (mode == "pair" or mon_thu) and pair_short():
             out("next", "shorts-life.yml")
         else:

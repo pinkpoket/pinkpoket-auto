@@ -1,100 +1,100 @@
 {
  "style": "read",
  "bg_clips": 6,
- "title": "며느리가 시댁에 정을 떼게 되는 행동 순위 6가지",
- "hook": "며느리 마음 지키기",
- "headline": "며느리가 시댁에\n정을 떼게 되는\n[행동 순위 6가지]",
+ "title": "황혼 부부가 죽을 때까지 모르는 배우자의 속마음 6가지",
+ "hook": "배우자의 속마음",
+ "headline": "황혼 부부가\n죽을 때까지 모르는\n[배우자 속마음 6가지]",
  "scenes": [
   {
-   "text": "정은 말에서 떨어집니다.",
-   "bg": "waterfall rainbow mist"
+   "text": "가까울수록 더 모릅니다.",
+   "bg": "sea waves sunset"
   },
   {
-   "text": "며느리가 시댁에 정을 떼게 되는 행동을 순위로 봅니다.",
-   "bg": "waterfall rainbow mist"
+   "text": "오래 산 부부일수록 말하지 않는 속마음이 있습니다.",
+   "bg": "sea waves sunset"
   },
   {
-   "text": "여섯째, 친정 이야기를 가볍게 하는 행동입니다.",
-   "bg": "waterfall rainbow mist"
+   "text": "첫째, 고맙다는 말을 아직도 기다립니다.",
+   "bg": "sea waves sunset"
   },
   {
-   "text": "며느리에게 친정은 가장 소중한 곳입니다.",
-   "bg": "waterfall rainbow mist"
+   "text": "밥 차려 주는 수고도 당연한 게 아닙니다.",
+   "bg": "sea waves sunset"
   },
   {
-   "text": "친정 안부는 따뜻하게 묻기만 하세요.",
-   "bg": "pine forest fog"
+   "text": "고맙다는 말은 오늘 소리 내어 하세요.",
+   "bg": "autumn forest path"
   },
   {
-   "text": "다섯째, 아들 앞에서만 칭찬하는 행동입니다.",
-   "bg": "pine forest fog"
+   "text": "둘째, 남 앞에서 깎아내리는 말이 가장 아픕니다.",
+   "bg": "autumn forest path"
   },
   {
-   "text": "며느리에게도 직접 고맙다고 말하세요.",
-   "bg": "pine forest fog"
+   "text": "농담이라도 남 앞에서는 배우자 편을 드세요.",
+   "bg": "autumn forest path"
   },
   {
-   "text": "넷째, 살림을 내 방식대로 고치는 행동입니다.",
-   "bg": "pine forest fog"
+   "text": "흉은 둘만 있을 때 조용히 말하세요.",
+   "bg": "autumn forest path"
   },
   {
-   "text": "그 집 살림은 그 집 방식이 맞습니다.",
-   "bg": "mountain stream rocks"
+   "text": "셋째, 혼자 있는 시간도 필요합니다.",
+   "bg": "misty lake trees"
   },
   {
-   "text": "도와 달라고 할 때만 거들어 주세요.",
-   "bg": "mountain stream rocks"
+   "text": "하루 종일 붙어 있으면 둘 다 지칩니다.",
+   "bg": "misty lake trees"
   },
   {
-   "text": "셋째, 연락이 없다며 아들에게 따지는 행동입니다.",
-   "bg": "mountain stream rocks"
+   "text": "각자 나가는 날을 하루씩 정해 보세요.",
+   "bg": "misty lake trees"
   },
   {
-   "text": "부부 사이에 시댁 탓 싸움이 생깁니다.",
-   "bg": "mountain stream rocks"
+   "text": "넷째, 아픈 곳을 먼저 알아봐 주길 바랍니다.",
+   "bg": "misty lake trees"
   },
   {
-   "text": "보고 싶으면 내가 먼저 안부를 전하세요.",
-   "bg": "calm river forest"
+   "text": "어디 불편한 데 없냐는 말이 큰 위로입니다.",
+   "bg": "mountain valley stream"
   },
   {
-   "text": "둘째, 손주 키우는 법을 하나하나 지적하는 행동입니다.",
-   "bg": "calm river forest"
+   "text": "다섯째, 옛날 잘못을 또 꺼내면 마음을 닫습니다.",
+   "bg": "mountain valley stream"
   },
   {
-   "text": "요즘 육아는 예전과 많이 다릅니다.",
-   "bg": "calm river forest"
+   "text": "지난 일은 지난 일로 두세요.",
+   "bg": "mountain valley stream"
   },
   {
-   "text": "육아는 아이 부모가 정하게 두세요.",
-   "bg": "calm river forest"
+   "text": "다툼은 오늘 일로만 이야기하세요.",
+   "bg": "mountain valley stream"
   },
   {
-   "text": "첫째, 다른 집 며느리와 비교하는 행동입니다.",
-   "bg": "golden wheat field"
+   "text": "여섯째, 먼저 떠날까 봐 서로 걱정합니다.",
+   "bg": "clouds over mountains"
   },
   {
-   "text": "비교 한 번에 쌓은 정이 무너집니다.",
-   "bg": "golden wheat field"
+   "text": "그 걱정은 말없이 집안일을 나누는 데서 풀립니다.",
+   "bg": "clouds over mountains"
   },
   {
-   "text": "며느리는 딸이 아니라 귀한 손님입니다.",
-   "bg": "golden wheat field"
+   "text": "남은 세월은 서로 알아주며 사는 시간입니다.",
+   "bg": "clouds over mountains"
   },
   {
-   "text": "손님처럼 아껴 주면 오래 편한 사이가 됩니다.",
-   "bg": "sunrise sea cliffs"
+   "text": "오늘 배우자에게 한마디만 건네 보세요.",
+   "bg": "flower field sunrise"
   },
   {
-   "text": "오늘 며느리에게 고맙다는 문자 하나 보내 보세요.",
-   "bg": "sunrise sea cliffs"
+   "text": "고생했어요, 그 말이면 충분합니다.",
+   "bg": "flower field sunrise"
   },
   {
-   "text": "정은 말에서 떨어지고 말에서 다시 붙습니다.",
-   "bg": "sunrise sea cliffs"
+   "text": "가까울수록 더 모르는 마음, 오늘 알아주세요.",
+   "bg": "flower field sunrise"
   }
  ],
- "description": "#인생온 #며느리 #시부모\n며느리가 시댁에 정을 떼는 건 큰일 때문이 아니라 작은 말 때문입니다.\n친정 이야기, 아들 앞에서만 하는 칭찬, 살림 고치기, 아들에게 따지기,\n육아 지적, 그리고 가장 아픈 다른 집 며느리와의 비교.\n며느리를 귀한 손님처럼 아껴 주면 오래 편한 사이가 됩니다.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어 #고부관계 #시댁",
+ "description": "#인생온 #황혼부부 #부부관계\n오래 산 부부일수록 말하지 않는 속마음이 있습니다.\n아직 기다리는 고맙다는 말, 남 앞에서 깎아내리는 말의 아픔, 혼자 있는 시간,\n먼저 알아봐 주길 바라는 아픈 곳, 다시 꺼내면 닫히는 옛일, 먼저 떠날까 하는 걱정.\n고생했어요, 그 한마디로 남은 세월이 달라집니다.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어 #배우자 #부부사이",
  "tags": [
   "인생온",
   "인생ON",
@@ -106,15 +106,15 @@
   "70대",
   "시니어",
   "노후지혜",
-  "며느리",
-  "시부모",
-  "고부 관계",
-  "시댁",
-  "며느리 마음",
-  "며느리 비교",
-  "손주 육아"
+  "황혼 부부",
+  "부부 관계",
+  "배우자",
+  "배우자 속마음",
+  "부부 사이",
+  "노후 부부",
+  "고맙다는 말"
  ],
- "comment": "며느리와 편한 사이가 되는 건 말 한마디에서 시작되지요.\n고맙다는 문자 하나가 생각보다 오래 남습니다.\n여러분은 몇 위가 가장 조심스러우세요?\n여러분의 생각을 댓글로 남겨 주세요.",
+ "comment": "함께 산 세월이 길수록 말하지 않아도 알 거라 믿게 되지요.\n그래도 고맙다는 말은 소리 내어 해야 닿습니다.\n여러분은 몇 번째 속마음이 가장 공감되세요?\n한 줄이라도 댓글로 나눠 주시면 큰 힘이 됩니다.",
  "voice": "ko-KR-InJoonNeural",
  "coupang_keywords": []
 }

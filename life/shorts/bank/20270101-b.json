@@ -1,0 +1,99 @@
+{
+ "style": "read",
+ "bg_clips": 6,
+ "title": "혼자 사는 노후에 절대 하면 안 되는 5가지",
+ "hook": "혼자 사는 노후",
+ "headline": "혼자 사는 노후에\n절대 하면 안 되는\n[행동 5가지]",
+ "scenes": [
+  {
+   "text": "외로움은 판단을 흐립니다.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "혼자 사는 노후에 꼭 피해야 할 다섯 가지입니다.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "첫째, 처음 본 사람에게 내 사정 털어놓기입니다.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "외로운 마음을 노리는 사람도 있습니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "둘째, 끼니를 대충 때우기입니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "혼자여도 밥상은 제대로 차려 드세요.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "셋째, 아픈데 아무에게도 말하지 않기입니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "참으면 병도 걱정도 함께 커집니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "가까운 사람 한 명에게는 꼭 알리세요.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "넷째, 하루 종일 집에만 있기입니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "하루 한 번은 문밖으로 나가 보세요.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "다섯째, 누가 연락해 주기만 기다리기입니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "기다릴수록 서운함만 쌓여 갑니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "내가 먼저 전화 한 통 걸어 보세요.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "혼자 사는 것과 외로운 것은 다릅니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "오늘 하나만 바꿔도 하루가 달라집니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "외로움에 흔들리지 말고 나를 먼저 챙기세요.",
+   "bg": "misty lake trees"
+  }
+ ],
+ "description": "#인생온 #혼자사는노후 #외로움\n혼자 사는 것과 외로운 것은 다릅니다.\n내 사정 다 털어놓기, 끼니 대충 때우기, 아픈 것 숨기기, 집에만 있기, 연락 기다리기.\n오늘 하나만 바꿔 보세요.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어",
+ "tags": [
+  "인생온",
+  "인생ON",
+  "노후준비",
+  "인생조언",
+  "좋은글",
+  "50대",
+  "60대",
+  "70대",
+  "시니어",
+  "노후지혜",
+  "혼자 사는 노후",
+  "외로움",
+  "독거",
+  "혼자 살기",
+  "노후 생활",
+  "마음 건강"
+ ],
+ "comment": "혼자 지내는 하루, 참 길 때가 있지요.\n그래도 오늘 나를 위한 밥상 하나는 꼭 차려 주세요.\n다섯 가지 중 몇 번째가 가장 마음에 걸리세요?",
+ "voice": "ko-KR-InJoonNeural",
+ "coupang_keywords": []
+}

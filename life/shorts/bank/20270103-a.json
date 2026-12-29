@@ -1,0 +1,99 @@
+{
+ "style": "read",
+ "bg_clips": 6,
+ "title": "가까운 이웃일수록 절대 넘으면 안 되는 선 5가지",
+ "hook": "이웃 사이의 선",
+ "headline": "가까운 이웃일수록\n절대 넘으면 안 되는\n[선 5가지]",
+ "scenes": [
+  {
+   "text": "가까울수록 선이 필요합니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "이웃과 오래 편하게 지내는 다섯 가지 선입니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "첫째, 연락 없이 불쑥 찾아가지 않기입니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "반가운 사람도 쉬고 싶은 날이 있습니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "둘째, 빌린 물건을 오래 두지 않기입니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "작은 물건도 늦으면 서운함이 쌓입니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "셋째, 남의 집 사정을 옮기지 않기입니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "옮긴 말은 돌고 돌아 내게 돌아옵니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "넷째, 돈거래를 쉽게 하지 않기입니다.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "돈이 오가면 인사도 불편해집니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "다섯째, 남의 살림에 훈수 두지 않기입니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "집마다 사는 방식이 다 다릅니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "물어볼 때만 조심스럽게 말해 주세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "받은 정은 작게라도 꼭 돌려주세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "귤 몇 개, 고맙다는 인사면 충분합니다.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "선을 지키는 이웃이 가장 오래갑니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "가까울수록 한 걸음 남겨 두세요.",
+   "bg": "flower field sunrise"
+  }
+ ],
+ "description": "#인생온 #이웃관계 #인간관계\n가까운 이웃일수록 지켜야 할 선이 있습니다.\n불쑥 찾아가지 않기, 빌린 물건 돌려주기, 말 옮기지 않기, 돈거래 조심, 훈수 참기.\n한 걸음 남겨 두면 오래 편합니다.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어",
+ "tags": [
+  "인생온",
+  "인생ON",
+  "노후준비",
+  "인생조언",
+  "좋은글",
+  "50대",
+  "60대",
+  "70대",
+  "시니어",
+  "노후지혜",
+  "이웃 관계",
+  "인간관계",
+  "사람 사이 거리",
+  "이웃사촌",
+  "노후 인간관계",
+  "말조심"
+ ],
+ "comment": "가까이 사는 이웃이 먼 친척보다 나을 때가 많지요.\n그래서 더 아껴야 할 사이입니다.\n여러분은 몇 번째 선이 가장 지키기 어려우세요?",
+ "voice": "ko-KR-InJoonNeural",
+ "coupang_keywords": []
+}

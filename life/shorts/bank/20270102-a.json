@@ -1,0 +1,99 @@
+{
+ "style": "read",
+ "bg_clips": 6,
+ "title": "한파에 70 넘으면 목숨처럼 지켜야 할 건강 수칙 5가지",
+ "hook": "한파 건강 수칙",
+ "headline": "한파에 70 넘으면\n목숨처럼 지켜야 할\n[건강 수칙 5가지]",
+ "scenes": [
+  {
+   "text": "추위는 혈압부터 흔듭니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "질병관리청이 알려 주는 한파 건강 수칙입니다.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "첫째, 나가기 전에 체감온도를 보세요.",
+   "bg": "flower field sunrise"
+  },
+  {
+   "text": "많이 추운 날은 바깥일을 미루셔도 됩니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "둘째, 모자와 목도리, 장갑을 꼭 하세요.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "잠깐 나갈 때도 따뜻하게 입으셔야 합니다.",
+   "bg": "clouds over mountains"
+  },
+  {
+   "text": "셋째, 집 안도 춥게 두지 마세요.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "난방을 아끼다 집에서 병을 얻기도 합니다.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "너무 건조하지 않게 습도도 맞춰 주세요.",
+   "bg": "sunrise sea cliffs"
+  },
+  {
+   "text": "넷째, 물과 밥을 잘 챙겨 드세요.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "집 안에서 가볍게 몸도 움직여 주세요.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "다섯째, 술로 몸을 데우지 마세요.",
+   "bg": "autumn forest path"
+  },
+  {
+   "text": "열이 나는 듯하다가 체온이 뚝 떨어집니다.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "고혈압이나 당뇨가 있으면 더 조심하세요.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "드시는 약이 있으면 의사와 상의하세요.",
+   "bg": "misty lake trees"
+  },
+  {
+   "text": "이웃과 가족에게도 안부를 물어 주세요.",
+   "bg": "mountain valley stream"
+  },
+  {
+   "text": "추운 날은 천천히, 따뜻하게 지내세요.",
+   "bg": "mountain valley stream"
+  }
+ ],
+ "description": "#인생온 #한파 #겨울건강\n추운 날에는 혈압이 갑자기 오르기 쉽습니다.\n체감온도 확인, 따뜻한 옷, 따뜻한 실내, 물과 식사, 절주.\n참고: 질병관리청 한랭질환 예방수칙. 지병이 있으면 의사와 상의하세요.\n\n#노후준비 #인생조언 #좋은글 #50대 #60대 #70대 #노후지혜 #시니어",
+ "tags": [
+  "인생온",
+  "인생ON",
+  "노후준비",
+  "인생조언",
+  "좋은글",
+  "50대",
+  "60대",
+  "70대",
+  "시니어",
+  "노후지혜",
+  "한파",
+  "겨울 건강",
+  "한랭질환",
+  "고혈압",
+  "노후 건강",
+  "건강 수칙"
+ ],
+ "comment": "추운 날 난방비 걱정에 참고 계시지는 않으세요?\n건강이 가장 큰 재산입니다.\n다섯 가지 중 몇 개나 지키고 계세요?",
+ "voice": "ko-KR-InJoonNeural",
+ "coupang_keywords": []
+}
