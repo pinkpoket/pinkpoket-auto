@@ -1541,5 +1541,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261230-0626.json",
+  "at": "2026-12-29 21:28",
+  "title": "내륙 영하 10도 빙판길 비상·나스닥 하락, 오늘 출근길 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.4,
+  "ai_images": 0,
+  "video_id": "SWTWOUX94Cc",
+  "url": "https://youtube.com/shorts/SWTWOUX94Cc",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
