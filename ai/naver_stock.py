@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""네이버 원고 사진이 0장일 때(Cloudflare 무료 한도 초과) Pixabay 무료 사진으로 채운다."""
+"""네이버 원고 사진이 0장일 때(Cloudflare 무료 한도 초과) Pixabay 무료 사진으로 채운다.
+
+여행 원고 실제 장소 사진 (2026-12-29 핑포 요청 — 인기 여행 블로그처럼 바나힐·호이안 같은 실제 장소가 보이게):
+작업 파일에 "images" 없이 "real": [{"stock": "golden bridge danang"}, ...] (최대 6개)만 넣으면
+AI 사진을 만들지 않고(naver_bot.py 는 "images" 만 봄) 이 스크립트가 Pixabay 에서 실제 사진을 찾아 ID-N.jpg 로 올린다.
+"""
 import glob
 import json
 import os
@@ -29,7 +34,7 @@ def search(words):
             continue
         r = requests.get("https://pixabay.com/api/", timeout=30, params={
             "key": KEY, "q": q, "image_type": "photo", "orientation": "horizontal",
-            "safesearch": "true", "per_page": 20, "lang": "en"})
+            "safesearch": "true", "per_page": 30, "lang": "en", "min_width": 1280})
         hits = [h for h in r.json().get("hits", [])
                 if not PEOPLE & {t.strip() for t in h.get("tags", "").split(",")}]
         if hits:
@@ -60,7 +65,8 @@ def main():
         job = json.loads(Path(res_path.replace(".result.json", ".json")).read_text(encoding="utf-8"))
         jid = os.path.basename(res_path)[:-12]
         used, files = set(), []
-        for i, it in enumerate(job.get("images", [])[:3], 1):
+        items = job.get("real")[:6] if job.get("real") else job.get("images", [])[:3]
+        for i, it in enumerate(items, 1):
             words = str(it.get("stock", "")).lower().split() or query(it.get("prompt", ""))
             for h in search(words):
                 if h["id"] in used:
