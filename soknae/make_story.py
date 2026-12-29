@@ -19,6 +19,7 @@ soknae/queue/*.json 대본 (형식은 soknae/GUIDE.md):
 }
 """
 import glob
+import hashlib
 import json
 import os
 import shutil
@@ -248,15 +249,48 @@ def to_wav(src, dst):
 
 def edge_voice(items, audio, rate, voice):
     """무료 edge-tts: 문장마다 따로 만들어 샘플 단위로 이어 붙인다 (정확한 시간표)."""
+    # 2026-12-30: 무료 목소리 서버가 가끔 "No audio was received" 로 응답을 안 줘서, 500여 문장 중 하나만 3번 연속 막혀도
+    #   전체가 실패하고 실패 메일이 갔음 → 동시 요청을 줄이고, 만든 문장은 보관해 다음 실행에서 이어 쓰고, 막힌 문장만 쉬었다가 다시.
+    os.makedirs(CACHE, exist_ok=True)
+
+    def cached(i):
+        key = "|".join(["edge", voice, str(ms.TTS_RATE), str(ms.TTS_PITCH), ms.speakable(items[i][0])])
+        return os.path.join(CACHE, "edge_" + hashlib.sha1(key.encode("utf-8")).hexdigest() + ".mp3")
+
     def speak(i):
+        keep = cached(i)
+        if os.path.exists(keep):
+            return True
         mp3 = os.path.join(WORK, f"a{i:04d}.mp3")
-        wav = os.path.join(WORK, f"a{i:04d}.wav")
-        ms.tts(items[i][0], voice, mp3)
-        to_wav(mp3, wav)
-        return wav
+        try:
+            ms.tts(items[i][0], voice, mp3)
+        except Exception:  # noqa: BLE001  (막힌 문장은 아래에서 모아서 다시)
+            return False
+        shutil.move(mp3, keep)
+        return True
+
     t0 = time.time()
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        wavs = list(ex.map(speak, range(len(items))))
+    todo = [i for i in range(len(items)) if not os.path.exists(cached(i))]
+    print(f"[음성] edge {len(items)}개 중 새로 만들 것 {len(todo)}개")
+    for turn, (workers, rest) in enumerate([(4, 0), (2, 30), (2, 60), (1, 120), (1, 180)]):
+        if not todo:
+            break
+        if rest:
+            print(f"[음성] 막힌 문장 {len(todo)}개 → {rest}초 쉬고 다시 ({turn}번째)")
+            time.sleep(rest)
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            ok = list(ex.map(speak, todo))
+        todo = [i for i, good in zip(todo, ok) if not good]
+    if todo:
+        raise RuntimeError(f"음성 생성 실패: {len(todo)}문장 (나머지는 보관됨, 다음 실행에서 이어서 만듦) 예: {items[todo[0]][0][:40]}")
+
+    def decode(i):
+        wav = os.path.join(WORK, f"a{i:04d}.wav")
+        to_wav(cached(i), wav)
+        return wav
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        wavs = list(ex.map(decode, range(len(items))))
     print(f"[음성] edge {len(wavs)}개 {time.time() - t0:.0f}초")
     times = []
     with wave.open(audio, "wb") as wo:
