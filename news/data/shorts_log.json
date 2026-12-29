@@ -1528,5 +1528,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261229-1810.json",
+  "at": "2026-12-29 09:28",
+  "title": "11월 가계대출 5.11% 돌파 속 주담대 4.96% 하락, 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 26.5,
+  "ai_images": 0,
+  "video_id": "oGHSa37c3bM",
+  "url": "https://youtube.com/shorts/oGHSa37c3bM",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
