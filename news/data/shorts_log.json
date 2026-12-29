@@ -1502,5 +1502,31 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261229-0626.json",
+  "at": "2026-12-29 02:38",
+  "title": "전국 영하권 추위와 나스닥 하락, 오늘 출근길 볼 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 27.0,
+  "ai_images": 0,
+  "video_id": "RnZNAT-Ik30",
+  "url": "https://youtube.com/shorts/RnZNAT-Ik30",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
+ },
+ {
+  "file": "20261229-1126.json",
+  "at": "2026-12-29 02:39",
+  "title": "잠자는 세금 환급금과 출산지원금 한 번에 챙기는 법",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 26.7,
+  "ai_images": 0,
+  "video_id": "aXEXmt1XwjU",
+  "url": "https://youtube.com/shorts/aXEXmt1XwjU",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
