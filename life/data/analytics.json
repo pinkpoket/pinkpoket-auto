@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T00:55:13.588317Z",
+ "at": "2026-12-29T00:56:04.828484Z",
  "channel": "인생ON : 마음의 불을 켜다",
  "subscribers": "3340",
  "analytics": true,
@@ -40,8 +40,8 @@
    "title": "겉과 속이 다른 사람이 절대 숨기지 못하는 신호 6가지 #shorts",
    "published": "2026-12-28T22:26:09Z",
    "duration": "PT1M46S",
-   "views": 511,
-   "likes": 2,
+   "views": 513,
+   "likes": 3,
    "comments": 1
   },
   {
@@ -67,7 +67,7 @@
    "title": "절대 속마음을 털어놓으면 안 되는 사람 10가지 #shorts",
    "published": "2026-12-28T03:23:04Z",
    "duration": "PT7S",
-   "views": 18,
+   "views": 21,
    "likes": 0,
    "comments": 1
   },
@@ -85,7 +85,7 @@
    "title": "경로당에서 절대 하면 안 되는 말과 행동 6가지",
    "published": "2026-12-28T01:05:55Z",
    "duration": "PT25M22S",
-   "views": 21,
+   "views": 17,
    "likes": 0,
    "comments": 1
   },
@@ -103,7 +103,7 @@
    "title": "결혼 안 한 자식에게 절대 하면 안 되는 6가지",
    "published": "2026-12-27T22:06:26Z",
    "duration": "PT25M50S",
-   "views": 33,
+   "views": 35,
    "likes": 0,
    "comments": 1
   },
@@ -121,7 +121,7 @@
    "title": "가까운 사이일수록 절대 묻지 말아야 할 질문 10가지 #shorts",
    "published": "2026-12-27T05:54:31Z",
    "duration": "PT7S",
-   "views": 48,
+   "views": 45,
    "likes": 0,
    "comments": 1
   },
@@ -157,7 +157,7 @@
    "title": "자식에게 짐 되는 부모가 끝까지 고집하는 6가지",
    "published": "2026-12-26T22:03:33Z",
    "duration": "PT26M19S",
-   "views": 107,
+   "views": 108,
    "likes": 4,
    "comments": 1
   },
@@ -205,7 +205,7 @@
    "title": "나이 들수록 걱정이 줄어드는 사람의 6가지 지혜",
    "published": "2026-12-26T01:02:49Z",
    "duration": "PT25M54S",
-   "views": 73,
+   "views": 74,
    "likes": 0,
    "comments": 1
   },
@@ -229,7 +229,7 @@
    "title": "남편 보낸 71세, 월 90만 원으로 다시 웃게 된 6가지",
    "published": "2026-12-25T22:05:41Z",
    "duration": "PT25M29S",
-   "views": 131,
+   "views": 132,
    "likes": 2,
    "comments": 1,
    "avg_view_sec": 538,
@@ -693,13 +693,7 @@
    "duration": "PT27M12S",
    "views": 29,
    "likes": 1,
-   "comments": 1,
-   "avg_view_sec": 498,
-   "avg_view_pct": 30.519999999999996,
-   "shares": 0,
-   "subs_gained": 1,
-   "views_period": 29,
-   "watch_hours": 3.3
+   "comments": 1
   },
   {
    "id": "iOYCOgXkBYw",
@@ -2655,13 +2649,7 @@
    "duration": "PT10M31S",
    "views": 28,
    "likes": 1,
-   "comments": 1,
-   "avg_view_sec": 229,
-   "avg_view_pct": 36.4,
-   "shares": 0,
-   "subs_gained": 0,
-   "views_period": 28,
-   "watch_hours": 1.6
+   "comments": 1
   },
   {
    "id": "G6VEnN_pgLg",
@@ -3493,12 +3481,12 @@
    "views": 143,
    "likes": 0,
    "comments": 1,
-   "avg_view_sec": 116,
-   "avg_view_pct": 48.76,
+   "avg_view_sec": 113,
+   "avg_view_pct": 47.7,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 46,
-   "watch_hours": 0.2
+   "views_period": 78,
+   "watch_hours": 0.3
   },
   {
    "id": "L_h8pTuMm5g",
@@ -3696,7 +3684,13 @@
    "duration": "PT1M7S",
    "views": 2733,
    "likes": 86,
-   "comments": 11
+   "comments": 11,
+   "avg_view_sec": 26,
+   "avg_view_pct": 39.12,
+   "shares": 1,
+   "subs_gained": 0,
+   "views_period": 31,
+   "watch_hours": 0.1
   },
   {
    "id": "d7WMjRfk0Zc",
@@ -3976,12 +3970,12 @@
    "views": 1131,
    "likes": 42,
    "comments": 3,
-   "avg_view_sec": 46,
-   "avg_view_pct": 54.53,
+   "avg_view_sec": 42,
+   "avg_view_pct": 49.74,
    "shares": 0,
    "subs_gained": 0,
-   "views_period": 120,
-   "watch_hours": 0.6
+   "views_period": 151,
+   "watch_hours": 0.7
   },
   {
    "id": "sGY5jIhH94g",
@@ -4431,7 +4425,13 @@
    "duration": "PT59S",
    "views": 12990,
    "likes": 514,
-   "comments": 9
+   "comments": 9,
+   "avg_view_sec": 99,
+   "avg_view_pct": 168.27,
+   "shares": 2,
+   "subs_gained": 0,
+   "views_period": 36,
+   "watch_hours": 0.3
   },
   {
    "id": "_NgkMEf1u20",
@@ -4585,12 +4585,12 @@
    "views": 2350,
    "likes": 70,
    "comments": 1,
-   "avg_view_sec": 361,
-   "avg_view_pct": 539.68,
+   "avg_view_sec": 345,
+   "avg_view_pct": 515.92,
    "shares": 1,
    "subs_gained": 0,
-   "views_period": 106,
-   "watch_hours": 6.7
+   "views_period": 119,
+   "watch_hours": 6.8
   },
   {
    "id": "BiQrVrjL2XY",
