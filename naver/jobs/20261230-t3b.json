@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a snow covered pine forest trail in Korean mountains on a bright winter morning, fresh untouched snow, soft sunbeams between trees, wide view",
+   "stock": "snowy forest trail"
+  },
+  {
+   "prompt": "a close-up of a pair of thick knitted wool mittens and a steel thermos on a wooden bench inside a warm cabin, snowy window behind, soft light",
+   "stock": "wool mittens thermos"
+  },
+  {
+   "prompt": "a wide frozen river covered with clean white snow beside a small countryside village with low roofs in winter dusk, pink sky, calm and quiet",
+   "stock": "frozen river village"
+  }
+ ],
+ "coupang_keywords": []
+}

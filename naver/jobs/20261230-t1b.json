@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "rows of empty blue reserved seats inside a modern express train, large windows with bright winter morning sunlight, clean interior, eye-level view",
+   "stock": "express train seats"
+  },
+  {
+   "prompt": "a quiet modern airport arrival hall with tall glass walls and early morning light, polished floor reflecting the sunrise, wide symmetrical view",
+   "stock": "airport hall morning"
+  },
+  {
+   "prompt": "view from a train window crossing a long bridge over calm sea at sunset, soft orange sky, distant coastline, gentle motion blur on the railing",
+   "stock": "train bridge sea sunset"
+  }
+ ],
+ "coupang_keywords": []
+}
