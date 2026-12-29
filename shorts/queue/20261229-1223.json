@@ -1,0 +1,51 @@
+{
+ "format": "shorts",
+ "title": "음식물처리기 종류별 차이, 사기 전에 꼭 보세요",
+ "hook": "음식물처리기 3가지 차이",
+ "scenes": [
+  {
+   "text": "건조·분쇄식은 열과 바람으로 말려 가루로 남겨요",
+   "bg": "close up of a modern kitchen counter with a food waste dryer machine, soft lighting, centered, no text, no people"
+  },
+  {
+   "text": "미생물식은 통 안 미생물이 분해해 남는 양이 적어요",
+   "bg": "close up of a modern kitchen counter with a food waste dryer machine, soft lighting, centered, no text, no people"
+  },
+  {
+   "text": "싱크대 분쇄기는 인증 제품만 쓸 수 있고 찌꺼기를 모아야 해요",
+   "bg": "close up of a modern kitchen sink and drainage area, clean and neat, soft lighting, centered, no text, no people"
+  },
+  {
+   "text": "건조식은 필터 교체비와 투입 금지 목록을 꼭 확인하세요",
+   "bg": "close up of a modern kitchen sink and drainage area, clean and neat, soft lighting, centered, no text, no people"
+  },
+  {
+   "text": "미생물식은 뼈나 기름을 넣으면 분해가 멈출 수 있어요",
+   "bg": "close up of a cozy small kitchen interior, warm sunlight, centered, no text, no people"
+  },
+  {
+   "text": "우리 집 주방 구조와 버리는 쓰레기 양에 맞춰 골라보세요",
+   "bg": "close up of a cozy small kitchen interior, warm sunlight, centered, no text, no people"
+  }
+ ],
+ "illust": "close up of a modern kitchen counter with a food waste appliance, warm lighting, centered, no text, no people",
+ "closing": "우리 집에 맞는 방식을 골라 음식물 스트레스를 줄여보세요.",
+ "description": "음식물처리기 건조식, 미생물식, 싱크대 분쇄기 차이와 우리 집에 맞는 고르는 법을 정리했어요. 🧺\n\n자세한 내용은 블로그 글에서 확인해 보세요!",
+ "tags": [
+  "음식물처리기",
+  "음식물처리기추천",
+  "건조분쇄기",
+  "미생물음식물처리기",
+  "싱크대분쇄기",
+  "주방가전",
+  "살림팁",
+  "살림꿀팁",
+  "핑포의작은집연구소",
+  "shorts"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/food-waste-disposer-dry-microbial-sink.html",
+ "comment": "음식물처리기 종류가 너무 많아 고민이셨죠? 🍽️\n우리 집 주방 구조와 버리는 쓰레기 종류를 먼저 살펴보면 정답이 보여요 💛",
+ "writer": "gemini",
+ "coupang_keywords": [],
+ "voice": "ko-KR-SunHiNeural"
+}
