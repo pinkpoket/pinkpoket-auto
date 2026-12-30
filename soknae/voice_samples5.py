@@ -9,6 +9,7 @@ OUT = os.path.join(HERE, "data", "voice5")
 os.makedirs(m.WORK, exist_ok=True)
 d = json.load(open(os.path.join(HERE, "bank", "20270101.json"), encoding="utf-8"))
 sents = d["hook"] + [m.GREETING, m.SUB_OPEN] + d["parts"][0]["sentences"][:24]
+sents += ["“왔어?” 남편은 그 말만 하고 어색하게 국자를 내려놓았습니다."]  # 섞인 문장 확인용
 items = [[s, m.SENT_PAD, None, ""] for s in sents]
 for c, n in zip(items, items[1:]):
     c[1] = m.pause_after(c[0], n[0])

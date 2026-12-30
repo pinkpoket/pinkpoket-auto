@@ -58,7 +58,7 @@ CREAM = (246, 236, 217)
 WHITE = (250, 248, 244)
 QUOTE = (255, 222, 140)   # 따옴표 대사
 SENT_PAD = 0.45           # 문장 사이 쉬는 시간(초)
-PART_PAD = 2.2            # 목차가 바뀔 때 쉬는 시간
+PART_PAD = 1.6            # 목차가 바뀔 때 쉬는 시간
 END_SECS = 15.0           # 마지막 멘트 뒤 최종 화면 자리
 
 GREETING = "인생속내입니다."
@@ -249,7 +249,9 @@ def to_wav(src, dst):
     ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", dst])
 
 
-PAUSE_SCALE = 1.2  # 전체 쉼을 한꺼번에 늘리거나 줄일 때 이 숫자만 (평균 약 0.9초)
+PAUSE_SCALE = 0.8  # 전체 쉼을 한꺼번에 늘리거나 줄일 때 이 숫자만 (평균 약 0.6초, 2026-12-31 핑포: 쉼을 줄여 달라 1.2→0.8)
+TALK_PITCH = ch.P.get("talk_pitch") or ms.TTS_PITCH  # “ ” 대사만 톤을 높게 (2026-12-31 핑포)
+TALK_GAP = 0.3     # 한 문장 안에서 대사와 이야기가 바뀔 때 쉼(초)
 TIME_CUT = re.compile(r"^(그날|그해|이듬해|다음 ?날|다음 ?달|다음 ?해|이튿날|며칠|몇 (달|해|년|주)|얼마 (뒤|후|지나)|그로부터|"
                       r"(그 ?뒤|그 ?후)로?[ ,]|지난(봄|여름|가을|겨울|해|달|주)|어느 (날|아침|저녁|밤|봄|여름|가을|겨울)|"
                       r"\S+ (뒤|후|무렵)[,였에 ]|그 (아침|저녁|밤|봄|여름|가을|겨울))")
@@ -301,14 +303,28 @@ def trim_silence(frames, rate, head=0.03, tail=0.06):
     return a[lo:hi].tobytes()
 
 
+def voice_pieces(text):
+    """한 문장을 (글, 높이) 조각으로 — “ ” 안의 말만 TALK_PITCH. 말끝이 . ? ! … 인 것만 대사로 본다(낱말 인용은 그대로)."""
+    out = []
+    for x in re.split(r"(“[^”]*[.?!…]”)", text):
+        if re.search(r"[0-9A-Za-z가-힣]", x):
+            out.append((x.strip(), TALK_PITCH if re.fullmatch(r"“[^”]*[.?!…]”", x) else ms.TTS_PITCH))
+    return out or [(text, ms.TTS_PITCH)]
+
+
 def edge_voice(items, audio, rate, voice):
     """무료 edge-tts: 문장마다 따로 만들어 샘플 단위로 이어 붙인다 (정확한 시간표)."""
     # 2026-12-30: 무료 목소리 서버가 가끔 "No audio was received" 로 응답을 안 줘서, 500여 문장 중 하나만 3번 연속 막혀도
     #   전체가 실패하고 실패 메일이 갔음 → 동시 요청을 줄이고, 만든 문장은 보관해 다음 실행에서 이어 쓰고, 막힌 문장만 쉬었다가 다시.
     os.makedirs(CACHE, exist_ok=True)
 
+    units, owner = [], []  # 실제로 읽힐 조각과, 그 조각이 속한 문장 번호
+    for n, it in enumerate(items):
+        for u in voice_pieces(it[0]):
+            units.append(u); owner.append(n)
+
     def cached(i):
-        key = "|".join(["edge", voice, str(ms.TTS_RATE), str(ms.TTS_PITCH), ms.speakable(items[i][0])])
+        key = "|".join(["edge", voice, str(ms.TTS_RATE), str(units[i][1]), ms.speakable(units[i][0])])
         return os.path.join(CACHE, "edge_" + hashlib.sha1(key.encode("utf-8")).hexdigest() + ".mp3")
 
     def speak(i):
@@ -317,15 +333,15 @@ def edge_voice(items, audio, rate, voice):
             return True
         mp3 = os.path.join(WORK, f"a{i:04d}.mp3")
         try:
-            ms.tts(items[i][0], voice, mp3)
+            ms.tts(units[i][0], voice, mp3, units[i][1])
         except Exception:  # noqa: BLE001  (막힌 문장은 아래에서 모아서 다시)
             return False
         shutil.move(mp3, keep)
         return True
 
     t0 = time.time()
-    todo = [i for i in range(len(items)) if not os.path.exists(cached(i))]
-    print(f"[음성] edge {len(items)}개 중 새로 만들 것 {len(todo)}개")
+    todo = [i for i in range(len(units)) if not os.path.exists(cached(i))]
+    print(f"[음성] edge {len(units)}개 중 새로 만들 것 {len(todo)}개")
     for turn, (workers, rest) in enumerate([(4, 0), (2, 30), (2, 60), (1, 120), (1, 180)]):
         if not todo:
             break
@@ -336,7 +352,7 @@ def edge_voice(items, audio, rate, voice):
             ok = list(ex.map(speak, todo))
         todo = [i for i, good in zip(todo, ok) if not good]
     if todo:
-        raise RuntimeError(f"음성 생성 실패: {len(todo)}문장 (나머지는 보관됨, 다음 실행에서 이어서 만듦) 예: {items[todo[0]][0][:40]}")
+        raise RuntimeError(f"음성 생성 실패: {len(todo)}문장 (나머지는 보관됨, 다음 실행에서 이어서 만듦) 예: {units[todo[0]][0][:40]}")
 
     def decode(i):
         wav = os.path.join(WORK, f"a{i:04d}.wav")
@@ -344,14 +360,17 @@ def edge_voice(items, audio, rate, voice):
         return wav
 
     with ThreadPoolExecutor(max_workers=4) as ex:
-        wavs = list(ex.map(decode, range(len(items))))
+        wavs = list(ex.map(decode, range(len(units))))
     print(f"[음성] edge {len(wavs)}개 {time.time() - t0:.0f}초")
     times = []
     with wave.open(audio, "wb") as wo:
         wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
-        for it, wv in zip(items, wavs):
+        voiced = [[] for _ in items]
+        for n, wv in zip(owner, wavs):
             with wave.open(wv, "rb") as wi:
-                frames = trim_silence(wi.readframes(wi.getnframes()), rate)
+                voiced[n].append(trim_silence(wi.readframes(wi.getnframes()), rate))
+        for it, bits in zip(items, voiced):
+            frames = (b"\x00\x00" * int(TALK_GAP * rate)).join(bits)
             wo.writeframes(frames)
             wo.writeframes(b"\x00\x00" * int(it[1] * rate))
             times.append((len(frames) // 2 + int(it[1] * rate)) / rate)
