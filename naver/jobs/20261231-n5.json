@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A compact apartment utility room with a plain white wall-mounted gas boiler, plain, no logo, insulated pipes running below it, soft daylight from a small window, wide shot, clean",
+   "stock": "wall boiler pipes"
+  },
+  {
+   "prompt": "Close-up of water pipes wrapped in gray foam insulation beneath a plain white wall-mounted boiler, plain, no logo, soft side light, clean white wall",
+   "stock": "pipe insulation"
+  },
+  {
+   "prompt": "A clean white bathroom washbasin with a single-lever chrome faucet in a small bright bathroom, soft daylight, minimal, calm atmosphere",
+   "stock": "bathroom faucet"
+  }
+ ],
+ "coupang_keywords": []
+}

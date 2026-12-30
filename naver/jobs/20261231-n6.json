@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A pair of brown leather gloves laid flat side by side on a wooden shelf near a bright entryway, soft window light, warm calm winter atmosphere, wide shot",
+   "stock": "leather gloves"
+  },
+  {
+   "prompt": "Close-up of a brown leather glove lying flat with visible leather grain texture, a soft folded cotton cloth beside it on a wooden table, soft daylight, shallow depth of field",
+   "stock": "leather glove texture"
+  },
+  {
+   "prompt": "Top-down view of a pair of brown leather gloves laid flat on a plain white towel next to a breathable plain cotton pouch on a light table, soft even light",
+   "stock": "leather gloves flat"
+  }
+ ],
+ "coupang_keywords": []
+}
