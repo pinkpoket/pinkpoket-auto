@@ -194,8 +194,9 @@ PROFILES = {
         "comment_fallback": "",
         "yt_category": "24",  # 엔터테인먼트 (달빛라디오와 같은 분류)
         # 2026-12-21 핑포: 수익 전이라 유료 제미나이 목소리는 부담 → 무료 edge 목소리로.
-        # 목소리 4차 샘플 3-1번 "에바 조금 낮고 느리게" (soknae/data/voice/11_에바_느리고낮게.mp3)
-        "voice": "en-US-AvaMultilingualNeural", "tts_rate": "-8%", "tts_pitch": "-6Hz",
+        # 2026-12-31 핑포: 에바(영어용 목소리)가 AI 같고 편안하지 않다 → 한국어 전용 무료 목소리 선희 + 쉼 조절
+        # (12/22~12/31 영상은 에바 en-US-AvaMultilingualNeural)
+        "voice": "ko-KR-SunHiNeural", "tts_rate": "-8%", "tts_pitch": "-6Hz",
         # (예전: 2026-12-15~12-21 제미나이 Gacrux 유료. 다시 쓰려면 "tts_engine": "gemini")
         "tts_engine": "edge", "gemini_voice": "Gacrux",
         "senior_audio": True,

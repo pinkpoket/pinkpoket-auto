@@ -18,10 +18,12 @@ soknae/queue/*.json 대본 (형식은 soknae/GUIDE.md):
   "comment": "고정 댓글"
 }
 """
+import array
 import glob
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -56,7 +58,7 @@ CREAM = (246, 236, 217)
 WHITE = (250, 248, 244)
 QUOTE = (255, 222, 140)   # 따옴표 대사
 SENT_PAD = 0.45           # 문장 사이 쉬는 시간(초)
-PART_PAD = 1.6            # 목차가 바뀔 때 쉬는 시간
+PART_PAD = 2.2            # 목차가 바뀔 때 쉬는 시간
 END_SECS = 15.0           # 마지막 멘트 뒤 최종 화면 자리
 
 GREETING = "인생속내입니다."
@@ -247,6 +249,58 @@ def to_wav(src, dst):
     ms.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", dst])
 
 
+PAUSE_SCALE = 1.2  # 전체 쉼을 한꺼번에 늘리거나 줄일 때 이 숫자만 (평균 약 0.9초)
+TIME_CUT = re.compile(r"^(그날|그해|이듬해|다음 ?날|다음 ?달|다음 ?해|이튿날|며칠|몇 (달|해|년|주)|얼마 (뒤|후|지나)|그로부터|"
+                      r"(그 ?뒤|그 ?후)로?[ ,]|지난(봄|여름|가을|겨울|해|달|주)|어느 (날|아침|저녁|밤|봄|여름|가을|겨울)|"
+                      r"\S+ (뒤|후|무렵)[,였에 ]|그 (아침|저녁|밤|봄|여름|가을|겨울))")
+TURN = re.compile(r"^(그런데|하지만|그러나|그때였|그 순간|그제야|알고 보니|뜻밖에)")
+LINK = re.compile(r"^(그리고|그래서|그러고|그러니|그러자|그랬더니|아니면|또 |게다가)")
+
+
+def is_talk(s):
+    return s.lstrip()[:1] in ("“", '"', "‘")
+
+
+def pause_after(cur, nxt):
+    """문장 뒤에 쉴 초 — 내용에 맞게 다르게 (2026-12-31 핑포: 목소리가 AI 같고 편안하지 않다 → 쉼 조절)."""
+    a, b = cur.strip(), nxt.strip()
+    talk_a, talk_b = is_talk(a), is_talk(b)
+    if talk_a and talk_b:
+        p = 0.60                       # 주고받는 말
+    elif talk_a:
+        p = 0.85                       # 대사가 끝나고 이야기로 돌아올 때 여운
+    elif talk_b:
+        p = 0.55                       # 대사 바로 앞
+    elif TIME_CUT.search(b):
+        p = 1.20                       # 날·장면이 바뀔 때
+    elif TURN.search(b):
+        p = 1.00                       # 이야기가 꺾일 때
+    elif LINK.search(b):
+        p = 0.50                       # 앞 문장에 바로 이어지는 말
+    else:
+        p = 0.65
+    bare = a.rstrip("”\"’ ")
+    if bare.endswith(("?", "…", "까요.", "을까.", "일까.", "을까요")):
+        p = max(p, 0.90)               # 묻는 말·말끝을 흐린 뒤
+    if len(a) >= 32:
+        p += 0.10                      # 긴 문장 뒤에는 숨 한 번 더
+    elif len(a) <= 12 and not talk_a:
+        p += 0.10                      # 짧게 툭 던진 말은 여운
+    return round(p * PAUSE_SCALE, 2)
+
+
+def trim_silence(frames, rate, head=0.03, tail=0.06):
+    """무료 목소리는 문장마다 앞뒤에 빈 소리가 붙어 와서 쉼이 늘 같아진다 → 잘라 내고 쉼은 pause_after 로만."""
+    a = array.array("h", frames)
+    step = rate // 100
+    loud = [k for k in range(0, len(a), step) if max(map(abs, a[k:k + step])) > 180]
+    if not loud:
+        return frames
+    lo = max(0, loud[0] - int(head * rate))
+    hi = min(len(a), loud[-1] + step + int(tail * rate))
+    return a[lo:hi].tobytes()
+
+
 def edge_voice(items, audio, rate, voice):
     """무료 edge-tts: 문장마다 따로 만들어 샘플 단위로 이어 붙인다 (정확한 시간표)."""
     # 2026-12-30: 무료 목소리 서버가 가끔 "No audio was received" 로 응답을 안 줘서, 500여 문장 중 하나만 3번 연속 막혀도
@@ -297,7 +351,7 @@ def edge_voice(items, audio, rate, voice):
         wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
         for it, wv in zip(items, wavs):
             with wave.open(wv, "rb") as wi:
-                frames = wi.readframes(wi.getnframes())
+                frames = trim_silence(wi.readframes(wi.getnframes()), rate)
             wo.writeframes(frames)
             wo.writeframes(b"\x00\x00" * int(it[1] * rate))
             times.append((len(frames) // 2 + int(it[1] * rate)) / rate)
@@ -534,6 +588,9 @@ def build(script, out_path):
         outro.append(SUB_LINE)
     for s in outro:
         items.append([s, SENT_PAD, None, "마무리"])
+    for cur, nxt in zip(items, items[1:]):  # 목차 끝(PART_PAD)은 그대로, 나머지는 내용에 맞게
+        if cur[1] == SENT_PAD:
+            cur[1] = pause_after(cur[0], nxt[0])
     print(f"[대본] 문장 {len(items)}개, 글자 {sum(len(i[0]) for i in items):,}자")
 
     # 2)~3) 음성 + 시간표 (문장마다 몇 초 보여 줄지)
