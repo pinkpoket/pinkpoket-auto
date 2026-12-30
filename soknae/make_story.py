@@ -303,13 +303,35 @@ def trim_silence(frames, rate, head=0.03, tail=0.06):
     return a[lo:hi].tobytes()
 
 
-def voice_pieces(text):
-    """한 문장을 (글, 높이) 조각으로 — “ ” 안의 말만 TALK_PITCH. 말끝이 . ? ! … 인 것만 대사로 본다(낱말 인용은 그대로)."""
+ROLE_VOICES = ch.P.get("role_voices") or {}
+
+
+def voice_pieces(text, voice, roles=None):
+    """한 문장을 (글, 목소리, 높이, 빠르기) 조각으로. 말끝이 . ? ! … 인 “ ” 만 대사로 본다(낱말 인용은 그대로).
+    roles = {"할아버지": ["“대사”", ...], "남자": [...]} 에 있는 대사는 남자 목소리, 나머지 대사는 이야기 목소리를 조금 높게."""
+    who = {q: r for r, qs in (roles or {}).items() for q in qs}
     out = []
     for x in re.split(r"(“[^”]*[.?!…]”)", text):
-        if re.search(r"[0-9A-Za-z가-힣]", x):
-            out.append((x.strip(), TALK_PITCH if re.fullmatch(r"“[^”]*[.?!…]”", x) else ms.TTS_PITCH))
-    return out or [(text, ms.TTS_PITCH)]
+        if not re.search(r"[0-9A-Za-z가-힣]", x):
+            continue
+        if not re.fullmatch(r"“[^”]*[.?!…]”", x):
+            out.append((x.strip(), voice, ms.TTS_PITCH, ms.TTS_RATE))
+        elif who.get(x) in ROLE_VOICES:
+            out.append((x, *ROLE_VOICES[who[x]]))
+        else:
+            out.append((x, voice, TALK_PITCH, ms.TTS_RATE))
+    return out or [(text, voice, ms.TTS_PITCH, ms.TTS_RATE)]
+
+
+def loudness(frames):
+    """말소리가 있는 부분의 평균 크기."""
+    a = array.array("h", frames)[::4]
+    a = [x * x for x in a if abs(x) > 300]
+    return (sum(a) / len(a)) ** 0.5 if a else 0.0
+
+
+def louder(frames, gain):
+    return array.array("h", [max(-32000, min(32000, int(x * gain))) for x in array.array("h", frames)]).tobytes()
 
 
 def edge_voice(items, audio, rate, voice):
@@ -320,11 +342,11 @@ def edge_voice(items, audio, rate, voice):
 
     units, owner = [], []  # 실제로 읽힐 조각과, 그 조각이 속한 문장 번호
     for n, it in enumerate(items):
-        for u in voice_pieces(it[0]):
+        for u in voice_pieces(it[0], voice, it[4] if len(it) > 4 else None):
             units.append(u); owner.append(n)
 
     def cached(i):
-        key = "|".join(["edge", voice, str(ms.TTS_RATE), str(units[i][1]), ms.speakable(units[i][0])])
+        key = "|".join(["edge", units[i][1], units[i][3], units[i][2], ms.speakable(units[i][0])])
         return os.path.join(CACHE, "edge_" + hashlib.sha1(key.encode("utf-8")).hexdigest() + ".mp3")
 
     def speak(i):
@@ -333,7 +355,7 @@ def edge_voice(items, audio, rate, voice):
             return True
         mp3 = os.path.join(WORK, f"a{i:04d}.mp3")
         try:
-            ms.tts(units[i][0], voice, mp3, units[i][1])
+            ms.tts(units[i][0], units[i][1], mp3, units[i][2], units[i][3])
         except Exception:  # noqa: BLE001  (막힌 문장은 아래에서 모아서 다시)
             return False
         shutil.move(mp3, keep)
@@ -365,10 +387,19 @@ def edge_voice(items, audio, rate, voice):
     times = []
     with wave.open(audio, "wb") as wo:
         wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(rate)
-        voiced = [[] for _ in items]
-        for n, wv in zip(owner, wavs):
+        cut = []
+        for wv in wavs:
             with wave.open(wv, "rb") as wi:
-                voiced[n].append(trim_silence(wi.readframes(wi.getnframes()), rate))
+                cut.append(trim_silence(wi.readframes(wi.getnframes()), rate))
+        size = {}  # 목소리마다 크기가 달라서 이야기 목소리 크기에 맞춘다
+        for v in {u[1] for u in units}:
+            xs = [y for y in (loudness(c) for c, u in zip(cut, units) if u[1] == v) if y]
+            size[v] = sum(xs) / len(xs) if xs else 0.0
+        voiced = [[] for _ in items]
+        for n, u, c in zip(owner, units, cut):
+            if u[1] != voice and size[u[1]] and size.get(voice):
+                c = louder(c, max(0.5, min(2.0, size[voice] / size[u[1]])))
+            voiced[n].append(c)
         for it, bits in zip(items, voiced):
             frames = (b"\x00\x00" * int(TALK_GAP * rate)).join(bits)
             wo.writeframes(frames)
@@ -592,7 +623,7 @@ def build(script, out_path):
     items = []  # [문장, 뒤에 쉴 초, 목차 시작 표시, 화면에 보일 목차]
     hook = [x for x in script.get("hook", []) if x.strip()]
     for s in hook:
-        items.append([s, SENT_PAD, None, ""])
+        items.append([s, SENT_PAD, None, "", script.get("hook_voices")])
     for s in (GREETING, SUB_OPEN):
         items.append([s, SENT_PAD, None, ""])
     if items:
@@ -601,12 +632,12 @@ def build(script, out_path):
         sents = [x.strip() for x in p["sentences"] if x.strip()]
         for k, s in enumerate(sents):
             items.append([s, PART_PAD if k == len(sents) - 1 else SENT_PAD, p["title"] if k == 0 else None,
-                          f"{n}. {p['title']}"])
+                          f"{n}. {p['title']}", p.get("voices")])
     outro = [x for x in script.get("outro", []) if x.strip()]
     if not any("구독" in x for x in outro):
         outro.append(SUB_LINE)
     for s in outro:
-        items.append([s, SENT_PAD, None, "마무리"])
+        items.append([s, SENT_PAD, None, "마무리", script.get("outro_voices")])
     for cur, nxt in zip(items, items[1:]):  # 목차 끝(PART_PAD)은 그대로, 나머지는 내용에 맞게
         if cur[1] == SENT_PAD:
             cur[1] = pause_after(cur[0], nxt[0])

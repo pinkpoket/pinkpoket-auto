@@ -7,10 +7,13 @@ import make_story as m  # noqa: E402
 
 OUT = os.path.join(HERE, "data", "voice5")
 os.makedirs(m.WORK, exist_ok=True)
-d = json.load(open(os.path.join(HERE, "bank", "20270101.json"), encoding="utf-8"))
-sents = d["hook"] + [m.GREETING, m.SUB_OPEN] + d["parts"][0]["sentences"][:24]
-sents += ["“왔어?” 남편은 그 말만 하고 어색하게 국자를 내려놓았습니다."]  # 섞인 문장 확인용
-items = [[s, m.SENT_PAD, None, ""] for s in sents]
+d = json.load(open(os.path.join(HERE, "done", "20270101.json"), encoding="utf-8"))
+P = d["parts"]
+pick = lambda n, a, b: [[x, m.SENT_PAD, None, "", P[n]["voices"]] for x in P[n]["sentences"][a:b]]  # noqa: E731
+at = next(i for i, x in enumerate(P[2]["sentences"]) if x.startswith("“어머님, 아래층에서"))
+at2 = next(i for i, x in enumerate(P[4]["sentences"]) if x.startswith("“태식아, 엄마"))
+items = [[x, m.SENT_PAD, None, "", d["hook_voices"]] for x in d["hook"]] + [[x, m.SENT_PAD, None, ""] for x in (m.GREETING, m.SUB_OPEN)]
+items += pick(0, 0, 14) + pick(2, at - 2, at + 7) + pick(4, at2, at2 + 9)
 for c, n in zip(items, items[1:]):
     c[1] = m.pause_after(c[0], n[0])
 items[len(d["hook"]) + 1][1] = m.PART_PAD

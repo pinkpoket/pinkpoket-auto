@@ -38,6 +38,20 @@ def check(path):
     if len(op) != need:
         e.append(f"opening {len(op)}개 (hook 문장 수 + 2 = {need}개)")
     e += [f"opening[{i}] 짧거나 한글" for i, x in enumerate(op) if len(x.split()) < 12 or re.search("[가-힣]", x)]
+    # 남자 대사 표시 (2026-12-31): 표시가 없으면 할아버지·남편 말도 여자 목소리로 읽힌다
+    marked = 0
+    for name, sents, v in ([("hook", d.get("hook", []), d.get("hook_voices")), ("outro", d.get("outro", []), d.get("outro_voices"))]
+                           + [(p["title"], p["sentences"], p.get("voices")) for p in parts]):
+        quotes = set(re.findall("“[^”]*”", " ".join(sents)))
+        if quotes and v is None:
+            e.append(f"[{name}] 대사가 있는데 voices 표시가 없음 (남자 대사가 없으면 빈 {{}} 를 넣기)")
+        for role, qs in (v or {}).items():
+            marked += len(qs)
+            if role not in ("할아버지", "남자"):
+                e.append(f"[{name}] voices 이름은 '할아버지'·'남자' 만: {role}")
+            e += [f"[{name}] voices 의 대사가 본문과 다름: {q}" for q in qs if q not in quotes][:5]
+    if not marked:
+        w.append("남자 대사 표시가 하나도 없음 — 정말 남자 인물의 말이 없는지 확인")
     text = d["title"] + d.get("description", "") + d.get("comment", "") + " ".join(d.get("thumb_lines", []) + body)
     e += [f"금지어 {b}" for b in BAN if b in text]
     if re.search(r"(무너졌|얼어붙|주저앉)", d["title"]):

@@ -113,11 +113,11 @@ def speakable(text):
     return s
 
 
-async def _tts(text, voice, path, pitch=None):
+async def _tts(text, voice, path, pitch=None, rate=None):
     """음성을 저장하고, 단어마다 (시작초, 끝초, 글자) 를 돌려준다."""
     import edge_tts
     words = []
-    com = edge_tts.Communicate(speakable(text), voice, rate=TTS_RATE, pitch=pitch or TTS_PITCH)
+    com = edge_tts.Communicate(speakable(text), voice, rate=rate or TTS_RATE, pitch=pitch or TTS_PITCH)
     with open(path, "wb") as f:
         async for chunk in com.stream():
             if chunk["type"] == "audio":
@@ -128,10 +128,10 @@ async def _tts(text, voice, path, pitch=None):
     return words
 
 
-def tts(text, voice, path, pitch=None):
+def tts(text, voice, path, pitch=None, rate=None):
     for attempt in range(3):
         try:
-            words = asyncio.run(_tts(text, voice, path, pitch))
+            words = asyncio.run(_tts(text, voice, path, pitch, rate))
             if os.path.getsize(path) > 1000:
                 return words
         except Exception as e:  # noqa: BLE001

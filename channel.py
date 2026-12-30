@@ -197,7 +197,10 @@ PROFILES = {
         # 2026-12-31 핑포: 에바(영어용 목소리)가 AI 같고 편안하지 않다 → 한국어 전용 무료 목소리 선희 + 쉼 조절
         # (12/22~12/31 영상은 에바 en-US-AvaMultilingualNeural)
         "voice": "ko-KR-SunHiNeural", "tts_rate": "-8%", "tts_pitch": "-6Hz",
-        "talk_pitch": "+18Hz",  # “ ” 대사만 톤 높게 (2026-12-31 핑포)
+        "talk_pitch": "+18Hz",  # “ ” 대사만 톤 높게 (2026-12-31 핑포) — 여자 대사만
+        # 남자 대사는 무료 남자 목소리로 (2026-12-31 핑포: "영감인데 여자 목소리라 이상하다") — 대본의 voices 표시를 따름
+        "role_voices": {"할아버지": ("ko-KR-InJoonNeural", "-14Hz", "-14%"),
+                        "남자": ("ko-KR-HyunsuMultilingualNeural", "+0Hz", "-6%")},
         # (예전: 2026-12-15~12-21 제미나이 Gacrux 유료. 다시 쓰려면 "tts_engine": "gemini")
         "tts_engine": "edge", "gemini_voice": "Gacrux",
         "senior_audio": True,
