@@ -1554,5 +1554,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261230-1126.json",
+  "at": "2026-12-30 02:36",
+  "title": "새해 실손24로 3년 치 숨은 병원비 환급받는 법",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 20.8,
+  "ai_images": 0,
+  "video_id": "wsKDTj92mGQ",
+  "url": "https://youtube.com/shorts/wsKDTj92mGQ",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
