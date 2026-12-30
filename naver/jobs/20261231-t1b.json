@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "an open grey suitcase on a wooden hotel floor, neatly folded knit sweaters and a folded wool scarf stacked inside, soft winter morning window light, top-down view",
+   "stock": "open suitcase sweaters"
+  },
+  {
+   "prompt": "a view from an airplane window of a calm blue sea and a coastline city below at winter morning, clear sky, wing edge visible",
+   "stock": "airplane window view"
+  },
+  {
+   "prompt": "a small travel adapter plug and a white portable power bank on a wooden hotel desk beside a window, soft daylight, minimal clean composition",
+   "stock": "travel adapter"
+  }
+ ],
+ "coupang_keywords": []
+}

@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of an empty outdoor ice rink with smooth glossy ice surrounded by warm string lights at dusk in winter, modern city towers in the background",
+   "stock": "ice rink dusk"
+  },
+  {
+   "prompt": "close-up of a pair of plain white figure skates with silver blades standing on a rubber mat, warm bokeh lights behind, winter evening",
+   "stock": "white ice skates"
+  },
+  {
+   "prompt": "a pair of knitted mittens and a knit beanie on a wooden bench beside an outdoor ice rink at night, glowing lights reflecting on the ice",
+   "stock": "mittens beanie bench"
+  }
+ ],
+ "coupang_keywords": []
+}

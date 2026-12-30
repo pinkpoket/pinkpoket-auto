@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a calm southern coastal city bay with green islands and a long suspension bridge at winter morning, clear sky, soft light",
+   "stock": "korea coastal bay"
+  },
+  {
+   "prompt": "a small passenger airplane parked on a quiet regional airport apron at winter morning, mountains in the background, clear blue sky",
+   "stock": "regional airport plane"
+  },
+  {
+   "prompt": "an empty highway express bus interior with comfortable reclining seats and large windows at winter morning, soft daylight",
+   "stock": "bus interior seats"
+  }
+ ],
+ "coupang_keywords": []
+}

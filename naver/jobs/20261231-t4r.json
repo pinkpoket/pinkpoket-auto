@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a quiet modern train station waiting hall with tall glass windows and rows of empty seats at early morning, soft golden sunlight, wide angle",
+   "stock": "station waiting hall"
+  },
+  {
+   "prompt": "close-up of a pair of warm knit gloves and a thermos on a wooden table by a train window, snowy landscape outside, soft light",
+   "stock": "gloves thermos train"
+  },
+  {
+   "prompt": "a winding railway track through snow covered hills at winter sunrise, pink sky, wide landscape, no train",
+   "stock": "railway snow hills"
+  }
+ ],
+ "coupang_keywords": []
+}
