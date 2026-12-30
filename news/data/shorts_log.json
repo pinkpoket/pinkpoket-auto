@@ -1580,5 +1580,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20261231-0626.json",
+  "at": "2026-12-30 21:34",
+  "title": "올해 마지막 날 수도권 5cm 눈, 출근길 꼭 볼 3가지 뉴스",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 27.5,
+  "ai_images": 0,
+  "video_id": "M3HrDmKTX9k",
+  "url": "https://youtube.com/shorts/M3HrDmKTX9k",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
