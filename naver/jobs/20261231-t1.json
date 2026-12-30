@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a calm river running through a modern Japanese city at clear winter morning, pale blue sky, low sun reflecting on the water, bare trees along the embankment",
+   "stock": "osaka river winter"
+  },
+  {
+   "prompt": "close-up of a knitted wool scarf, leather gloves and a pocket hand warmer neatly arranged on a wooden hotel desk by a bright window, soft winter daylight",
+   "stock": "winter scarf gloves"
+  },
+  {
+   "prompt": "a quiet modern airport arrival hall with large glass windows and polished floor at early morning, soft blue light, empty seating rows, wide angle",
+   "stock": "airport arrival hall"
+  }
+ ],
+ "coupang_keywords": []
+}

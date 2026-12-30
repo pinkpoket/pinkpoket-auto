@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a cozy wooden cabin bedroom at winter night with a warm heated floor, thick white duvet, soft lamp light, snowy trees outside the window",
+   "stock": "cozy cabin winter"
+  },
+  {
+   "prompt": "close-up of steam rising from a white bathtub in a bright modern hotel bathroom, white tiles, soft morning light",
+   "stock": "bathtub steam"
+  },
+  {
+   "prompt": "a wide view of a small guesthouse among snow covered pine trees at winter dusk, warm windows glowing, smoke from chimney",
+   "stock": "snow cabin dusk"
+  }
+ ],
+ "coupang_keywords": []
+}

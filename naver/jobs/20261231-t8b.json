@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a traditional Korean hanok room with warm ondol floor, folded thick blankets on the floor, paper sliding door glowing with winter morning light",
+   "stock": "hanok room"
+  },
+  {
+   "prompt": "close-up of a small electric heater glowing softly on a wooden floor beside a bed in a cozy room, winter evening, warm tones",
+   "stock": "room heater"
+  },
+  {
+   "prompt": "a bright modern hotel room with a large window showing snowy mountains, neatly made bed, soft daylight, eye-level view",
+   "stock": "hotel room snow mountain"
+  }
+ ],
+ "coupang_keywords": []
+}

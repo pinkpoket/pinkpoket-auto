@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright on a polished station floor beside a large window at winter morning, soft sunlight",
+   "stock": "suitcase station"
+  },
+  {
+   "prompt": "a wide view of a snowy Korean rural village with low traditional tiled roofs at winter sunrise, smoke from chimneys, calm and warm",
+   "stock": "korea village snow"
+  },
+  {
+   "prompt": "comfortable empty train seats by a large window with snowy fields passing outside, soft daylight, interior view",
+   "stock": "train seat window"
+  }
+ ],
+ "coupang_keywords": []
+}

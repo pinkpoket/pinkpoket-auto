@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a calm southern Korean harbor at blue hour in winter, city lights reflecting on the sea, a long suspension bridge glowing in the distance",
+   "stock": "yeosu night sea"
+  },
+  {
+   "prompt": "close-up of golden dry reeds swaying beside a wooden boardwalk in a coastal wetland at sunset in winter, warm orange light, shallow depth of field",
+   "stock": "reed wetland sunset"
+  },
+  {
+   "prompt": "a cozy minimalist hotel room with a large window overlooking a calm sea at winter dawn, white bedding, soft pink sky, eye-level view",
+   "stock": "hotel sea view room"
+  }
+ ],
+ "coupang_keywords": []
+}

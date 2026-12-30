@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide view of a modern underground subway platform with clean tiles and a train arriving, soft lighting, empty platform, symmetrical composition",
+   "stock": "subway platform japan"
+  },
+  {
+   "prompt": "close-up of a small wooden tray with a few coins and a blank plain transit card on a cafe table by a window, winter morning light, shallow depth of field",
+   "stock": "coins card table"
+  },
+  {
+   "prompt": "a quiet Japanese city street at night in winter with warm shop lights reflecting on wet pavement, empty road, long exposure",
+   "stock": "japan street night"
+  }
+ ],
+ "coupang_keywords": []
+}

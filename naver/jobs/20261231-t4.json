@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a sleek modern high-speed train speeding along an elevated track through snowy countryside at winter morning, motion blur, wide angle",
+   "stock": "ktx train winter"
+  },
+  {
+   "prompt": "a wide view of a bright modern train station platform with a long glass roof at early morning, empty platform, soft blue light",
+   "stock": "train station platform"
+  },
+  {
+   "prompt": "close-up of a smartphone lying face down on a wooden desk next to a cup of coffee and a small potted plant, warm morning light",
+   "stock": "phone desk coffee"
+  }
+ ],
+ "coupang_keywords": []
+}

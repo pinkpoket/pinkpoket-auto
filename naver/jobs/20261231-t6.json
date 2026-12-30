@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a sleek high-speed train on a coastal railway bridge over a calm blue sea at winter afternoon, wide angle, clear sky",
+   "stock": "train coast sea"
+  },
+  {
+   "prompt": "a wide view of a calm harbor town with small fishing boats and green hills at winter morning, soft sunlight, gentle haze",
+   "stock": "korea harbor"
+  },
+  {
+   "prompt": "a single grey carry-on suitcase standing upright beside a bright window of a modern station waiting hall overlooking the sea, soft daylight",
+   "stock": "suitcase window sea"
+  }
+ ],
+ "coupang_keywords": []
+}
