@@ -697,18 +697,33 @@ def build(script, out_path):
     base = base_frame(script["title"])
     tart = scenes = None
     try:
-        tart = art.thumb_art(script)
-        scenes = art.scene_art(script, tart) if script.get("scenes") else None
+        if not os.path.exists(os.path.join(HERE, "art_ready", str(script.get("art_ready") or "-"), "base_s0.jpg")):
+            tart = art.thumb_art(script)
+        scenes = art.scene_art(script, tart) if script.get("scenes") and tart else None
     except Exception as e:  # noqa: BLE001 — 그림이 안 돼도 업로드는 끊기지 않게
         print(f"[그림] 옛 화면으로 만듦: {e}")
+    kept = os.path.join(HERE, "art_ready", str(script.get("art_ready") or "-"))
+    if (script.get("thumb") or {}).get("image") and not (tart and scenes) and not os.path.exists(os.path.join(kept, "base_s0.jpg")):
+        import datetime as dt   # 2026-12-31: 그림 무료 한도(아침 9시에 새로 참)가 바닥난 날 그림 없는 영상이 나갈 뻔함 → 시간이 넉넉하면 기다린다
+        left = (dt.datetime.fromisoformat(script["publish_at"]) - dt.datetime.now(dt.timezone.utc)).total_seconds() / 3600 if script.get("publish_at") else 0
+        if left > 14:
+            raise QuotaError(f"그림을 못 만듦 — 공개까지 {left:.0f}시간 남아 다음 실행에서 다시 (목소리는 보관됨)")
     ext = "jpg" if scenes else "png"
     bases = [art_base(x, script["title"]) for x in scenes] if scenes else None
+    kept = os.path.join(HERE, "art_ready", str(script.get("art_ready") or "-"))   # 이미 만든 영상에서 되살린 화면 바탕 (2026-12-31)
+    if os.path.exists(os.path.join(kept, "base_s0.jpg")):
+        load = lambda n: Image.open(os.path.join(kept, f"base_{n}.jpg")).convert("RGB")  # noqa: E731
+        bases, ext = [load(f"s{k}") for k in range(len(script["parts"]) + 1)], "jpg"
     pos, part_of = 0, []
     for it in items:   # 문장마다 몇 번째 목차인지 (0 = 맨 앞, 마무리는 마지막 그림)
         if it[2]:
             pos += 1
         part_of.append(pos)
-    if bases and tart:   # 클릭 직후: 썸네일 그림 → 문장마다 새 그림 → 인사 → 첫 목차 앞 문장도 새 그림 (2026-12-28)
+    if bases and os.path.exists(os.path.join(kept, "base_h0.jpg")):
+        for i, n in [(k, f"h{k}") for k in range(len(hook))] + [(len(hook) + 2 + k, f"p{k}") for k in range(3)]:
+            bases.append(load(n))
+            part_of[i] = len(bases) - 1
+    elif bases and tart:   # 클릭 직후: 썸네일 그림 → 문장마다 새 그림 → 인사 → 첫 목차 앞 문장도 새 그림 (2026-12-28)
         try:
             ops = art.opening_art(script, tart)
             slots = list(range(1, len(hook))) + list(range(len(hook) + 2, len(items)))
@@ -751,7 +766,9 @@ def build(script, out_path):
     else:
         ms.master_audio(out_path)
     thumb = os.path.join(WORK, "thumb.jpg")
-    if tart:
+    if os.path.exists(os.path.join(kept, "thumb_final.jpg")):
+        shutil.copy(os.path.join(kept, "thumb_final.jpg"), thumb)
+    elif tart:
         art.compose_thumb(tart, script["thumb"]["line1"], script["thumb"]["line2"], thumb)
     else:
         thumbnail(script.get("thumb_lines") or [script["title"]], thumb)
@@ -818,7 +835,11 @@ def unschedule(vid):
                                                     "containsSyntheticMedia": ms.SYNTH[0]}})
     if r.status_code >= 300:
         raise RuntimeError(f"{r.status_code}: {r.text[:200]}")
-    st = look()
+    for _ in range(6):   # 유튜브가 바뀐 상태를 늦게 보여 줄 때가 있어 잠깐씩 기다려 확인
+        time.sleep(10)
+        st = look()
+        if not st.get("publishAt"):
+            break
     if st.get("publishAt") or st.get("privacyStatus") != "private":
         raise RuntimeError(f"예약이 안 풀림: {st}")
     data = json.load(open(LOG, encoding="utf-8"))
@@ -964,7 +985,7 @@ def main():
                     print(f"[댓글] {e}")
             shutil.move(path, os.path.join(DONE, os.path.basename(path)))
         except QuotaError as e:
-            entry["error"] = "제미나이 하루 한도 — 대본은 그대로 두고 다음 실행에 다시 만듦: " + str(e)[:200]
+            entry["error"] = "하루 무료 한도 — 대본은 그대로 두고 다음 실행에 다시 만듦: " + str(e)[:200]
             print(f"[보류] {name}: {e}")
         except Exception as e:  # noqa: BLE001
             failed += 1
@@ -987,7 +1008,7 @@ def warn_soon():
             when = dt.datetime.fromisoformat(json.load(open(path, encoding="utf-8")).get("publish_at", ""))
         except Exception:  # noqa: BLE001
             continue
-        if when - now < dt.timedelta(hours=36):
+        if when - now < dt.timedelta(hours=14):
             print(f"⚠️ [경고] {os.path.basename(path)} — {when:%m-%d %H:%M} 공개인데 아직 못 만듦 (한도·크레딧·안전 필터 확인)")
             bad = True
     # ② 대본이 다음 몰아쓰기(일요일 밤) 전까지 모자라는지 (2026-12-25 고침):
