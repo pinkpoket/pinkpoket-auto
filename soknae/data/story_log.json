@@ -258,5 +258,16 @@
   "url": "https://youtu.be/wy9kOBBWZlk",
   "privacy": "scheduled",
   "publish_at": "2027-01-01T20:00:00+09:00"
+ },
+ {
+  "file": "20270101.json",
+  "at": "2026-12-31 02:58",
+  "title": "3년 천장 두드리며 화내던 아랫집 영감, 그 이유는 따로 있었습니다",
+  "seconds": 2522.5,
+  "video_id": "WslwsuEH_yQ",
+  "url": "https://youtu.be/WslwsuEH_yQ",
+  "privacy": "scheduled",
+  "publish_at": "2027-01-01T20:00:00+09:00",
+  "replace_error": "예약이 안 풀림: {'uploadStatus': 'processed', 'privacyStatus': 'private', 'publishAt': '2027-01-01T11:00:00Z', 'license': 'youtube', 'embeddable': False, 'publicStatsViewable': False, 'madeForKids': False, "
  }
 ]
