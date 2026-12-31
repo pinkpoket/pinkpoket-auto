@@ -1782,5 +1782,18 @@
   "url": "https://youtube.com/shorts/FMCvAPSkgTE",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20261231-0921.json",
+  "at": "2026-12-31 00:32",
+  "title": "모르면 불 날 뻔하는 전기장판 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 0,
+  "video_id": "2N-AQGNAxAk",
+  "url": "https://youtube.com/shorts/2N-AQGNAxAk",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
