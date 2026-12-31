@@ -1,0 +1,46 @@
+{
+ "title": "전셋집 입주 전 냄새, 배수구에 물부터 부으세요",
+ "hook": "입주 전 냄새 잡기",
+ "scenes": [
+  {
+   "text": "새 전셋집 문 열자마자 퀴퀴한 냄새가 난다면?",
+   "bg": "a bright modern apartment entrance with empty clean floor, soft natural daylight, centered, close up, no text, no people"
+  },
+  {
+   "text": "가장 먼저 욕실과 주방 배수구에 물 한 바가지씩 부어보세요.",
+   "bg": "a bright modern apartment entrance with empty clean floor, soft natural daylight, centered, close up, no text, no people"
+  },
+  {
+   "text": "트랩의 물이 말라 올라오던 하수구 악취가 싹 줄어듭니다.",
+   "bg": "a clean white bathroom drain cover on tiled floor with clear fresh water dripping, centered, close up, no text, no people"
+  },
+  {
+   "text": "그다음 방마다 돌아다니면 담배와 곰팡이 냄새가 또렷해집니다.",
+   "bg": "a clean white bathroom drain cover on tiled floor with clear fresh water dripping, centered, close up, no text, no people"
+  },
+  {
+   "text": "배어든 담배 냄새는 공기가 아닌 벽면과 천장을 닦아야 빠집니다.",
+   "bg": "a cozy sunlit room with clean beige wallpaper and hardwood floor, centered, close up, no text, no people"
+  },
+  {
+   "text": "오늘 입주 전 배수구 물 한 바가지부터 바로 부어보세요!",
+   "bg": "a cozy sunlit room with clean beige wallpaper and hardwood floor, centered, close up, no text, no people"
+  }
+ ],
+ "description": "새 전셋집에서 나는 퀴퀴한 냄새, 무엇부터 확인해야 할까요?\n모든 배수구에 물 한 바가지 부으면 하수구 냄새부터 쉽게 잡을 수 있습니다.",
+ "tags": [
+  "#shorts",
+  "#핑포의작은집연구소",
+  "전셋집냄새",
+  "입주전청소",
+  "하수구냄새",
+  "담배냄새제거",
+  "곰팡이냄새",
+  "살림꿀팁"
+ ],
+ "blog_url": "https://pinkpoket.blogspot.com/2026/12/previous-tenant-smell-cigarette-drain.html",
+ "comment": "새집 문 열었을 때 퀴퀴한 냄새 나면 걱정부터 앞서죠? 🏠\n오늘 입주 전 배수구마다 물 한 바가지씩 먼저 부어보세요. 마음까지 훨씬 편안해진답니다 💛",
+ "coupang_keywords": [],
+ "writer": "gemini",
+ "voice": "ko-KR-SunHiNeural"
+}
