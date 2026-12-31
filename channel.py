@@ -200,8 +200,9 @@ PROFILES = {
         "talk_pitch": "+18Hz",  # “ ” 대사만 톤 높게 (2026-12-31 핑포) — 여자 대사만
         # 남자 대사는 무료 남자 목소리로 (2026-12-31 핑포: "영감인데 여자 목소리라 이상하다") — 대본의 voices 표시를 따름
         # (인준은 원래 높은 편이라 -14Hz 로도 약 180Hz → 할아버지는 더 낮은 현수로)
-        "role_voices": {"할아버지": ("ko-KR-HyunsuMultilingualNeural", "-24Hz", "-14%"),
-                        "남자": ("ko-KR-InJoonNeural", "-26Hz", "-6%")},
+        # 2026-12-31 핑포 "남자 목소리 부자연스럽다": 많이 낮추고 늘릴수록 기계음이 나서 원래 목소리에 가깝게 되돌림 (이전 -24Hz·-14%, -26Hz·-6%)
+        "role_voices": {"할아버지": ("ko-KR-HyunsuMultilingualNeural", "-10Hz", "-9%"),
+                        "남자": ("ko-KR-InJoonNeural", "-10Hz", "-5%")},
         # (예전: 2026-12-15~12-21 제미나이 Gacrux 유료. 다시 쓰려면 "tts_engine": "gemini")
         "tts_engine": "edge", "gemini_voice": "Gacrux",
         "senior_audio": True,

@@ -306,21 +306,49 @@ def trim_silence(frames, rate, head=0.03, tail=0.06):
 ROLE_VOICES = ch.P.get("role_voices") or {}
 
 
+SPLIT_MIN = 7       # 이보다 짧은 토막은 다음 말에 붙여 읽힌다 (따로 읽히면 툭툭 끊겨 들림)
+BREATH = {"?": 0.42, "…": 0.45, "!": 0.30, ".": 0.34}   # 대사 안에서 문장이 끝날 때 숨 쉬는 틈(초)
+
+
+def talk_bits(quote):
+    """대사 하나를 숨 쉬는 자리에서 나눈다 → [(말, 앞에 쉴 초)] (2026-12-31 핑포: 남자 목소리가 부자연스럽다 → 쉼 조절)."""
+    body = quote.strip("“”").strip()
+    lead = 0.40 if body.startswith("…") else 0.0   # 뜸 들이고 꺼내는 말
+    body = body.lstrip("… ")
+    raw = [x.strip() for x in re.findall(r"[^.?!…]+[.?!…]*", body) if re.search(r"[0-9A-Za-z가-힣]", x)]
+    bits = []
+    for x in raw:
+        if bits and len(bits[-1]) < SPLIT_MIN:
+            bits[-1] += " " + x
+        else:
+            bits.append(x)
+    if len(bits) > 1 and len(bits[-1]) < SPLIT_MIN:
+        last = bits.pop()
+        bits[-1] += " " + last
+    return [(x, lead if k == 0 else BREATH.get(bits[k - 1][-1], 0.34)) for k, x in enumerate(bits)] or [(quote, 0.0)]
+
+
 def voice_pieces(text, voice, roles=None):
-    """한 문장을 (글, 목소리, 높이, 빠르기) 조각으로. 말끝이 . ? ! … 인 “ ” 만 대사로 본다(낱말 인용은 그대로).
+    """한 문장을 (글, 목소리, 높이, 빠르기, 앞에 쉴 초) 조각으로. 말끝이 . ? ! … 인 “ ” 만 대사로 본다(낱말 인용은 그대로).
     roles = {"할아버지": ["“대사”", ...], "남자": [...]} 에 있는 대사는 남자 목소리, 나머지 대사는 이야기 목소리를 조금 높게."""
     who = {q: r for r, qs in (roles or {}).items() for q in qs}
     out = []
     for x in re.split(r"(“[^”]*[.?!…]”)", text):
         if not re.search(r"[0-9A-Za-z가-힣]", x):
             continue
+        gap = TALK_GAP if out else 0.0
         if not re.fullmatch(r"“[^”]*[.?!…]”", x):
-            out.append((x.strip(), voice, ms.TTS_PITCH, ms.TTS_RATE))
-        elif who.get(x) in ROLE_VOICES:
-            out.append((x, *ROLE_VOICES[who[x]]))
-        else:
-            out.append((x, voice, TALK_PITCH, ms.TTS_RATE))
-    return out or [(text, voice, ms.TTS_PITCH, ms.TTS_RATE)]
+            out.append((x.strip(), voice, ms.TTS_PITCH, ms.TTS_RATE, gap))
+            continue
+        how = ROLE_VOICES[who[x]] if who.get(x) in ROLE_VOICES else (voice, TALK_PITCH, ms.TTS_RATE)
+        out += [(t, *how, max(gap, g) if k == 0 else g) for k, (t, g) in enumerate(talk_bits(x))]
+    return out or [(text, voice, ms.TTS_PITCH, ms.TTS_RATE, 0.0)]
+
+
+def speaker(text, roles=None):
+    """이 문장을 읽는 사람 (목소리가 바뀌는 자리에 조금 더 쉬려고)."""
+    q = re.match(r"\s*(“[^”]*”)", text)
+    return next((r for r, qs in (roles or {}).items() if q and q.group(1) in qs), "")
 
 
 def loudness(frames):
@@ -399,9 +427,9 @@ def edge_voice(items, audio, rate, voice):
         for n, u, c in zip(owner, units, cut):
             if u[1] != voice and size[u[1]] and size.get(voice):
                 c = louder(c, max(0.5, min(2.0, size[voice] / size[u[1]])))
-            voiced[n].append(c)
+            voiced[n].append((u[4], c))
         for it, bits in zip(items, voiced):
-            frames = (b"\x00\x00" * int(TALK_GAP * rate)).join(bits)
+            frames = b"".join(b"\x00\x00" * int(g * rate) + c for g, c in bits)
             wo.writeframes(frames)
             wo.writeframes(b"\x00\x00" * int(it[1] * rate))
             times.append((len(frames) // 2 + int(it[1] * rate)) / rate)
@@ -641,6 +669,11 @@ def build(script, out_path):
     for cur, nxt in zip(items, items[1:]):  # 목차 끝(PART_PAD)은 그대로, 나머지는 내용에 맞게
         if cur[1] == SENT_PAD:
             cur[1] = pause_after(cur[0], nxt[0])
+            now, then = (speaker(x[0], x[4] if len(x) > 4 else None) for x in (cur, nxt))
+            if now != then:
+                cur[1] = round(cur[1] + 0.12, 2)   # 남자 ↔ 이야기 목소리가 바뀔 때 한 박자 더
+            elif now:
+                cur[1] = max(cur[1], 0.65)         # 남자 혼자 길게 털어놓는 말은 천천히
     print(f"[대본] 문장 {len(items)}개, 글자 {sum(len(i[0]) for i in items):,}자")
 
     # 2)~3) 음성 + 시간표 (문장마다 몇 초 보여 줄지)

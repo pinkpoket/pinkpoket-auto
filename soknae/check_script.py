@@ -3,6 +3,7 @@ import json
 import re
 import sys
 
+DIALECT = re.compile(r"아지매|할매|할배|캤|카는|카이|아입니|그라[고믄]|그란데|인자[는 ]|우떻|데이[.!]|[했었았겠]소[.?!,]|하소[.?!]|이소[.?!]|하요[.?!]|당께|[했었았]슈|아니유|혀[.?!]|거여[.?!]|능교")
 BAN = ("실화", "제보", "실제 있었", "참말")
 
 
@@ -54,6 +55,7 @@ def check(path):
         w.append("남자 대사 표시가 하나도 없음 — 정말 남자 인물의 말이 없는지 확인")
     text = d["title"] + d.get("description", "") + d.get("comment", "") + " ".join(d.get("thumb_lines", []) + body)
     e += [f"금지어 {b}" for b in BAN if b in text]
+    e += [f"사투리: {s}" for s in body if "“" in s and DIALECT.search(s)][:8]
     if re.search(r"(무너졌|얼어붙|주저앉)", d["title"]):
         w.append("제목 말끝이 옛 틀(무너졌다·얼어붙었다·주저앉았다) — 일주일에 1편까지만")
     if parts and re.search(r"(고향|나고 자라)", "".join(parts[0]["sentences"][:5])):
