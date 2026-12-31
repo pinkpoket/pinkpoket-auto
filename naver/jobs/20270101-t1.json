@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a wide frozen river valley in a quiet rural Korean county at winter morning, smooth white ice surface, low pine-covered hills, pale blue sky, soft sunlight",
+   "stock": "frozen river winter"
+  },
+  {
+   "prompt": "close-up of a small round hole drilled in thick clear river ice, dark water inside, fine frost crystals around the edge, winter morning light",
+   "stock": "ice fishing hole"
+  },
+  {
+   "prompt": "a gentle snow sledding slope in a countryside winter park at afternoon, packed white snow lanes, wooden fence, mountains behind, no people",
+   "stock": "snow sled slope"
+  }
+ ],
+ "coupang_keywords": []
+}

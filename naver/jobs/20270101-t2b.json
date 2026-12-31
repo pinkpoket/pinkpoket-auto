@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "an open grey suitcase on a wooden hotel floor, neatly folded light linen shirts and summer clothes stacked inside, bright tropical daylight from window",
+   "stock": "packed suitcase summer"
+  },
+  {
+   "prompt": "view from an airplane window of white clouds and a turquoise tropical sea far below at midday, wing edge visible",
+   "stock": "airplane window tropical"
+  },
+  {
+   "prompt": "a quiet tropical beach at sunset with gentle waves, palm trees silhouetted, warm orange sky",
+   "stock": "tropical beach sunset"
+  }
+ ],
+ "coupang_keywords": []
+}

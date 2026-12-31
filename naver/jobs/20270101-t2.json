@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a single dark grey carry-on suitcase standing upright beside a large airport terminal window at bright winter morning, airplane tail visible outside, polished floor",
+   "stock": "airport suitcase window"
+  },
+  {
+   "prompt": "close-up of a neatly folded beige wool winter coat placed in a clean white storage box on a counter-height table, soft bright airport lighting",
+   "stock": "folded winter coat"
+  },
+  {
+   "prompt": "a wide modern airport departure hall with high curved ceiling and soft daylight, empty polished floor, rows of check-in counters in the distance",
+   "stock": "airport terminal hall"
+  }
+ ],
+ "coupang_keywords": []
+}

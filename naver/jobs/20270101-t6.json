@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a clean multi-level airport parking garage interior with bright lighting and empty marked spaces, polished concrete floor, early morning",
+   "stock": "parking garage empty"
+  },
+  {
+   "prompt": "a single silver compact car parked alone in an open airport parking lot at sunrise, airplane taking off in the distance, clear winter sky",
+   "stock": "airport parking sunrise"
+  },
+  {
+   "prompt": "close-up of a car key fob resting on a small travel bag on a car seat, soft morning light through windshield",
+   "stock": "car key travel"
+  }
+ ],
+ "coupang_keywords": []
+}

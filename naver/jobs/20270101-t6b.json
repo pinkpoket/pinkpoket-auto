@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "a domestic airport runway at golden hour with a passenger jet climbing over the sea, soft orange sky, wide view",
+   "stock": "airplane takeoff sunset"
+  },
+  {
+   "prompt": "a black carry-on suitcase standing upright next to an empty airport waiting area seat by a large window, morning light",
+   "stock": "airport waiting suitcase"
+  },
+  {
+   "prompt": "a highway leading toward an airport at dawn with light trails, city skyline faint in the distance, winter morning",
+   "stock": "highway dawn"
+  }
+ ],
+ "coupang_keywords": []
+}
