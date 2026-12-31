@@ -806,6 +806,28 @@ def schedule(vid, when_iso):
     return when, status["privacyStatus"]
 
 
+def unschedule(vid):
+    """다시 만든 영상으로 바꿀 때 옛 예약 영상의 예약을 풀고 비공개로 둔다. 지우지 않으며, 이미 공개된 영상은 건드리지 않는다 (2026-12-31)."""
+    api = "https://www.googleapis.com/youtube/v3/videos"
+    head = {"Authorization": f"Bearer {ms.yt_access_token()}", "Content-Type": "application/json"}
+    look = lambda: ms.requests.get(api, params={"part": "status", "id": vid}, headers=head, timeout=60).json()["items"][0]["status"]  # noqa: E731
+    if look().get("privacyStatus") == "public":
+        raise RuntimeError("이미 공개된 영상이라 그대로 둠")
+    r = ms.requests.put(api, params={"part": "status"}, headers=head, timeout=60,
+                        json={"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                                    "containsSyntheticMedia": ms.SYNTH[0]}})
+    if r.status_code >= 300:
+        raise RuntimeError(f"{r.status_code}: {r.text[:200]}")
+    st = look()
+    if st.get("publishAt") or st.get("privacyStatus") != "private":
+        raise RuntimeError(f"예약이 안 풀림: {st}")
+    data = json.load(open(LOG, encoding="utf-8"))
+    for e in data:
+        if e.get("video_id") == vid:
+            e["privacy"] = "replaced"
+    json.dump(data, open(LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def log(entry):
     data = json.load(open(LOG, encoding="utf-8")) if os.path.exists(LOG) else []
     data.append(entry)
@@ -923,6 +945,14 @@ def main():
                 when, privacy = schedule(vid, script["publish_at"])
                 entry.update(privacy="scheduled" if privacy == "private" else privacy, publish_at=script["publish_at"])
                 print(f"[예약] {script['publish_at']} 공개")
+                if script.get("replaces"):   # 새 영상이 예약된 뒤에만 옛 영상을 내린다
+                    try:
+                        unschedule(script["replaces"])
+                        entry["replaced"] = script["replaces"]
+                        print(f"[교체] 옛 영상 {script['replaces']} 예약 해제 → 비공개")
+                    except Exception as e:  # noqa: BLE001
+                        entry["replace_error"] = str(e)[:200]
+                        print(f"[교체 실패] {e}")
                 wait = (when - dt.datetime.now(dt.timezone.utc)).total_seconds() + 90
                 if 0 < wait < 90 * 60:  # 공개될 때까지 기다렸다가 고정 댓글
                     time.sleep(wait)
