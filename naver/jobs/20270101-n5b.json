@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A small enclosed apartment balcony in winter with frosted window glass, a plain white box-shaped dehumidifier without any logo or text on the tiled floor, cold morning light, wide shot",
+   "stock": "winter balcony"
+  },
+  {
+   "prompt": "Macro close-up of small condensation water droplets on a cold glossy white plastic surface, soft cool light, shallow depth of field",
+   "stock": "condensation droplets"
+  },
+  {
+   "prompt": "A plain white box-shaped home appliance without any logo or text standing unplugged on a light wooden floor in a warm sunny room, power cord coiled beside it",
+   "stock": "dehumidifier room"
+  }
+ ],
+ "coupang_keywords": []
+}
