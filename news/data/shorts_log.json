@@ -1632,5 +1632,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20270101-1126.json",
+  "at": "2027-01-01 02:28",
+  "title": "새마을금고 가입 즉시 주담대 허용, 신청 전 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 24.5,
+  "ai_images": 0,
+  "video_id": "hJknWG87VoM",
+  "url": "https://youtube.com/shorts/hJknWG87VoM",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
