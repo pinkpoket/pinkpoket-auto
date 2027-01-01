@@ -1658,5 +1658,18 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20270102-0626.json",
+  "at": "2027-01-01 21:29",
+  "title": "전국 강풍·최대 10cm 눈과 서울시 예산, 오늘 볼 3가지",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 21.3,
+  "ai_images": 0,
+  "video_id": "x1sUyIxHOFg",
+  "url": "https://youtube.com/shorts/x1sUyIxHOFg",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
