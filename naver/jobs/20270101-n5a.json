@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A small enclosed apartment balcony in winter with frosted window glass, a plain white small air purifier with no logo standing on the tiled floor, cold blue morning light, wide shot",
+   "stock": "winter balcony frost"
+  },
+  {
+   "prompt": "Macro close-up of tiny condensation water droplets on the glossy surface of a plain white home appliance with no logo, soft cool light, sharp detail",
+   "stock": "condensation droplets"
+  },
+  {
+   "prompt": "A plain white small air purifier with no logo standing unplugged on a light wooden floor in a warm cozy room, its power cord coiled neatly beside it, soft warm light, medium shot",
+   "stock": "air purifier room"
+  }
+ ],
+ "coupang_keywords": []
+}

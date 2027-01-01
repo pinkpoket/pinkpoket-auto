@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A tidy small wooden desk by a window in a studio apartment with a plain white keyboard with blank unlabeled keys and a small potted plant, soft morning light, wide shot",
+   "stock": "desk keyboard plant"
+  },
+  {
+   "prompt": "Close-up of a plain white keyboard with blank unlabeled keycaps, a soft small brush resting on the keys, side light, shallow depth of field",
+   "stock": "keyboard cleaning brush"
+  },
+  {
+   "prompt": "Top-down view of a plain white keyboard with blank unlabeled keys on a light desk beside a soft brush, a folded microfiber cloth and a few cotton swabs, bright even light, tidy",
+   "stock": "keyboard flat lay"
+  }
+ ],
+ "coupang_keywords": []
+}

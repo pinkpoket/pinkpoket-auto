@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A plain white electric kettle with no logo on a tidy small studio kitchen counter beside a window, warm morning light, wide shot showing a compact clean kitchen",
+   "stock": "electric kettle kitchen"
+  },
+  {
+   "prompt": "Close-up looking inside an open stainless steel electric kettle with no logo, clean shiny metal bottom with a little clear water, soft natural light, sharp detail",
+   "stock": "stainless kettle inside"
+  },
+  {
+   "prompt": "Top-down view of a plain white electric kettle with no logo with its lid open, next to a small glass bowl of white powder and a folded soft cloth on a light wooden counter, bright even light",
+   "stock": "kettle cleaning"
+  }
+ ],
+ "coupang_keywords": []
+}

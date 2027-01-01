@@ -1,0 +1,17 @@
+{
+ "images": [
+  {
+   "prompt": "A compact plain gray plastic toolbox with no logo on a low shelf inside a small tidy studio apartment storage closet, soft daylight, wide shot, calm organized atmosphere",
+   "stock": "toolbox shelf"
+  },
+  {
+   "prompt": "Close-up of an open plain plastic toolbox with compartments holding screwdrivers, pliers, a small hammer and an adjustable wrench neatly arranged, soft side light, shallow depth of field",
+   "stock": "open toolbox tools"
+  },
+  {
+   "prompt": "Top-down view of basic hand tools, two screwdrivers, pliers, a small hammer and a hex key set, neatly laid out in rows on a light wooden table, bright even light, minimal",
+   "stock": "hand tools flat lay"
+  }
+ ],
+ "coupang_keywords": []
+}
