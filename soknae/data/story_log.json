@@ -280,7 +280,8 @@
   "url": "https://youtu.be/8_sGSvUvmpc",
   "privacy": "scheduled",
   "publish_at": "2027-01-01T20:00:00+09:00",
-  "replaced": "WslwsuEH_yQ"
+  "replaced": "WslwsuEH_yQ",
+  "comment_done": true
  },
  {
   "file": "20270102.json",
@@ -291,5 +292,15 @@
   "url": "https://youtu.be/bkJiPzCwQZo",
   "privacy": "scheduled",
   "publish_at": "2027-01-02T20:00:00+09:00"
+ },
+ {
+  "file": "20270103.json",
+  "at": "2027-01-01 16:49",
+  "title": "“붕어빵 하시던 분이 혼주석에요?” 사돈 말에 저는 맨 뒷줄에 앉았습니다",
+  "seconds": 2471.5,
+  "video_id": "-122cuF_ZMs",
+  "url": "https://youtu.be/-122cuF_ZMs",
+  "privacy": "scheduled",
+  "publish_at": "2027-01-03T20:00:00+09:00"
  }
 ]
