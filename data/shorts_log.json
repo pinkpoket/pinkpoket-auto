@@ -1840,5 +1840,25 @@
   "url": "https://youtube.com/shorts/Xq0CLD4LQFE",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20270101-0924.json",
+  "at": "2027-01-01 03:26",
+  "title": "모르면 고장 나는 온수매트 관리 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 0,
+  "video_id": "AaQ_F_C1a8k",
+  "url": "https://youtube.com/shorts/AaQ_F_C1a8k",
+  "privacy": "public",
+  "comment": "ok"
+ },
+ {
+  "file": "20270101-1223.json",
+  "at": "2027-01-01 03:26",
+  "title": "은박 보냉 상자, 종이로 버리면 안 되는 이유",
+  "voice": "ko-KR-SunHiNeural",
+  "error": "그림을 하나도 못 만들었어요 (Cloudflare 무료 한도 초과일 수 있음). 분홍 배경 영상은 올리지 않고 대본은 대기열에 남겨 둘게요"
  }
 ]
