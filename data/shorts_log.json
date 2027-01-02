@@ -1860,5 +1860,25 @@
   "title": "은박 보냉 상자, 종이로 버리면 안 되는 이유",
   "voice": "ko-KR-SunHiNeural",
   "error": "그림을 하나도 못 만들었어요 (Cloudflare 무료 한도 초과일 수 있음). 분홍 배경 영상은 올리지 않고 대본은 대기열에 남겨 둘게요"
+ },
+ {
+  "file": "20270101-1223.json",
+  "at": "2027-01-02 00:25",
+  "title": "은박 보냉 상자, 종이로 버리면 안 되는 이유",
+  "voice": "ko-KR-SunHiNeural",
+  "error": "그림을 하나도 못 만들었어요 (Cloudflare 무료 한도 초과일 수 있음). 분홍 배경 영상은 올리지 않고 대본은 대기열에 남겨 둘게요"
+ },
+ {
+  "file": "20270102-0921.json",
+  "at": "2027-01-02 00:25",
+  "title": "모르면 돈 날리는 베란다 결로 방지 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 0,
+  "video_id": "6n-sk250HKg",
+  "url": "https://youtube.com/shorts/6n-sk250HKg",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
