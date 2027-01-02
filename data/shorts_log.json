@@ -1880,5 +1880,25 @@
   "url": "https://youtube.com/shorts/6n-sk250HKg",
   "privacy": "public",
   "comment": "ok"
+ },
+ {
+  "file": "20270101-1223.json",
+  "at": "2027-01-02 00:48",
+  "title": "은박 보냉 상자, 종이로 버리면 안 되는 이유",
+  "voice": "ko-KR-SunHiNeural",
+  "error": "그림을 하나도 못 만들었어요 (Cloudflare 무료 한도 초과일 수 있음). 분홍 배경 영상은 올리지 않고 대본은 대기열에 남겨 둘게요"
+ },
+ {
+  "file": "20270102-0925.json",
+  "at": "2027-01-02 00:48",
+  "title": "모르면 전기세 폭탄 맞는 전기히터 실수 8가지",
+  "voice": "ko-KR-SunHiNeural",
+  "format": "list",
+  "seconds": 6.0,
+  "ai_images": 0,
+  "video_id": "wWTS2NIgtok",
+  "url": "https://youtube.com/shorts/wWTS2NIgtok",
+  "privacy": "public",
+  "comment": "ok"
  }
 ]
