@@ -1671,5 +1671,31 @@
   "privacy": "public",
   "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
   "comment": "ok"
+ },
+ {
+  "file": "20270102-1126.json",
+  "at": "2027-01-02 09:29",
+  "title": "양평통보 11% 인상, 충전 혜택과 챙길 점 정리",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 19.7,
+  "ai_images": 0,
+  "video_id": "E5N2YlCEyWE",
+  "url": "https://youtube.com/shorts/E5N2YlCEyWE",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
+ },
+ {
+  "file": "20270102-1809.json",
+  "at": "2027-01-02 09:29",
+  "title": "은행 중도상환수수료 새해 인상, 대출 갈아타기 전 확인할 점",
+  "voice": "ko-KR-SunHiNeural",
+  "seconds": 21.4,
+  "ai_images": 0,
+  "video_id": "-dnrjTtUlyo",
+  "url": "https://youtube.com/shorts/-dnrjTtUlyo",
+  "privacy": "public",
+  "thumb_error": "썸네일 실패 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticat",
+  "comment": "ok"
  }
 ]
